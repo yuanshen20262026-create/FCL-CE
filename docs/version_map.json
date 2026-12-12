@@ -1,0 +1,20 @@
+[
+  {
+    "type": "release",
+    "versionCode": 100,
+    "versionName": "1.0.0",
+    "date": "2026-12-12",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v1.0.0：\n1. 图标改为 FCL-CE 标识\n2. 检查更新改为读取本项目自有仓库，不再走他人仓库\n3. 双引擎：原版 Java + Rust 按版本名 RUST 后缀自动分流\n4. 补全 Java 8/17/21/25 运行时，支持离线/微软/LittleSkin 登录\n5. 红石联机、陶瓦联机教程、FCL 标准目录结构\n6. 社区声明每次进入主页都会显示"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v1.0.0:\n1. Icon updated to FCL-CE branding\n2. Update checker now reads this project's own repository\n3. Dual engine: vanilla Java + Rust, auto-detected by RUST suffix\n4. Java 8/17/21/25 runtimes; offline/Microsoft/LittleSkin login\n5. Hongshi multiplayer, FCL standard directory layout\n6. Community notice shown every time the home page opens"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v1.0.0/FCL-CE-1.0.0.apk",
+    "netdiskUrl": "https://github.com/yuanshen20262026-create/FCL-CE/releases/latest"
+  }
+]
