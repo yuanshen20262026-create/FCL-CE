@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 108,
+    "versionName": "1.0.8",
+    "date": "2026-12-13",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v1.0.8：\n1. 默认启用内置 Vulkan 驱动：启动前检测与游戏运行统一走内置的 Turnip 驱动（libvulkan_freedreno.so）+ vkshim 兼容层，解决「设备不满足 Vulkan 要求」的误报（此前检测用系统驱动、运行用内置驱动，两者不一致）\n2. 老配置自动迁移：已装版本的旧驱动设置会一次性翻为内置驱动，更新后无需手动设置；迁移后你仍可在版本设置中改回系统驱动\n3. 沿用 v1.0.7 版本列表修复、v1.0.6 目录自动识别、仿基岩键位布局与 Java 8/17/21/25 运行时"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v1.0.8:\n1. Built-in Vulkan driver enabled by default: both the pre-launch check and the game now use the bundled Turnip driver (libvulkan_freedreno.so) + vkshim compatibility layer, fixing the false \"device does not meet Vulkan requirements\" warning (previously the check used the system driver while the game used the built-in one)\n2. One-time migration for existing configs: older driver settings are flipped to the built-in driver automatically; you can still switch back to the system driver in version settings\n3. Retains v1.0.7 version-list fix, v1.0.6 directory auto-detection, bedrock key layout and Java 8/17/21/25 runtimes"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v1.0.8/FCL-CE-1.0.8.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 107,
     "versionName": "1.0.7",
     "date": "2026-12-13",
