@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 112,
+    "versionName": "1.1.1",
+    "date": "2026-12-13",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v1.1.1：\n1. 修复切换游戏目录后主界面版本卡片显示异常：此前快速切换目录时，后台加载任务可能读取到已被改写的共享目录字段，把上一个目录的版本信息（或“没有版本”）写到当前目录卡片上；现改为捕获目录快照 + 取消过期任务 + 校验目标目录，卡片始终与当前目录一致\n2. 修复版本加载失败时“isVersionLoading”卡在加载态导致目录点击被拦截的问题\n3. 卡片同时监听“选中目录”与“选中版本”，两个不同目录选中同名版本时也会正确刷新\n4. 签名证书与历史版本一致，可覆盖安装，存档与数据保留"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v1.1.1:\n1. Fixed wrong version shown on the main card after switching game directories: a background load could read a mutated shared directory field and write the previous directory's version (or 'No version') onto the current card; now uses a captured snapshot, cancels stale jobs and validates the target directory\n2. Fixed 'isVersionLoading' getting stuck on load failure, which blocked directory taps\n3. The card now observes both selected directory and selected version, so switching between directories with the same version id still refreshes correctly\n4. Same signing certificate as previous versions; safe to overwrite-install with saves preserved"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v1.1.1/FCL-CE-1.1.1.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 111,
     "versionName": "1.1.0",
     "date": "2026-12-13",
