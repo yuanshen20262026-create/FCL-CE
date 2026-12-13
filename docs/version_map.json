@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 114,
+    "versionName": "1.1.3",
+    "date": "2026-12-13",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v1.1.3：\n1. 模组简介离线翻译：模组信息页新增“翻译简介”按钮，内置模组高频词/短语词典，纯本地零联网零密钥，已中文简介自动跳过，可在原文/译文间切换\n2. 智能冲突检测与修复建议：模组页新增“智能冲突检测”，比对模组声明的游戏版本与实例版本，给出升级/降级建议，有本地其他版本的可一键切换/回滚\n3. 渲染器兼容性提示：选择渲染器时若装有冲突模组（如 Create + GL4ES 的 stencil 崩溃风险），先弹出风险提示与推荐组合再确认，规则表可扩展（assets/renderer_compat.json）\n4. DMCA 合规整改：协议统一为 GPL-3.0，新增 DMCA.md 与 THIRD_PARTY_NOTICES.md，README/关于页加标准免责声明，离线账户加一次性合规提示；保留合规的官方 CDN 游戏下载\n5. 签名指纹与历史一致，可覆盖安装，存档保留"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v1.1.3:\n1. Offline mod-description translation: a Translate button on the mod info page, with a built-in high-frequency word/phrase dictionary, fully offline with no API key; Chinese descriptions are skipped and original/translated views can be toggled\n2. Smart conflict detection & repair suggestions: a new button on the mods page compares each mod's declared game version with the instance version, suggests upgrade/downgrade, and offers one-click switch/rollback when local copies exist\n3. Renderer compatibility hints: when picking a renderer while conflicting mods are installed (e.g. Create + GL4ES stencil crash risk), a warning with recommended combos appears first; rules are extensible via assets/renderer_compat.json\n4. DMCA compliance: license unified to GPL-3.0, added DMCA.md and THIRD_PARTY_NOTICES.md, standard disclaimer in README/About page, a one-time notice for offline accounts; compliant official-CDN game downloads kept\n5. Same signing certificate; safe to overwrite-install with saves preserved"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v1.1.3/FCL-CE-1.1.3.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 113,
     "versionName": "1.1.2",
     "date": "2026-12-13",
