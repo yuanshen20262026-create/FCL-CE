@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 104,
+    "versionName": "1.0.4",
+    "date": "2026-12-13",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v1.0.4：\n1. 新增仿基岩版顶部三按键：屏幕顶部居中的「快速切换视角（F5）/ 打开聊天框（T+呼出输入法）/ ESC」，样式与基岩版一致\n2. 三按键为独立 HUD，不依赖当前控制方案，所有布局下都显示；可在右侧菜单「显示/隐藏」中开关，默认开启\n3. 按键经由 FCLInput 下发，Java 与 Rust 双引擎均可用\n4. 沿用双引擎、全套 Vulkan 插件与 Java 8/17/21/25 运行时"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v1.0.4:\n1. New bedrock-style top bar: three buttons centered at the top of the screen - Quick View Switch (F5) / Open Chat (T + keyboard) / ESC, styled like Minecraft Bedrock\n2. The bar is an independent HUD, not tied to any control scheme, visible in all layouts; toggle it in the right menu Show/Hide, enabled by default\n3. Keys are routed through FCLInput, working on both Java and Rust engines\n4. Dual engine, full Vulkan plugins, Java 8/17/21/25 runtimes"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v1.0.4/FCL-CE-1.0.4.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 103,
     "versionName": "1.0.3",
     "date": "2026-12-13",
