@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 111,
+    "versionName": "1.1.0",
+    "date": "2026-12-13",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v1.1.0：\n1. 内容与 v1.0.10 完全一致，仅将版本号升级为 v1.1.0 重新发布\n2. 包含双引擎（Java/Rust 按版本名含 RUST 自动分流）、Java 8/17/21/25 运行时、仿基岩键位布局、默认内置 Vulkan 驱动、目录自动识别与实例显示修复、下载源恢复原版与页签映射修复\n3. 签名证书与历史版本一致，可正常覆盖安装，存档与数据保留"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v1.1.0:\n1. Identical to v1.0.10, re-released with version bumped to v1.1.0\n2. Includes dual engine (Java/Rust auto-switch by RUST in version name), Java 8/17/21/25 runtimes, bedrock-style key layout, built-in Vulkan driver by default, directory auto-detection & instance display fix, original download sources & tab mapping fix\n3. Same signing certificate as all previous versions; safe to overwrite-install with saves and data preserved"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v1.1.0/FCL-CE-1.1.0.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 110,
     "versionName": "1.0.10",
     "date": "2026-12-13",
