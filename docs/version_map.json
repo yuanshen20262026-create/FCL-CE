@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 113,
+    "versionName": "1.1.2",
+    "date": "2026-12-13",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v1.1.2：\n1. 适配鸿蒙卓易通（HarmonyOS NEXT 的 Android 兼容容器）：新增环境检测，标准外部存储不可写时自动回退到容器内私有目录；目录识别兼容容器映射路径；容器内 MANAGE_EXTERNAL_STORAGE 权限被代理时放行可用私有目录，避免卡在权限页\n2. 恢复从 fcl-rust 继承时被删掉的全局游戏设置项：Java 版本、游戏工作目录隔离、内存分配、渲染器、Vulkan 驱动系统开关与驱动选择、不检查 JVM 有效性、Minecraft 与 JVM 启动参数（保留默认内置 Vulkan 驱动）\n3. 非鸿蒙/非容器设备行为完全不变；签名指纹与历史版本一致，可覆盖安装，存档与数据保留"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v1.1.2:\n1. HarmonyOS Zhuoyitong (Android compatibility container) support: environment detection, fallback to the container-private directory when the standard external storage is not writable, directory detection covers container-mapped paths, and proxied MANAGE_EXTERNAL_STORAGE no longer blocks startup when a writable private dir exists\n2. Restored global game settings dropped when forked from fcl-rust: Java version, game working-dir isolation, memory allocation, renderer, Vulkan system-driver toggle & driver selection, skip JVM validity check, and Minecraft/JVM launch arguments (built-in Vulkan driver stays the default)\n3. Behavior unchanged on non-Harmony/non-container devices; same signing certificate, safe to overwrite-install with saves preserved"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v1.1.2/FCL-CE-1.1.2.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 112,
     "versionName": "1.1.1",
     "date": "2026-12-13",
