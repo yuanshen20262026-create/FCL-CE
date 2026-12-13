@@ -35,7 +35,7 @@ FCLRust 是一个安卓上的 Minecraft Java 版启动器，我把它做成了**
 
 - 本仓库**不包含**任何 Minecraft 游戏本体文件（jar、资源、材质、音效、字体、官方模组）。游戏文件由用户通过自己的正版账号、从 Mojang 官方 CDN 下载到自己的设备；本启动器只是帮助管理这些文件，从不向其服务器上传，也不二次分发。
 - **离线账户**仅为已拥有正版账号的玩家在无网络环境下临时使用而保留，不是绕过正版验证或免费游玩的途径。请通过 Microsoft 正版登录使用正版功能，并遵守 [Minecraft EULA](https://aka.ms/MinecraftEULA)。
-- 项目以 GPL-3.0 发布，完整保留上游 FCL-Team 及各方版权声明；第三方组件的许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 启动器主体以 GPL-3.0 发布，完整保留上游 FCL-Team 及各方版权声明；第三方组件（含 Rust 引擎各组件）的真实许可证与兼容性说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。其中 Starling Android 移植层采用 PolyForm Shield 1.0.0 + Starling Additional Terms 1.0，与 GPL-3.0 存在兼容性风险，分发前请务必阅读该文件末尾的「Rust 引擎许可证兼容性说明」。
 - 若你认为是权利方并希望就版权问题联系我，请按 [DMCA.md](DMCA.md) 中的渠道提出，我会及时处理。
 
 ## 说明几点
@@ -58,9 +58,11 @@ FCLRust 是一个安卓上的 Minecraft Java 版启动器，我把它做成了**
 
 ## 许可
 
-本项目以 **GPL-3.0** 发布，全文见仓库根目录的 LICENSE 文件。
+本项目启动器主体以 **GPL-3.0** 发布，全文见仓库根目录的 LICENSE 文件。
 
 本项目与上游 Fold Craft Launcher 一样以 GPL-3.0 发布。你分发修改版时须遵守 GPL-3.0：随附源码、保留版权与许可证声明、衍生作品同样以 GPL-3.0 开源。第三方组件（JRE、LWJGL、Caciocavallo、Vulkan 驱动等）各自的许可证见 THIRD_PARTY_NOTICES.md。
+
+> **关于 Rust 引擎的许可证提醒**：horizon 引擎本体为 LGPL-3.0（与 GPL-3.0 兼容），但 Starling Android 移植层为 PolyForm Shield License 1.0.0 + Starling Additional Terms 1.0，与 GPL-3.0 **严格意义上不兼容**。再分发或商用前请阅读 THIRD_PARTY_NOTICES.md 末尾的「Rust 引擎许可证兼容性说明」并自行评估，必要时取得权利方授权或咨询法律意见。
 
 ## 反馈与交流
 
