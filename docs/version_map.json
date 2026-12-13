@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 109,
+    "versionName": "1.0.9",
+    "date": "2026-12-13",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v1.0.9：\n1. 下载功能恢复原版 FCL：模组/资源包/光影页的下载源由 Horizon（Starling 引擎专用源）恢复为原版的「聚合 / CurseForge / Modrinth」三源，默认聚合；世界页保持原样。模组不再下载到 Rust 引擎的 native bundles，Java 引擎装模组恢复正常\n2. 沿用双引擎、仿基岩键位布局、默认内置 Vulkan 驱动、版本列表修复、目录自动识别与 Java 8/17/21/25 运行时"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v1.0.9:\n1. Download restored to original FCL: Mod/Resource Pack/Shader pages now use the original sources (Aggregate / CurseForge / Modrinth) instead of Horizon (Starling-only source); default is Aggregate. World page unchanged. Mods now install correctly for the Java engine\n2. Dual engine, bedrock-style key layout, built-in Vulkan driver by default, version list fix, directory auto-detection, Java 8/17/21/25 runtimes"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v1.0.9/FCL-CE-1.0.9.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 108,
     "versionName": "1.0.8",
     "date": "2026-12-13",
