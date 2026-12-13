@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 107,
+    "versionName": "1.0.7",
+    "date": "2026-12-13",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v1.0.7：\n1. 修复版本列表（游戏实例）不显示的 bug：旧代码沿用了 Starling 单引擎时代的硬编码过滤，只显示版本 id 恰好为「26.3」的实例，导致其他所有已安装版本（1.20.x/1.21.x、Fabric/Forge/NeoForge 等加载器版本、26.3-RUST）都被隐藏，切换目录后看起来像“没有实例”\n2. 现在双引擎版显示当前目录下全部已安装实例，可按版本筛选与加载器分类正常浏览\n3. 沿用 v1.0.6 的目录自动识别修复、仿基岩键位布局、全套 Vulkan 插件与 Java 8/17/21/25 运行时"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v1.0.7:\n1. Fixed the bug where game instances were not shown: leftover Starling single-engine code hard-filtered the list to only the version id exactly \"26.3\", hiding every other installed version (1.20.x/1.21.x, Fabric/Forge/NeoForge variants, 26.3-RUST), making directories look empty\n2. The dual-engine build now shows all installed instances in the current directory, with working version search and loader-category filtering\n3. Retains v1.0.6 directory auto-detection fix, bedrock key layout, full Vulkan plugins and Java 8/17/21/25 runtimes"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v1.0.7/FCL-CE-1.0.7.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 106,
     "versionName": "1.0.6",
     "date": "2026-12-13",
