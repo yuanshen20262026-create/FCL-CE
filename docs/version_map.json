@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 106,
+    "versionName": "1.0.6",
+    "date": "2026-12-13",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v1.0.6：\n1. 修复游戏目录自动识别：新版在获取「所有文件访问权限」后与进入/刷新版本列表时都会重新扫描，解决首次启动时因尚未授权而识别不到其他启动器目录的问题\n2. 识别范围扩大：自动扫描 /sdcard 根及常见目录下的 .minecraft，以及 Android/data 下所有应用的 files/.minecraft、files/game/.minecraft，无需再手动添加\n3. 不再强求 versions 子目录，只要 .minecraft 目录存在即可识别；按路径去重，不覆盖你已有的目录配置\n4. 沿用双引擎、仿基岩键位布局、全套 Vulkan 插件与 Java 8/17/21/25 运行时"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v1.0.6:\n1. Fixed game directory auto-detection: rescans after All-Files-Access is granted and whenever the version list opens/refreshes, fixing the issue where directories were not detected because permission was not yet granted at first launch\n2. Wider detection: scans .minecraft under /sdcard root and common folders, plus each app's files/.minecraft and files/game/.minecraft under Android/data - no manual add needed\n3. No longer requires a versions subfolder; any existing .minecraft is detected, deduplicated by path, never overwriting your existing directories\n4. Dual engine, bedrock key layout, full Vulkan plugins and Java 8/17/21/25 runtimes retained"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v1.0.6/FCL-CE-1.0.6.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 105,
     "versionName": "1.0.5",
     "date": "2026-12-13",
