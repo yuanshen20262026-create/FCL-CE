@@ -1,6 +1,24 @@
 [
   {
     "type": "release",
+    "versionCode": 102,
+    "versionName": "1.0.2",
+    "date": "2026-12-13",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v1.0.2：\n1. 修复同名 Rust 版本无法重装的问题：选择 rust 生成同名版本（如 26.3-RUST）时不再被“当前版本已存在”拦下，可覆盖安装且保留存档与模组\n2. 沿用 v1.0.1 内置整套 Vulkan/渲染插件（40 个 native 库）\n3. 双引擎：原版 Java + Rust，版本名带 RUST 后缀自动分流\n4. Java 8/17/21/25 运行时，支持离线/微软/LittleSkin 登录\n5. FCL-CE 图标、社区声明、自有仓库检查更新"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v1.0.2:\n1. Fix: reinstalling a same-named Rust version is now allowed (e.g. 26.3-RUST). No more \"version already exists\" block; overwrite keeps saves and mods\n2. Full Vulkan/renderer plugins built in (40 native libs, from v1.0.1)\n3. Dual engine: vanilla Java + Rust, auto-detected by RUST suffix\n4. Java 8/17/21/25 runtimes; offline/Microsoft/LittleSkin login\n5. FCL-CE icon, community notice, own-repo update checker"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v1.0.2/FCL-CE-1.0.2.apk",
+    "netdiskUrl": "https://github.com/yuanshen20262026-create/FCL-CE/releases/tag/v1.0.2"
+  },
+  {
+    "type": "release",
     "versionCode": 101,
     "versionName": "1.0.1",
     "date": "2026-12-13",
