@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 110,
+    "versionName": "1.0.10",
+    "date": "2026-12-13",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v1.0.10：\n1. 修复下载页页签映射错位 bug（删除整合包页签后遗留）：收藏页签此前位于 position 5 但代码按 position 6 判断，导致点收藏打不开、显示成错误的下载页；现改为 position 5，收藏恢复正常\n2. 修复从模组/资源包/光影管理页点「下载」按钮跳错页签的问题：pageId→页签位置映射全部错位，现修正（模组→1/资源包→2/世界→3/光影→4/收藏→5），跳转准确\n3. 沿用 v1.0.9 下载源恢复原版、双引擎、仿基岩键位布局、默认内置 Vulkan 驱动与 Java 8/17/21/25 运行时"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v1.0.10:\n1. Fixed download tab mapping bug (left over from removing the modpack tab): the favorites tab is at position 5 but code checked position 6, so favorites could not open and showed a wrong page; now corrected to position 5\n2. Fixed wrong tab when tapping Download from Mod/Resource Pack/Shader management pages: pageId-to-position mapping was all offset; now correct (Mod->1/ResourcePack->2/World->3/Shader->4/Favorites->5)\n3. Keeps v1.0.9 original download sources, dual engine, bedrock key layout, built-in Vulkan driver, Java 8/17/21/25 runtimes"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v1.0.10/FCL-CE-1.0.10.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 109,
     "versionName": "1.0.9",
     "date": "2026-12-13",
