@@ -4,7 +4,7 @@ FCL-CE 尊重知识产权，遵守数字千年版权法（DMCA）及相关版权
 
 ## 我们的原则
 
-1. **只分发自己有权分发的代码**：本项目以 GPL-3.0 发布，完整保留上游 FCL-Team、PojavLauncher、Boat、horizon/starling 及各第三方组件的版权声明与许可证，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+1. **只分发自己有权分发的代码**：本项目以 GPL-3.0 发布，完整保留上游 FCL-Team、PojavLauncher、Boat 及各第三方组件的版权声明与许可证，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 2. **不分发游戏本体**：仓库与 APK 均不含任何 Minecraft jar、材质、音效、字体或官方模组。游戏文件由用户通过自己的正版账号、从 Mojang 官方 CDN 下载到自己的设备；本项目不对游戏文件做二次分发。
 3. **账号认证合规**：保留 Microsoft 正版登录；离线账户仅供已拥有正版账号的玩家在无网络时临时使用，不作为绕过正版验证的途径。
 4. **无任何官方关联**：本项目未经 Mojang 或 Microsoft 批准，与二者无关联（NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT）。Minecraft 是 Mojang Synergies AB 的商标。
