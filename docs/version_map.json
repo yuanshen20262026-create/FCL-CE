@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 9,
+    "versionName": "0.0.9",
+    "date": "2026.12.18",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "\n本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n属于 0.0.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。\n\nv0.0.9 是一个 bug 修复版，聚焦两处你实际反馈的问题：Vulkan 支持检测误报、按键布局分享码过长。没有新功能堆叠，只把这两处做对。\n\n【修复一：Vulkan 支持检测不再误报一片红字】\n\n此前检测弹窗把「驱动没有上报某个扩展名」直接等同于「该能力缺失」，于是像 VK_KHR_dynamic_rendering、VK_KHR_synchronization2、VK_EXT_vertex_attribute_divisor 这类已经被 Vulkan 核心吸纳的能力，即使设备完全可用，也会被标红成「（缺失）」，看上去像整台设备都不支持 Vulkan。\n\n- 按真实能力判定：对已核心化的扩展，改看对应的核心特性位（dynamicRendering / synchronization2 / vertexAttributeInstanceRateDivisor）。核心特性可用即视为支持，不再只看扩展名。\n- 正向标注：这类能力会显示「已由 Vulkan 核心特性提供（无需扩展即可用）」的绿色说明，而不是红色「缺失」。\n- shim 补齐保持一致：vkshim 已能补齐的 divisor 合成、fillModeNonSolid 模拟仍按可用处理；真正无法补齐的条目才保留红色「缺失」。\n- 总体结论与启动判定同步改用真实能力，避免「检测说能用、启动又拦」的自相矛盾。\n\n举例：截图里那台 Adreno / 26.3 设备，dynamic_rendering 与 synchronization2 由核心特性提供，现在显示为可用；fillModeNonSolid 仍由 shim 补齐为可用；没有 KHR 别名可合成的 divisor 才保留为真实缺失。\n\n【修复二：按键布局分享码缩短，支持长按复制】\n\n- 分享码改用 GZIP 压缩后再编码，JSON 里大量重复的样式与坐标字段名压缩率很高，短码通常只有原来的 1/5～1/10，聊天软件里一屏能放下。\n- 新码用 URL 安全的字符表（去掉 + / 和填充 =），复制粘贴到微信、QQ 不会被转义或截断。\n- 导出弹窗里长按分享码文本即可复制整段，不必再点「复制分享码」按钮；按钮仍保留。\n- 完全兼容旧码：以 FCLCE1: 开头的旧分享码仍可正常导入；新码以 FCLCE2: 开头，导入时两种前缀自动识别。\n\n【协议与签名】GPL-3.0，保留 FCL-Team 署名；包名 com.tungsten.fcl.debug；签名指纹不变（b8f82162…b765），v2+v3 签名，可覆盖安装、存档保留。\n\n下载：FCL-CE-0.0.9.apk"
+      },
+      {
+        "lang": "en",
+        "text": "\nfclce v0.0.9 - a bug-fix release focused on two issues you reported: false Vulkan capability warnings and over-long control-layout share codes. No feature pile-up; just these two fixed properly.\n\n[Fix 1: Vulkan support check no longer floods the screen with red \"missing\"]\n\nThe check dialog previously equated \"driver did not report an extension name\" with \"the capability is missing\". Capabilities already promoted into the Vulkan core - such as VK_KHR_dynamic_rendering, VK_KHR_synchronization2 and VK_EXT_vertex_attribute_divisor - were flagged red even when fully usable, making the whole device look unsupported.\n\n- Judge by real capability: for promoted extensions, check the corresponding core feature bit (dynamicRendering / synchronization2 / vertexAttributeInstanceRateDivisor). If the core feature is available, treat it as supported instead of looking only at the extension name.\n- Positive label: such capabilities now show \"Available via Vulkan core features (no extension needed)\" instead of a red \"missing\".\n- shim parity: capabilities that vkshim can fill (divisor synthesis, fillModeNonSolid emulation) stay marked as usable; only genuinely unfillable items keep the red \"missing\" label.\n- The overall verdict and launch decision now use the same real-capability logic, so the check and the actual launch no longer contradict each other.\n\nExample: on the Adreno / 26.3 device in the screenshot, dynamic_rendering and synchronization2 come from core features and now show as available; fillModeNonSolid stays usable via shim; only the divisor with no KHR alias to synthesize from remains genuinely missing.\n\n[Fix 2: shorter control-layout share code, long-press to copy]\n\n- Share codes are now GZIP-compressed before encoding. JSON's many repeated style/coordinate field names compress very well, so a short code is typically 1/5 to 1/10 of the original - fits on one line in chat apps.\n- The new code uses a URL-safe alphabet (no + / or padding =), so copying into WeChat/QQ will not be escaped or truncated.\n- In the export dialog, long-press the share code text to copy the whole thing; the Copy button remains as well.\n- Fully backward compatible: old FCLCE1: codes still import; new codes use FCLCE2:, and the importer recognizes both prefixes automatically.\n\n[License & signing] GPL-3.0, FCL-Team authorship preserved; package com.tungsten.fcl.debug; unchanged signature b8f82162...b765 with v2+v3 signing, safe in-place update that keeps saves.\n\nDownload: FCL-CE-0.0.9.apk"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.0.9/FCL-CE-0.0.9.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 8,
     "versionName": "0.0.8",
     "date": "2026.12.18",
