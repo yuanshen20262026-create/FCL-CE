@@ -1,5 +1,64 @@
 # Changelog
 
+## [0.0.7] - 2026-12-18
+
+### 中文
+
+
+本版为社区开发非官方版本，与 FCL-Team 官方无关。官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+
+本版在 v0.0.6 的基础上继续夯实三件事：红石联机再加固、诊断规则库扩容、更新链与合规文案清理。属 `0.0.x` 社区版线，与历史上的 `1.x` 旧包无关（旧包与旧 tag 已从本仓库全部移除）。
+
+【红石联机再加固】
+
+v0.0.6 修好了"节点为空、拿不到公网地址"，本版进一步解决"接口卡住、节点选得慢、失败原因看不懂"：
+
+- 官方接口请求加超时上限：节点列表请求 5 秒超时，超时立即走内置兜底节点，不再因为官方接口无响应而长时间卡在"正在建立隧道"。
+- 多内置种子节点 + 延迟探测选优：内置官方与备用两个种子节点，面板加载/刷新时对每个节点做 TCP 探测（1.2 秒超时），按延迟从快到慢排序并置顶最快可用节点；不可达节点保留在列表末尾，不会消失。
+- 新增「刷新节点」按钮：联机面板可直接重新拉取并按当前网络状况测速排序，无需重开面板。
+- 失败诊断人话化：隧道启动失败时按日志特征分类提示——节点拒绝连接、连接超时、DNS 解析失败、执行权限不足、端口被占用、节点鉴权失败——分别给出可操作建议，不再把整段堆栈塞进状态栏。
+
+【诊断规则库扩容】
+
+- 已知问题库 `known_issues.json` 由 6 条扩充到 12 条：新增 Java 21 需求（`class file version 65`）、Fabric/Forge 混装、重复模组、存档损坏（区块/`level.dat`）、显存不足、OpenGL 调用错误等常见故障的识别；其中 Java 21 / 显存不足 / OpenGL 错误带一键修复动作（切换 Java / 切换 Zink 渲染器），其余给出去往模组页排查的导航或处理建议。
+- 渲染器兼容库 `renderer_compat.json` 由 3 条扩充到 6 条：新增 OptiFine 与 Vulkan/VirGL、光影模组与 Vulkan、VR 模组与渲染器的兼容性提示与推荐组合。
+
+【更新链与合规清理】
+
+- 修复"无法检查更新"：国内网络下 `raw.githubusercontent.com` 常被阻断，导致检查更新一直失败。中文环境改为优先走 jsDelivr CDN（`cdn.jsdelivr.net` / `fastly.jsdelivr.net`，国内可访问），失败自动回退 raw；英文环境反之。三处指向同一份版本表，内容一致，仅换网络通道。
+- 清理过时版本表：删除仓库根目录残留的旧 `version_map.json`（内容停留在上游 1.3.5.1），统一以 `docs/version_map.json` 为准，消除"仍存在旧版本"的误判来源。
+- 合规文案复核：把启动器内仍以旧名称自称的用户可见文案（欢迎语、权限提示、崩溃提示、整合包与模组提示、联机教程、推广文案等）统一为 fclce；移除社区说明中与"免费社区版"定位冲突的入群付费描述。
+- 桌面应用名统一为 fclce：修正 fordebug 变体里 `app_name` 仍为 `FCL-CE` 的历史遗漏（v0.0.6 及以前桌面图标显示旧名），本版起显示 fclce。
+- 桌面应用名统一为 fclce：修正 fordebug 变体里 app_name 仍为 FCL-CE 的历史遗漏（v0.0.6 及以前桌面图标显示旧名），本版起显示 fclce。
+- 保留 FCL-Team 上游署名、官方版地址、GPL-3.0 声明与其他启动器（HMCL / PCL CE）的客观指代。
+
+【延续功能】
+
+v0.0.1–v0.0.6 全部功能保留：红石联机三层兜底、冲突静默自动修复、依赖全自动补全、渲染器托管与版本跟随、已知冲突规则库与一键修复、稳定配置回退、崩溃诊断与反馈包、导入前快检、模组依赖图谱、布局分享码、合规面板、可验证构建、Java 推荐等。已移除全部 Rust / Starling / horizon 组件及 native 库；更新检查指向本项目自有仓库。
+
+【协议与签名】
+
+- 许可证：GPL-3.0（保留上游版权与署名）
+- 包名 `com.tungsten.fcl.debug`　versionCode 7 / versionName 0.0.7
+- 签名指纹：`b8f82162…b765`（v2+v3），与历史版本一致，可覆盖安装、存档保留
+- 本版未引入任何新的第三方依赖
+
+下载：FCL-CE-0.0.7.apk
+
+### English
+
+fclce v0.0.7 - builds on v0.0.6 with three focus areas: stronger Redstone Online, expanded diagnosis rules, and update-chain/compliance cleanup. Part of the 0.0.x community line; old 1.x packages and tags were all removed.
+
+[Redstone Online hardening] The official node API now has a 5s timeout and falls back to built-in seeds immediately instead of hanging. Two built-in seed nodes are TCP-probed (1.2s timeout) and sorted by latency, fastest first; unreachable nodes stay in the list. A new "Refresh nodes" button re-probes on demand. Startup failures are classified into actionable hints (connection refused / timeout / DNS failure / permission / port in use / auth failure) instead of dumping raw stack traces.
+
+[Expanded rule libraries] known_issues.json grows from 6 to 12 rules, adding Java 21 requirement, Fabric/Forge mixing, duplicate mods, corrupted worlds, out-of-GPU-memory and OpenGL errors; some carry one-tap fixes (switch Java / switch to Zink). renderer_compat.json grows from 3 to 6 rules, adding OptiFine, shaders and VR mod compatibility hints.
+
+[Update chain & compliance] Removed the stale root version_map.json (left at upstream 1.3.5.1); docs/version_map.json is now the single source of truth. User-facing self-references were unified to "fclce" and a misleading paid-group-join note was removed. Upstream FCL-Team authorship, official URL and GPL-3.0 notices are preserved.
+
+All v0.0.1-v0.0.6 features retained. GPL-3.0, same signature b8f82162...b765 (v2+v3), no new third-party dependency.
+
+[Update check fix] raw.githubusercontent.com is often blocked in mainland China, so update checks kept failing. Chinese locale now tries jsDelivr CDN (cdn.jsdelivr.net / fastly.jsdelivr.net, reachable domestically) first and falls back to raw; English locale does the reverse. All channels serve the same version map; only the network route differs.
+
 ## [0.0.6] - 2026-12-18
 
 ### 中文
