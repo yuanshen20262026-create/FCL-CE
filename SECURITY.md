@@ -1,6 +1,6 @@
 # Security Policy / 安全策略
 
-FCL-CE 重视用户设备、账户凭据与游戏存档的安全。本文件说明Supported Versions（受支持版本）、如何私下报告漏洞，以及本项目的签名与构建可验证性现状与路线图。
+FCL-CE 重视用户设备、账户凭据与游戏存档的安全。本文件说明受支持版本（Supported Versions）、如何私下报告漏洞，以及本项目的签名与构建可验证性现状与路线图。
 
 ## 受支持版本 / Supported Versions
 
