@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 5,
+    "versionName": "0.0.5",
+    "date": "2026-12-18",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v0.0.5 —— 从「检测与提醒」走向「自动修复与托管」。上一版让崩溃原因看得懂、修复能一键完成；这一版把决定权交给规则，让日常使用不再需要用户理解「升级/降级」或面对一堆渲染器选项。\n\n【模组管理：从冲突检测到自动修复与托管】\n1. 冲突静默自动修复：设置中开启后，检测到模组版本冲突时按规则库自动切换到匹配当前游戏版本的本地版本，完成后仅在通知栏告知结果，不再每次弹窗让人做决定。需要移除的高风险冲突仍需手动确认。\n2. 依赖全自动补全：导入模组时自动解析其强制前置，汇总成一份缺失清单，用户只需确认一次即可批量处理，不再逐个手动搜索安装。\n\n【渲染器：从预警到托管配置】\n3. 渲染器托管模式：开启后不再让用户面对 Holy-GL4ES / LTW / Vulkan 等选项；启动器根据设备 GPU 型号与当前模组列表在后台自动选定经过验证的渲染器组合，常规菜单隐藏，仅「高级设置」可见可改。\n4. 渲染器配置版本跟随：每个游戏版本记住自己的渲染器，切换版本或导入整合包时自动恢复，消除「换版本忘改渲染器导致崩溃」的高频失误。\n\n【延续功能】\nv0.0.1–v0.0.4 的全部功能（已知冲突规则库与一键修复、稳定配置回退、崩溃诊断与反馈包、导入前快检、渲染器智能推荐、依赖图谱、布局分享码、合规面板等）均保留。\n\n【协议与签名】\nGPL-3.0，完整保留上游版权；签名指纹与历史一致（b8f82162…b765），可覆盖安装，存档保留。本版未引入任何新的第三方依赖。"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v0.0.5 — from 'detect and warn' to 'auto-fix and manage'. The previous release made crash causes readable and fixes one tap away; this release hands decisions to the rule set, so daily use no longer requires understanding 'upgrade/downgrade' or facing a wall of renderer options.\n\n【Mod management: from conflict detection to auto-fix and management】\n1. Silent auto-fix for conflicts: once enabled in settings, detected mod version conflicts are automatically switched to the local version matching the current game version per the rule set, with the result reported only in the status bar instead of a popup every time. High-risk conflicts that require removal still need manual confirmation.\n2. Full dependency auto-fill: when importing mods, required prerequisites are parsed automatically and summarized into one missing list; confirm once to handle them in batch instead of searching and installing one by one.\n\n【Renderer: from warning to managed configuration】\n3. Managed renderer mode: once enabled, no more Holy-GL4ES / LTW / Vulkan choices for users; the launcher picks a verified renderer combination in the background based on device GPU and the current mod list, hidden from the normal menu and available only in advanced settings.\n4. Per-version renderer: each game version remembers its own renderer and restores it automatically when switching versions or importing a modpack, eliminating the frequent mistake of forgetting to change the renderer after a version switch.\n\n【Carried over】\nAll v0.0.1–v0.0.4 features (known-issue rule library and one-tap fix, stable config rollback, crash diagnosis and feedback pack, pre-import check, smart renderer recommendation, dependency graph, layout share codes, compliance panel) are retained.\n\n【License & signature】\nGPL-3.0 with upstream copyright preserved; same signing fingerprint (b8f82162…b765), safe in-place update, saves preserved. No new third-party dependency."
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.0.5/FCL-CE-0.0.5.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 4,
     "versionName": "0.0.4",
     "date": "2026-12-18",
