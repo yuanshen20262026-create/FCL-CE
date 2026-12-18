@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 2,
+    "versionName": "0.0.2",
+    "date": "2026-12-18",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v0.0.2 —— 纯 Java 引擎、合规瘦身的可用性升级版。在 GPL-3.0 框架内把「可用性」与「可控性」补回来，不是功能缩水版。\n\n【新增功能】\n1. 模组依赖图谱 2.0：模组页新增「依赖图谱分析」，本地解析 fabric.mod.json / mods.toml / mcmod.info 的依赖声明，构建可视化依赖图，高亮缺失前置与版本不匹配条目，缺失前置可一键跳转到模组下载页按 id 搜索。\n2. 按键布局分享码：控制布局管理页新增「导入/导出分享码」，可将完整触控方案（含按键数据）编码为一段码分享给他人，对方粘贴即可一键应用，无需联网、不触碰版权内容。\n3. 应用内合规面板：关于页新增「合规与许可证」，以可读方式展示随包分发的第三方组件与许可证摘要，把 GPL-3.0 兼容承诺从后台文件变成前台可查功能。\n4. 可验证构建与签名：关于页新增「构建与签名校验」，运行时读取真实签名指纹、APK SHA-256、构建 Commit 与时间，并与构建时注入的期望指纹自动比对，用户可自行核验分发完整性。\n5. Java 智能推荐：版本设置页新增「Java 智能推荐」，按游戏官方 Java 要求与已安装 JRE 计算最兼容版本，说明原因并支持一键应用/前往安装。\n6. 崩溃诊断报告：游戏崩溃页新增「生成诊断报告」，汇总应用版本、构建 Commit、设备/系统信息、签名指纹与末尾关键日志，一键复制便于社区提问。\n\n【延续 v0.0.1】\n- 纯 Java 引擎，移除全部 Rust / Starling / horizon 组件与 native 库。\n- 模组简介离线翻译、智能冲突检测、渲染器兼容提示、仿基岩控制方案、鸿蒙卓易通适配。\n- 更新检查指向本项目自有仓库，不引导至上游 FCL APK。\n\n【协议与签名】\nGPL-3.0，完整保留上游版权声明；签名指纹与历史一致（b8f82162…b765），可覆盖安装，存档保留。"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v0.0.2 - a usability upgrade of the pure-Java, compliance-focused build. Within the GPL-3.0 framework it restores usability and control; it is not a feature-stripped build.\n\n[New features]\n1. Mod Dependency Graph 2.0: a new Dependency Graph button on the mods page parses fabric.mod.json / mods.toml / mcmod.info locally, builds a visual dependency graph, highlights missing prerequisites and version mismatches, and lets you jump straight to downloading a missing prerequisite by id.\n2. Layout Share Codes: the controller manager gains Import/Export Share Code. Encode a complete touch layout (including buttons) into a code you can send to a friend, who pastes it to apply instantly - no network, no copyrighted content.\n3. In-app Compliance Panel: About now has Compliance and Licenses, presenting bundled third-party components and license summaries in readable form, turning the GPL-3.0-compatible promise into a checkable feature.\n4. Verifiable Build and Signature: About now has Build and Signature Verification, reading the real signature fingerprint, APK SHA-256, build commit and time at runtime and comparing the fingerprint with the build-time value, so users can verify distribution integrity themselves.\n5. Smart Java Recommendation: version settings gains a Java recommendation that computes the most compatible installed JRE from the game's official Java requirement, explains why, and offers one-click apply / install.\n6. Crash Diagnostic Report: the crash screen gains Generate Diagnostic Report, collecting app version, build commit, device/OS info, signature fingerprint and the last log lines into a one-tap copy for community support.\n\n[Carried over from v0.0.1]\n- Pure Java engine, with all Rust / Starling / horizon components and native libraries removed.\n- Offline mod-description translation, smart conflict detection, renderer compatibility hints, Bedrock-style controls, HarmonyOS container support.\n- Update checks read this project's own repository, never redirecting to upstream FCL's APK.\n\n[License and signature]\nGPL-3.0 with upstream copyright preserved; same signing fingerprint as before (b8f82162...b765): safe in-place update, saves preserved."
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.0.2/FCL-CE-0.0.2.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 1,
     "versionName": "0.0.1",
     "date": "2026-12-17",
