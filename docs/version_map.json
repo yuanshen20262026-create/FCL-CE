@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 4,
+    "versionName": "0.0.4",
+    "date": "2026-12-18",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v0.0.4 —— 把「失败路径」走通的版本。目标不是堆功能，而是让启动器从「能启动」进化到「启动失败时知道怎么办」：崩溃原因看得懂、修复动作一键完成、渲染器配置自动推荐。\n\n【这次更新对你意味着什么】\n1. 崩溃诊断：把「天书日志」翻译成「人话」。内置可更新的已知冲突规则库（assets/known_issues.json），匹配到 Create+GL4ES、缺前置、内存不足、Java 版本不符等已知问题时，直接给出人话提示，并提供「应用修复并重试」按钮——自动切换渲染器/调高内存/切换 Java 后重启生效。\n2. 一键回退稳定配置：每次成功进入启动器会静默保存当前渲染器/内存/Java 快照；尝试新配置崩溃后，可在崩溃页一键回退到上一个已知可用组合。\n3. 模组事前预防：导入前快速读取模组元数据，校验加载器类型与游戏版本，明显不匹配时先提示再决定是否导入，不再导入后静默失败。\n4. 渲染器智能推荐：根据设备 GPU（Adreno/Mali/PowerVR）与已装模组，给出首选渲染器及理由，支持「应用推荐」一键落地；知名模组的渲染器预设自动绑定，把兼容工作前置。\n5. 基础体验：从 v0.0.2 升级时自动迁移旧版关键设置，避免更新丢配置；首次启动或连续启动失败时，提供「选推荐版本→应用安全渲染器→完成启动」的最小可用路径引导。\n\n【延续功能】\nv0.0.1–v0.0.3 的全部功能（依赖图谱、布局分享码、合规面板、可验证构建、Java 推荐、崩溃日志可读化、反馈包、安装前校验等）均保留。\n\n【协议与签名】\nGPL-3.0，完整保留上游版权；签名指纹与历史一致（b8f82162…b765），可覆盖安装，存档保留。本版未引入任何新的第三方依赖。"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v0.0.4 — the release that makes the failure path work. The goal is not more features, but evolving the launcher from 'it launches' to 'when it fails, you know what to do': readable crash causes, one-tap fixes, and automatic renderer recommendations.\n\n【What this update means for you】\n1. Crash diagnosis that speaks human: an updatable known-issue rule library (assets/known_issues.json) matches Create+GL4ES, missing prerequisites, low memory, wrong Java version and more, shows plain-language hints, and offers an 'Apply Fix & Retry' button that switches renderer / raises memory / changes Java, then restarts to apply.\n2. One-tap rollback to a stable config: every successful launcher entry silently snapshots the current renderer/memory/Java; after a bad config crashes, roll back to the last known-good combo from the crash screen.\n3. Preventive mod checks: before import, mod metadata is read to validate loader type and game version; obvious mismatches are flagged first so you can decide, instead of failing silently after import.\n4. Smart renderer recommendation: based on your device GPU (Adreno/Mali/PowerVR) and installed mods, a preferred renderer with reasons is suggested, with one-tap apply; known-mod renderer presets are bound up front.\n5. Basics: old key settings are auto-migrated when upgrading (no config loss); first launch or repeated failures trigger a minimal quick-start guide (pick a recommended version -> apply a safe renderer -> launch).\n\n【Carried over】\nAll v0.0.1–v0.0.3 features (dependency graph, layout share codes, compliance panel, verifiable build, Java recommendation, readable crash logs, feedback pack, install preflight) are retained.\n\n【License & signature】\nGPL-3.0 with upstream copyright preserved; same signing fingerprint (b8f82162…b765), safe in-place update, saves preserved. No new third-party dependency."
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.0.4/FCL-CE-0.0.4.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 3,
     "versionName": "0.0.3",
     "date": "2026-12-18",
