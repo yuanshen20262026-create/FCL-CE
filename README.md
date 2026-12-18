@@ -4,6 +4,15 @@ FCL-CE 是一个 Android 上的 Minecraft Java 版启动器社区版，基于 FC
 
 它使用标准的 Java 虚拟机运行 Minecraft Java 版，支持正版 Microsoft 登录、离线账户、版本与模组管理、自定义控制布局等完整功能。界面和下载逻辑沿用上游 FCL，玩家看到的是熟悉的启动器。
 
+## 项目文档
+
+- [SECURITY.md](SECURITY.md) — 安全策略：受支持版本、私下报告漏洞渠道、签名指纹与构建可验证性现状/路线图
+- [CONTRIBUTING.md](CONTRIBUTING.md) — 贡献指南：PR、代码风格、AI 生成贡献政策
+- [上游同步策略](docs/UPSTREAM_SYNC.md) — 如何跟进 FCL 上游的安全补丁与 bug 修复
+- [功能透明度与下载风险说明](docs/TRANSPARENCY.md) — 离线翻译/冲突检测的隐私说明、游戏下载的合规定位与许可证状态
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — 第三方组件许可证清单
+- [DMCA.md](DMCA.md) — 版权投诉处理渠道
+
 ## 特性
 
 - **标准 Java 引擎**：通过内置或设备提供的 Java 运行时（JRE 8 / 17 / 21 / 25）运行 Minecraft Java 版，兼容性好。
