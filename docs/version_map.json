@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 10,
+    "versionName": "0.1.0",
+    "date": "2026.12.18",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n属于 0.0.x/0.1.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。\n\nv0.1.0 同步 FCL 原版 1.3.5.3 的四项修复，并保留 FCL-CE 自有的诊断/修复功能。四项全部来自上游，逐项落地如下：\n\n【1. 内置 JRE 25 更新至 25.0.6（上游 #2063 #2090）】\n- 四套 jre25 资产（universal + arm/arm64/x86_64）整体替换为 OpenJDK 25.0.6（原 25.0.5.1），resource version 4→5。\n- 修复 JLI Holder 方法缺失导致的启动失败。已安装的旧运行时会在下次启动按 version 自动重新解压，无需清除数据。\n\n【2. 崩溃页长日志黑屏闪退修复（上游 #2109）】\n- 日志改为 IO 线程流式扫描建立行偏移索引，用 mmap 按需读取可见行 + LRU 缓存，不再把整份日志读入内存。\n- 日志区改为 RecyclerView 按行虚拟化，只绑定可见行；增加可拖动滚动条，超长日志可直接跳转位置。\n- 超长单行按 UTF-8 字符边界切段，避免半个字符乱码。\n- Fabric 报错区块与 hs_err 路径在流式扫描时同步提取，不改变原支持范围。\n- FCL-CE 自有的诊断摘要、已知问题匹配、一键修复、快照回滚、诊断报告、反馈包全部保留：诊断改用有界采样日志（头+尾各 512KB）喂给规则库，兼顾长日志不 OOM。\n\n【3. MioLibPatcher 相关崩溃修复（上游 #2094 #2102 #2103）】\n- 更新内置 MioLibPatcher.jar（sha1 a34223cc…）：为 msgpack 新增 MessageBuffer 补丁，把 isAndroid 判定改为 false 并回退 Unsafe 实现，修复 MTR 4.0.5 在 java.runtime.name 含 Android 时初始化崩溃。\n- 将 oshi 7.x 的 libc 桩方法改为 transform 时注入目标类自身，删除 OshiLibcFunctionsStub，修复游戏侧 classloader 不暴露 agent jar 内类导致的 NoClassDefFoundError / oshi 初始化失败（连带 AsyncParticles 崩溃）。\n\n【4. 模组列表复选框可见性修复（上游 #2108）】\n- 选中行未勾选的复选框与行背景同色不可见：选中行复选框改用暗色描边（opaqueDkColor），未选中行用主题色。\n- 修正暗色主题下的取色，主题切换后回写 tint，避免被 FCLCheckBox 自身回调覆盖。\n\n【协议与签名】GPL-3.0，保留 FCL-Team 署名；包名 com.tungsten.fcl.debug；签名指纹不变（b8f82162…b765），v2+v3 签名，可覆盖安装、存档保留。\n\n下载：FCL-CE-0.1.0.apk"
+      },
+      {
+        "lang": "en",
+        "text": "fclce v0.1.0 syncs four upstream fixes from FCL 1.3.5.3 while keeping all FCL-CE-specific diagnosis/repair features.\n\n[1. Built-in JRE 25 updated to 25.0.6 (upstream #2063 #2090)]\n- All four jre25 assets (universal + arm/arm64/x86_64) replaced with OpenJDK 25.0.6 (was 25.0.5.1), resource version 4 -> 5.\n- Fixes launch failures caused by missing JLI Holder methods. Already-installed runtimes are re-extracted on next launch via the version check; no data wipe needed.\n\n[2. Crash page long-log black-screen fix (upstream #2109)]\n- Logs are now stream-scanned on the IO thread to build a line-offset index, with mmap on-demand reads of visible lines plus an LRU cache; the whole log is no longer loaded into memory.\n- The log area is now a per-line virtualized RecyclerView that binds only visible rows, with a draggable scrollbar for jumping anywhere in very long logs.\n- Overlong single lines are split at UTF-8 character boundaries to avoid broken characters.\n- Fabric error blocks and hs_err paths are extracted during the streaming scan, without changing the original support scope.\n- FCL-CE's own diagnosis summary, known-issue matching, one-tap fix, snapshot rollback, diagnostic report and feedback pack are all kept: diagnosis uses a bounded log sample (512KB head + tail) so long logs do not cause OOM.\n\n[3. MioLibPatcher crash fixes (upstream #2094 #2102 #2103)]\n- Updated the bundled MioLibPatcher.jar (sha1 a34223cc...): added a MessageBuffer patch for msgpack that forces isAndroid false and falls back to the Unsafe implementation, fixing MTR 4.0.5 initialization crashes when java.runtime.name contains Android.\n- oshi 7.x libc stub methods are now injected into the target class itself at transform time and OshiLibcFunctionsStub is removed, fixing NoClassDefFoundError / oshi init failures (and the related AsyncParticles crash) when the game classloader does not expose agent-jar classes.\n\n[4. Mod list checkbox visibility fix (upstream #2108)]\n- An unchecked checkbox on a selected row was invisible because it matched the row background: selected rows now use a dark outline (opaqueDkColor) for the checkbox, unselected rows use the theme color.\n- Fixed color selection under dark themes; tint is written back after theme switches so it is not overwritten by FCLCheckBox's own callback.\n\n[License & signing] GPL-3.0, FCL-Team authorship preserved; package com.tungsten.fcl.debug; unchanged signature b8f82162...b765 with v2+v3 signing, safe in-place update that keeps saves.\n\nDownload: FCL-CE-0.1.0.apk"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.1.0/FCL-CE-0.1.0.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 9,
     "versionName": "0.0.9",
     "date": "2026.12.18",
