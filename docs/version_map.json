@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 6,
+    "versionName": "0.0.6",
+    "date": "2026-12-18",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "fclce v0.0.6 —— 修复红石联机公网地址获取，并明确社区版合规定位。\n\n【红石联机修复】\n1. 修复官方节点列表接口超时导致节点为空、无法建立隧道、拿不到公网地址的问题：官方接口不可达时自动回退到内置种子节点。\n2. 新增「手动输入中继节点」：长按节点即可填写任意中继地址，长期保存，官方服务不可用时仍可自建/指定中继。\n3. 增强公网地址解析：支持域名/IPv4、可选 scheme 与中文前后缀，并自动跳过本地地址与游戏端口误匹配。\n\n【合规与命名】\n4. 启动器内品牌显示名统一为 fclce；关于页明确「社区开发非官方」并给出官方版地址（FCL-Team/FoldCraftLauncher 1.3.1.5）。\n5. 首页公告改为应用内固定声明，不依赖远程接口；QQ 群更新为 1108565284。\n\n【协议与签名】\nGPL-3.0，完整保留上游 FCL-Team 版权与署名；签名指纹与历史一致（b8f82162…b765），可覆盖安装，存档保留。本版未引入任何新的第三方依赖。"
+      },
+      {
+        "lang": "en",
+        "text": "fclce v0.0.6 — fixes Redstone Online public-address acquisition and clarifies the community-build compliance position.\n\n【Redstone Online fix】\n1. Fixes the issue where the official node-list API timed out, leaving no nodes, no tunnel and no public address: falls back to a built-in seed node when the API is unreachable.\n2. Adds manual relay node entry: long-press the node to input any relay address, persisted locally, so a custom/self-hosted relay works even if the official service is down.\n3. Strengthens public address parsing: supports domain/IPv4 with optional scheme and surrounding text, and skips local addresses and the game port.\n\n【Compliance & naming】\n4. In-app branding unified to fclce; the About page states 'community-developed, unofficial' and links the official build (FCL-Team/FoldCraftLauncher 1.3.1.5).\n5. Home announcement is now a fixed in-app notice (no remote dependency); QQ group updated to 1108565284.\n\n【License & signature】\nGPL-3.0 with upstream FCL-Team copyright and authorship preserved; same signing fingerprint (b8f82162…b765), safe in-place update, saves preserved. No new third-party dependency."
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.0.6/FCL-CE-0.0.6.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 5,
     "versionName": "0.0.5",
     "date": "2026-12-18",
