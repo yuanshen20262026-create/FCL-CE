@@ -7,11 +7,11 @@
     "description": [
       {
         "lang": "zh",
-        "text": "FCL-CE v0.0.1：\n1. 全新起点：以 FCL 上游源码为基础构建的社区版，回归标准 Java 引擎（JRE 8/17/21/25），稳定兼容 Minecraft Java 版。\n2. 精简第三方组件清单，仅保留与 GPL-3.0 兼容的开源组件。\n3. 保留正版 Microsoft 登录、离线账户、版本与模组管理、自定义控制布局与渲染器选项。\n4. 协议 GPL-3.0，完整保留上游版权声明，附 DMCA 与第三方声明。\n5. 签名指纹与历史一致，可覆盖安装，存档保留。"
+        "text": "FCL-CE v0.0.1：\n1. 全新起点：以 FCL 上游源码为基础构建的社区版，回归标准 Java 引擎（JRE 8/17/21/25），稳定兼容 Minecraft Java 版。\n2. 模组增强：模组简介离线翻译（本地词典、零联网）、智能冲突检测与修复建议、渲染器兼容性风险提示。\n3. 操控与适配：新增「Bedrock仿基岩」控制方案（顶部视角/聊天/ESC 三键），鸿蒙/卓易通容器环境适配与可写目录回退。\n4. 合规与体验：离线账户一次性合规提示、关于页 DMCA 与第三方声明入口、多人联机教程入口、全局游戏设置完整保留。\n5. 精简第三方组件清单，仅保留 GPL-3.0 兼容项；协议 GPL-3.0，签名与历史一致，可覆盖安装。"
       },
       {
         "lang": "en",
-        "text": "FCL-CE v0.0.1:\n1. A fresh start: community build based on upstream FCL source, back to the standard Java engine (JRE 8/17/21/25) with stable Minecraft Java Edition compatibility.\n2. Streamlined third-party notices, keeping only GPL-3.0 compatible open-source components.\n3. Keeps Microsoft login, offline accounts, version and mod management, custom controls and renderer options.\n4. GPL-3.0 with upstream copyright preserved; DMCA and third-party notices included.\n5. Same signing fingerprint as before, works as an in-place update, saves preserved."
+        "text": "FCL-CE v0.0.1:\n1. A fresh start: community build based on upstream FCL source, back to the standard Java engine (JRE 8/17/21/25) with stable Minecraft Java Edition compatibility.\n2. Mod enhancements: offline mod-description translation (local dictionary, no network), smart conflict detection with repair suggestions, and renderer compatibility warnings.\n3. Controls & compatibility: a new Bedrock-style control layout (top view/chat/ESC keys), HarmonyOS container adaptation with writable-directory fallback.\n4. Compliance & UX: one-time offline-account notice, DMCA and third-party-license links in About, multiplayer tutorial entries, and full global game settings.\n5. Streamlined third-party notices to GPL-3.0 compatible components only; GPL-3.0 licensed, same signature as before, works as an in-place update."
       }
     ],
     "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.0.1/FCL-CE-0.0.1.apk"
