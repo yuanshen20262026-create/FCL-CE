@@ -25,7 +25,7 @@ v0.0.6 修好了"节点为空、拿不到公网地址"，本版进一步解决"�
 
 【更新链与合规清理】
 
-- 修复"无法检查更新"：国内网络下 `raw.githubusercontent.com` 常被阻断，导致检查更新一直失败。中文环境改为优先走 jsDelivr CDN（`cdn.jsdelivr.net` / `fastly.jsdelivr.net`，国内可访问），失败自动回退 raw；英文环境反之。三处指向同一份版本表，内容一致，仅换网络通道。
+- 修复"无法检查更新"：国内网络下 `raw.githubusercontent.com` 常被阻断，导致检查更新一直失败。统一改为优先走 jsDelivr CDN（`cdn.jsdelivr.net` / `fastly.jsdelivr.net`，国内可访问），失败自动回退 raw（raw 路径边缘缓存可能滞后，故降为兜底）。三处指向同一份版本表，内容一致，仅换网络通道。
 - 清理过时版本表：删除仓库根目录残留的旧 `version_map.json`（内容停留在上游 1.3.5.1），统一以 `docs/version_map.json` 为准，消除"仍存在旧版本"的误判来源。
 - 合规文案复核：把启动器内仍以旧名称自称的用户可见文案（欢迎语、权限提示、崩溃提示、整合包与模组提示、联机教程、推广文案等）统一为 fclce；移除社区说明中与"免费社区版"定位冲突的入群付费描述。
 - 桌面应用名统一为 fclce：修正 fordebug 变体里 `app_name` 仍为 `FCL-CE` 的历史遗漏（v0.0.6 及以前桌面图标显示旧名），本版起显示 fclce。
@@ -57,7 +57,7 @@ fclce v0.0.7 - builds on v0.0.6 with three focus areas: stronger Redstone Online
 
 All v0.0.1-v0.0.6 features retained. GPL-3.0, same signature b8f82162...b765 (v2+v3), no new third-party dependency.
 
-[Update check fix] raw.githubusercontent.com is often blocked in mainland China, so update checks kept failing. Chinese locale now tries jsDelivr CDN (cdn.jsdelivr.net / fastly.jsdelivr.net, reachable domestically) first and falls back to raw; English locale does the reverse. All channels serve the same version map; only the network route differs.
+[Update check fix] raw.githubusercontent.com is often blocked in mainland China, so update checks kept failing. All locales now try jsDelivr CDN first and fall back to raw (raw edge cache can lag for hours, so it is now a fallback). All channels serve the same version map; only the network route differs.
 
 ## [0.0.6] - 2026-12-18
 
