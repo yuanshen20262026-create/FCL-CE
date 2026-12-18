@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 3,
+    "versionName": "0.0.3",
+    "date": "2026-12-18",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v0.0.3 —— 把「基础」做稳、把「路径」铺清的可靠性版本。延续 v0.0.2 的全部功能，本版聚焦安装更新可靠性、崩溃可读化与反馈路径。\n\n【这次更新对你意味着什么】\n· 崩溃不再只看到一堆堆栈：崩溃页顶部会直接给出「诊断结果」，自动识别模组冲突、渲染器/OpenGL 不兼容、内存不足、Java 版本不符、缺前置等问题，并给出「切换渲染器 / 调高内存 / 移除某模组」等可操作建议。\n· 一键反馈包：崩溃页新增「导出反馈包」，自动汇总版本、设备、Android 版本、诊断摘要和关键日志，生成一个可直接附到 Issue 的文件，提问更高效。\n· 导入模组更放心：导入前先检查存储与目录权限，失败会明确告诉你原因（而不是静默失败）；导入后若模组声明的游戏版本与当前实例不符，会列出提醒。\n· 渲染器冲突提前预警：选择渲染器时会检测当前模组是否存在已知冲突（如 Create/Sodium 与 GL4ES），推荐兼容组合，不用等崩溃再排查。\n\n【延续功能】\n依赖图谱 2.0、按键布局分享码、应用内合规面板、可验证构建与签名、Java 智能推荐、崩溃诊断报告、离线翻译、冲突检测、鸿蒙卓易通适配等全部保留。\n\n【协议与签名】\nGPL-3.0，完整保留上游版权；签名指纹与历史一致（b8f82162…b765），可覆盖安装，存档保留。本版未引入任何新第三方依赖。"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v0.0.3 — a reliability release that hardens the basics and clears the support path. It keeps every v0.0.2 feature and focuses on install/update reliability, readable crashes, and feedback.\n\n【What this update means for you】\n· Crashes are no longer just raw stack traces: the crash screen now shows a \"Diagnosis\" section that automatically identifies mod conflicts, renderer/OpenGL incompatibility, low memory, wrong Java version, and missing prerequisites, with actionable suggestions (switch renderer, raise memory, remove a mod).\n· One-tap feedback pack: the crash screen gains \"Export Feedback Pack\", collecting version, device, Android version, the diagnosis and key log lines into a file you can attach to an Issue.\n· Safer mod imports: storage and directory permissions are checked before import with clear failure reasons (no more silent failures); after import, mods whose declared game version mismatches the instance are listed.\n· Early renderer-conflict warnings: choosing a renderer checks your mods for known conflicts (e.g. Create/Sodium with GL4ES) and recommends compatible options, before a crash happens.\n\n【Carried over】\nDependency Graph 2.0, layout share codes, in-app compliance panel, verifiable build & signature, Java recommendation, crash diagnostic report, offline translation, conflict detection, HarmonyOS container support — all retained.\n\n【License & signature】\nGPL-3.0 with upstream copyright preserved; same signing fingerprint as before (b8f82162…b765), safe in-place update, saves preserved. No new third-party dependency in this release."
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.0.3/FCL-CE-0.0.3.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 2,
     "versionName": "0.0.2",
     "date": "2026-12-18",
