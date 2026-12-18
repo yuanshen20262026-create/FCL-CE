@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 8,
+    "versionName": "0.0.8",
+    "date": "2026.12.18",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "\n本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n属于 0.0.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。\n\nv0.0.8 延续 v0.0.6/v0.0.7 的定位——自动修复 / 托管 / 诊断反馈包，本版聚焦把你已有的能力补成「可操作、可回退、可分享」。不堆检测与提醒，只做三项能真正落到手上的补完：世界存档备份、模组配置集与还原点。\n\n【世界存档备份与崩溃前快照】\n\n把「丢档」这个最痛的点补上，并与已有的崩溃诊断反馈包形成闭环。\n\n- 世界一键备份：在世界管理页新增「世界备份」入口，把当前版本 saves 下的全部世界打包成 zip，保存到启动器私有目录下按版本隔离的 `world_backups/` 文件夹（系统文件管理器可访问）。\n- 保留最近 N 份：每次备份后自动清理旧备份，默认保留最近 5 份（可在后续设置中调整，范围 1~20），避免备份本身吃满存储。\n- 一键还原与删除：备份列表按时间倒序展示，逐份可「还原」到 saves 目录或「删除」；还原时不覆盖同名世界，避免误操作冲掉现有存档。\n- 崩溃前自动快照：上次异常退出时由崩溃页打上标记，下次进入启动器自动把最近游玩的世界备份一份再清理标记（默认开启，可关）。这与 v0.0.3/v0.0.4 的崩溃诊断反馈包衔接——先保住档，再看诊断、再修复。\n\n【模组配置集与修复前还原点】\n\n补上「自动修复」一直缺的「可回退」另一半。\n\n- 启用方案预设：设置 → 智能托管新增「模组配置集」。可把当前模组启用状态保存为多套方案（如「正常游玩」「排查模式」「低配模式」），一键切换，按版本隔离保存。排查整合包崩溃时不必手动一个个开关模组。\n- 导出模组清单：一键把当前启用/禁用模组文件名与版本导出为文本并复制到剪贴板，发到群里求助或对比整合包更方便。\n- 修复前自动生成还原点：v0.0.5 的冲突静默自动修复在真正改动模组前，会先保存一份当前启用状态作为还原点；随时可在配置集里「回退到修复前」，一键撤销自动修复的结果。\n\n【构建信息与哈希展示（复核确认）】\n\n关于页的「构建验证」入口在 v0.0.2 已提供本版 APK 的 SHA-256、签名指纹、构建 Commit 与时间，并标注「CE 构建、非官方 FCL」。本版复核确认该能力完整可用，未重复开发。\n\n【兼容与合规】\n\n- 保留 v0.0.1~v0.0.7 全部功能（依赖图谱、分享码、合规面板、可验证构建、冲突静默修复、渲染器托管、红石联机加固、检查更新镜像等）。\n- 纯本地逻辑，无新增第三方依赖，无联网、无密钥。\n- GPL-3.0，保留 FCL-Team 上游署名与官方版地址。"
+      },
+      {
+        "lang": "en",
+        "text": "fclce v0.0.8 - builds on v0.0.6/v0.0.7 positioning (auto-fix / managed / diagnostic feedback) and completes it with \"actionable, reversible, shareable\" features. No more detection-and-reminder piling: three hands-on additions.\n\n[World backup & crash snapshot] New \"World Backup\" entry in world management packs all worlds of the current version into zip files under a per-version world_backups/ folder in app-private storage (accessible via file manager). Keeps the latest N backups (default 5, range 1-20) and prunes old ones. Backup list is time-sorted; each entry can be restored into saves or deleted; restore never overwrites an existing same-named world. Crash snapshot: the crash page marks an abnormal exit, and the next launcher entry auto-backs-up recently played worlds before clearing the flag (on by default) - closing the loop with the existing crash diagnostic feedback pack.\n\n[Mod profiles & pre-fix restore point] Settings -> Smart gains \"Mod Profiles\": save the current enabled/disabled mod state as multiple profiles (normal / troubleshooting / low-end), switch in one tap, stored per version. Export the enabled/disabled mod list as text to clipboard for help requests. Before v0.0.5 silent conflict auto-fix actually changes mods, a restore point is saved; \"roll back before auto-fix\" restores the previous state in one tap.\n\n[Build info review] The About page \"Build Verification\" entry already shows this APK's SHA-256, signature fingerprint, build commit and time, labeled \"CE build, unofficial FCL\"; confirmed intact, no duplicate work.\n\nAll v0.0.1-v0.0.7 features retained. Pure local logic, no new third-party dependency, no network, no API key. GPL-3.0, upstream FCL-Team authorship and official URL preserved. Signature b8f82162...b765 (v2+v3), safe in-place update."
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.0.8/FCL-CE-0.0.8.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 7,
     "versionName": "0.0.7",
     "date": "2026.12.18",
