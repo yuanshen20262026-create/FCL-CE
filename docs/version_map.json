@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 17,
+    "versionName": "0.1.7",
+    "date": "2026.12.19",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n属于社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。\n\nv0.1.7 优化 Modrinth/CurseForge 下载：自动测速择优，每次下载走最快的源。\n\n【优化：下载自动测速择优】\n- 问题：Modrinth 下载太慢，固定走某个源（镜像或官方）无法适应网络变化——镜像有缓存时快、但回源时反而更慢。\n- 实现：下载前对来自不同主机的候选 URL（Modrinth 官方 CDN cdn.modrinth.com + MCIM 镜像 mod.mcimirror.top 等）并发测速，各发起一次限时探测（最多 2.5 秒、512KB），按实测下载速率从快到慢排序后再正式下载。\n- 效果：镜像快就走镜像、官方快就走官方，每次下载动态选择当前最快的源；同主机的游戏依赖 URL 不受影响，探测失败自动排末尾兜底。\n\n下载：FCL-CE-0.1.7.apk"
+      },
+      {
+        "lang": "en",
+        "text": "fclce v0.1.7 adds automatic speed-based source selection for Modrinth/CurseForge downloads.\n\n[Improvement: auto speed-test and pick fastest source]\n- Issue: Modrinth downloads were slow; a fixed source (mirror or official) cannot adapt — the mirror is fast when cached but slower when it has to fetch from origin.\n- Implementation: before downloading, candidates from different hosts (Modrinth official CDN cdn.modrinth.com + MCIM mirror mod.mcimirror.top, etc.) are speed-tested concurrently with a short probe (max 2.5s / 512KB), then sorted by measured download speed before the real download.\n- Result: dynamically picks the fastest source each time — mirror when fast, official when faster; same-host game dependency URLs are unaffected, failed probes fall to the end as fallback.\n\n[License & signing] GPL-3.0, FCL-Team authorship preserved; package com.tungsten.fcl.debug; unchanged signature b8f82162...b765 with v2+v3 signing, safe in-place update that keeps saves.\n\nDownload: FCL-CE-0.1.7.apk"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.1.7/FCL-CE-0.1.7.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 16,
     "versionName": "0.1.6",
     "date": "2026.12.19",
