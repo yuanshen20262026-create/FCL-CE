@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 16,
+    "versionName": "0.1.6",
+    "date": "2026.12.19",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n属于社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。\n\nv0.1.6 修复整合包/资源包/世界/光影下载、切换分类、搜索等场景下偶发“无法使用 CurseForge”的问题。\n\n【修复：CurseForge 各分类偶发“无法使用”】\n- 问题：免 key 镜像（mod.mcimirror.top）只稳定缓存 Mod，对整合包/资源包/世界/光影等分类频繁返回 502；此前所有 CurseForge API 请求只走镜像单个 URL、且不重试，镜像一抖就导致搜索/分类/文件/指纹全部失败。\n- 修复（对齐上游 HMCL #5030）：CurseForge 搜索改为多候选 URL（镜像+官方），逐个尝试、失败自动回退；给所有 CurseForge API 请求统一加 6 次重试；Modrinth 详情/版本/分类/指纹接口同步加 4 次重试。\n- 效果：整合包/资源包/世界/光影下载与切标签/搜索不再因镜像抖动而失败；注入有效 API key 时官方源可覆盖全部分类。\n\n下载：FCL-CE-0.1.6.apk"
+      },
+      {
+        "lang": "en",
+        "text": "fclce v0.1.6 fixes intermittent \"CurseForge unavailable\" errors when downloading modpacks/resource packs/worlds/shaders, switching categories, or searching.\n\n[Fix: intermittent \"CurseForge unavailable\" across categories]\n- Issue: the keyless mirror (mod.mcimirror.top) only reliably caches mods and frequently returns 502 for modpacks/resource packs/worlds/shaders; all CurseForge API calls used a single mirror URL with no retry, so any mirror hiccup failed search/categories/files/fingerprints.\n- Fix (aligned with upstream HMCL #5030): CurseForge search now uses multiple candidate URLs (mirror + official) with automatic fallback; all CurseForge API calls retry up to 6 times; Modrinth detail/version/category/fingerprint endpoints get 4 retries.\n- Result: downloads and category switching/searching no longer fail due to mirror hiccups; with a valid API key, the official source covers all categories.\n\n[License & signing] GPL-3.0, FCL-Team authorship preserved; package com.tungsten.fcl.debug; unchanged signature b8f82162...b765 with v2+v3 signing, safe in-place update that keeps saves.\n\nDownload: FCL-CE-0.1.6.apk"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.1.6/FCL-CE-0.1.6.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 15,
     "versionName": "0.1.5",
     "date": "2026.12.19",
