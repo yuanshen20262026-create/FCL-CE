@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 18,
+    "versionName": "0.1.8",
+    "date": "2026.12.19",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n属于社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。\n\nv0.1.8 修复 v0.1.7 引入的游戏下载变慢问题。\n\n【修复：游戏下载变慢（v0.1.7 测速回归）】\n- 问题：v0.1.7 的测速择优对每个下载任务都重新探测一次；游戏由数百个小文件（依赖库、资源）组成，每个文件都要等一次探测（最多 2.5 秒）才开始下载，累积成巨大延迟，反而更慢。\n- 修复：测速结果按“主机集合”全局缓存（TTL 10 分钟），同一组源（如 BMCLAPI + 官方）只探测一次，之后所有文件直接复用排序结果；同主机集合加互斥锁避免并发重复探测。\n- 效果：游戏首个文件探测一次后，后续数百个文件零探测开销、直接走最快的源；网络变化后 10 分钟自动重测。Modrinth/CurseForge 测速择优保留。\n\n下载：FCL-CE-0.1.8.apk"
+      },
+      {
+        "lang": "en",
+        "text": "fclce v0.1.8 fixes a game-download slowdown introduced by v0.1.7's per-file speed probing.\n\n[Fix: slow game downloads (v0.1.7 speed-probe regression)]\n- Issue: v0.1.7 re-probed speed for every download task; a game consists of hundreds of small files (libraries, assets), each waiting for a probe (up to 2.5s) before downloading — accumulating into a huge delay.\n- Fix: speed results are globally cached per host-set (10-minute TTL); the same source group (e.g. BMCLAPI + official) is probed once and all later files reuse the sorted result; a lock prevents concurrent duplicate probes.\n- Result: after the first file probes once, the following hundreds of files have zero probe overhead; re-probes after 10 minutes. Modrinth/CurseForge speed selection retained.\n\n[License & signing] GPL-3.0, FCL-Team authorship preserved; package com.tungsten.fcl.debug; unchanged signature b8f82162...b765 with v2+v3 signing, safe in-place update that keeps saves.\n\nDownload: FCL-CE-0.1.8.apk"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.1.8/FCL-CE-0.1.8.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 17,
     "versionName": "0.1.7",
     "date": "2026.12.19",
