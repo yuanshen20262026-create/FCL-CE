@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 13,
+    "versionName": "0.1.3",
+    "date": "2026.12.19",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n属于社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。\n\nv0.1.3 新增内置动态壁纸功能：在启动器设置里一键挑选内置高质量动态壁纸，每款壁纸自带一套启动器专属配色，选好后整个启动器 UI 跟着换装。\n\n【新增：内置动态壁纸】\n- 入口：启动器设置 →「启动器背景」分组下新增「内置动态壁纸」一行，右侧「选择」按钮进入选择界面。\n- 选择界面：上方用 VideoView 循环预览当前壁纸（静音不打扰），下方是壁纸缩略图网格；点任意壁纸即可实时切换上方预览，右下角「确定」应用。\n- 两款内置壁纸（无水印原片，随包内置，无需联网）：月下星轨（黑发少女与银白月轮、流光轨迹，主色玫红、辅色银紫）；龙焰剑舞（白发剑士与白龙、粉紫火焰，主色亮紫、辅色玫红）。\n- 专属配色：确定后自动应用该壁纸配套的亮/暗主色与次要色，按钮、进度条、选中态等整个启动器 UI 随壁纸换装；配色实时保存，重启后保留。\n- 实现：复用现有实时视频背景机制（内置视频流写入 live.mp4，由启动器循环播放），不改动你原有的自定义视频背景与音量设置。\n\n下载：FCL-CE-0.1.3.apk"
+      },
+      {
+        "lang": "en",
+        "text": "fclce v0.1.3 adds built-in live wallpapers: pick a bundled animated wallpaper from settings, each with its own signature launcher color theme.\n\n[New: Built-in Live Wallpapers]\n- Entry: Launcher settings, under the Launcher Background group, a new Built-in Live Wallpaper row with a Choose button opens the picker.\n- Picker: a VideoView loops a silent preview of the current wallpaper on top; a thumbnail grid below lets you tap any wallpaper to preview it live, then OK at the bottom-right applies it.\n- Two bundled wallpapers (watermark-free, shipped in-app, no network needed): Moonlit Orbit (dark-haired girl with a silver moon and light trails; crimson primary, silver-purple secondary); Dragon Blaze (white-haired swordsman with a white dragon and pink-purple flames; bright purple primary, crimson secondary).\n- Signature colors: applying a wallpaper also applies its matching light/dark primary and secondary colors, restyling the whole launcher UI (buttons, progress bars, selection states); colors are saved and persist across restarts.\n- Implementation: reuses the existing live video background mechanism (the bundled video stream is written to live.mp4 and looped by the launcher), leaving the custom video background and volume settings untouched.\n\n[License & signing] GPL-3.0, FCL-Team authorship preserved; package com.tungsten.fcl.debug; unchanged signature b8f82162...b765 with v2+v3 signing, safe in-place update that keeps saves.\n\nDownload: FCL-CE-0.1.3.apk"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.1.3/FCL-CE-0.1.3.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 12,
     "versionName": "0.1.2",
     "date": "2026.12.19",
