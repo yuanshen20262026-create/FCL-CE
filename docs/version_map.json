@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 15,
+    "versionName": "0.1.5",
+    "date": "2026.12.19",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n属于社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。\n\nv0.1.5 彻底修复内置动态壁纸选择界面“无法下滑、找不到确定键”的问题（v0.1.4 重发补丁仍未解决）。\n\n【修复：选择界面无法下滑、找不到确定键】\n- 问题：v0.1.4 虽把内容放进 ScrollView 并限制窗口高度，但在部分设备上仍无法滚动到底部的确定键。\n- 修复：重构对话框布局，把“确定/取消”按钮从可滚动内容中移出，固定停靠在对话框底部；上方预览与缩略图区域放入一个占满剩余空间的 ScrollView。窗口高度固定为屏幕高度的 82%。\n- 效果：无论内容多少、屏幕多小，确定键始终固定在底部可见、可点，无需下滑。\n\n下载：FCL-CE-0.1.5.apk"
+      },
+      {
+        "lang": "en",
+        "text": "fclce v0.1.5 thoroughly fixes the built-in live wallpaper picker where the OK button was unreachable (the v0.1.4 republish patch did not resolve it).\n\n[Fix: picker cannot scroll / OK button off-screen]\n- Issue: v0.1.4 put content in a ScrollView and capped the window height, but on some devices the OK button at the bottom was still unreachable.\n- Fix: restructured the dialog layout, moving the OK/Cancel buttons out of the scrollable area and docking them at the bottom; the preview and thumbnails go into a ScrollView that fills the remaining space. Window height is fixed at 82% of the screen.\n- Result: the OK button is always visible and tappable at the bottom regardless of content or screen size, with no scrolling needed.\n\n[License & signing] GPL-3.0, FCL-Team authorship preserved; package com.tungsten.fcl.debug; unchanged signature b8f82162...b765 with v2+v3 signing, safe in-place update that keeps saves.\n\nDownload: FCL-CE-0.1.5.apk"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.1.5/FCL-CE-0.1.5.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 14,
     "versionName": "0.1.4",
     "date": "2026.12.19",
