@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 22,
+    "versionName": "0.2.2",
+    "date": "2026.12.20",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n属于 0.0.x/0.1.x/0.2.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。\n\nv0.2.2 修复 Litematica 投影扩展名笔误导致的蓝图识别与导入失效。\n\n【修复：投影扩展名 .litematica → .litematic】\n- 根因：Litematica 原生投影文件扩展名是 .litematic（结尾无 a），这是官方标准；v0.2.1 误写成 .litematica，真实投影文件被判为非蓝图。\n- 修复：投影后缀集合改为包含正确的 litematic（保留 litematica 做无害兼容）；「自动识别已装载蓝图」可正常列出真实 .litematic 文件。\n- 修复：下载 zip 内的 .litematic 条目不再被过滤，解包后原 zip 移除，Litematica 可直接读取；手动导入文件选择器加入 .litematic。\n- 修复：手动导入的 zip 落地后同样调用 extractSchematics() 解包，与下载自动导入行为一致；解包失败不影响其他文件的导入结果统计。\n\n下载：FCL-CE-0.2.2.apk"
+      },
+      {
+        "lang": "en",
+        "text": "fclce v0.2.2 fixes blueprint detection and import failures caused by a Litematica extension typo.\n\n[Fix: projection extension .litematica -> .litematic]\n- Root cause: Litematica's native schematic extension is .litematic (no trailing \"a\"), the official standard; v0.2.1 used .litematica, so real projection files were rejected.\n- Fix: the extension set now includes litematic (litematica kept as harmless compatibility), so auto-detection lists real .litematic files.\n- Fix: .litematic entries inside downloaded zips are no longer filtered; extraction succeeds and the container is removed so Litematica can read the schematics. The import file picker also accepts .litematic.\n- Fix: zips added manually are unpacked with extractSchematics() too, matching download auto-import; an extraction failure does not affect other files' accounting.\n\n[License & signing] GPL-3.0, FCL-Team authorship preserved; package com.tungsten.fcl.debug; unchanged signature b8f82162...b765 with v2+v3 signing, safe in-place update that keeps saves.\n\nDownload: FCL-CE-0.2.2.apk"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.2.2/FCL-CE-0.2.2.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 21,
     "versionName": "0.2.1",
     "date": "2026.12.20",
