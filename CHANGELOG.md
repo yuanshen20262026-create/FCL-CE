@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.2.3] - 2026-12-20
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x/0.2.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+## 🚀 改进：自更新下载 APK 走 GitHub 镜像
+
+- **问题**：检查更新虽已支持 jsDelivr/fastly/raw 多镜像，但点「更新」下载 APK 时仍直连 `github.com` 的 Release 资产地址，国内常被限速或阻断，导致更新慢甚至失败。
+- **修复**：下载改为候选 URL 列表——`https://gh-proxy.com/` + 完整原始 Release URL（镜像优先），原始 `github.com` 直连作为兜底；复用 `FileDownloadTask` 多 URL 回退与重试能力，下载引擎不变。
+- **严格镜像优先**：更新下载启用保序模式（preserveUrlOrder=true），跳过测速与重排，严格按候选顺序先试 gh-proxy 镜像；镜像失败后自动回退 github.com 直连，确保国内用户始终走镜像源。
+- **范围**：检查更新逻辑保持不变；架构判断（arm64-v8a / armeabi-v7a / x86 / x86_64）保持原样，仅对最终下载 URL 做镜像化。
+- **版本**：versionCode 23 / versionName 0.2.3。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved, signature b8f82162...b765 (v2+v3), safe in-place update that keeps saves.
+
+## Improvement: update APK download uses a GitHub mirror
+
+- **Issue**: update checks already tried jsDelivr/fastly/raw mirrors, but tapping Update still downloaded the APK directly from `github.com` Release assets, which is often throttled or blocked in mainland China and made updates slow or fail.
+- **Fix**: the download now takes a candidate URL list - `https://gh-proxy.com/` plus the full original Release URL (mirror first), with the original `github.com` URL kept as fallback. It reuses `FileDownloadTask`'s built-in multi-URL fallback and retry; the download engine is unchanged.
+- **Strict mirror-first**: update downloads use preserve-order mode (preserveUrlOrder=true), skipping speed probing and reordering. The gh-proxy mirror is always tried first and github.com direct is only a fallback when the mirror fails, so mainland users always go through the mirror.
+- **Scope**: update-check logic is unchanged; architecture selection (arm64-v8a / armeabi-v7a / x86 / x86_64) is untouched - only the final download URL is mirrored.
+- **Version**: versionCode 23 / versionName 0.2.3.
+
 ## [0.2.2] - 2026-12-20
 
 ### 中文
