@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.2.0] - 2026-12-20
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x/0.2.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+## 🐛 修复：下载页「蓝图」标签空列表（v0.1.9 回归）
+
+- **现象**：v0.1.9 新增的「蓝图」标签点进去始终为空，无法下载投影文件。
+- **根因**：CurseForge API v1 没有「蓝图」独立 class（官方 class 仅 5/6/12/17/4471/4546/4559/6552/6945）；v0.1.9 误把 `406` 当作蓝图 classId，而 406 实为 Mods 下的 World Gen 分类，以 `classId=406` 搜索恒返回 0 条。
+- **修复**：改用 Worlds class（`classId=17`）作为投影文件数据源——实测该分类下确有真实投影文件（如 Tiananmen_Gate、Litematica Hub 等）。
+- **体验优化**：蓝图标签首开预置默认搜索词 `schematic`（实测返回 19 条真实投影），避免直接展示 6809 条世界存档 .zip（Litematica 读不了）；仅全新状态预置，用户清空搜索词后仍可查看全部 Worlds 内容。
+- **排查**：依 systematic-debugging 纪律复核 v0.1.5～v0.1.8 改动（测速缓存、CF 多 URL 重试、壁纸选择器），未发现其它确定性 bug，未做无关改动。
+
+### 英文
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved, signature b8f82162...b765 (v2+v3), safe in-place update that keeps saves.
+
+## Bugfix: empty Blueprint download tab (v0.1.9 regression)
+
+- Symptom: the Blueprint tab added in v0.1.9 was always empty.
+- Root cause: CurseForge API v1 has no "Blueprint" class; v0.1.9 wrongly used `406` as classId, which is actually the World Gen category under Mods, so `classId=406` always returned 0 results.
+- Fix: switched to the Worlds class (`classId=17`) as the projection-file source, which contains real schematics (e.g. Tiananmen_Gate, Litematica Hub).
+- UX: the Blueprint tab now pre-fills the search keyword `schematic` on first open (19 real schematics), avoiding 6809 world saves (.zip) that projection mods cannot read; only applied to a fresh state, so users can still clear the keyword to browse all Worlds.
+
 ## [0.1.9] - 2026-12-20
 
 ### 中文
