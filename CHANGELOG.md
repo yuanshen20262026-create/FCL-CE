@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.2.4] - 2026-12-20
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x/0.2.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+## 🐛 修复：下载世界不自动安装
+
+- **问题**：在下载页下载世界（World）后，世界 zip 只是被下载下来，没有自动安装到当前游戏版本的 `saves` 目录，游戏内看不到该世界。
+- **根因**：下载回调 switch 唯独缺少 `PAGE_ID_DOWNLOAD_WORLD` 分支，落到 `default: callback = null`；详情页拿到空回调，下载完成后没有任何安装动作。
+- **修复**：为世界模式补齐下载回调；下载世界 zip 时先弹命名对话框确认世界名，zip 落到缓存目录（不直接进 `saves`），下载完成后在 IO 线程用 `World` 解析并解包安装到当前游戏版本的 `saves` 目录，成功后提示并自动刷新世界管理页。
+- **体验**：命名对话框默认值为去掉 `.zip` 后缀的文件名，输入值即安装目录名与游戏内世界名；重名、解析失败、IO 错误分别提示，不会静默失败；临时 zip 无论成败都会清理。
+- **版本**：versionCode 24 / versionName 0.2.4。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved, signature b8f82162...b765 (v2+v3), safe in-place update that keeps saves.
+
+## Bugfix: downloaded worlds were not installed automatically
+
+- **Issue**: downloading a World from the download page only saved the zip; it was never installed into the current game version's `saves` directory, so the world did not show up in-game.
+- **Root cause**: the download-callback switch had no `PAGE_ID_DOWNLOAD_WORLD` case and fell through to `default: callback = null`; the detail page got a null callback and performed no install after the download.
+- **Fix**: added the missing world callback. Downloading a world now asks for a world name, saves the zip to the cache directory (never directly into `saves`), then parses and unpacks it into the current version's `saves` directory on the IO thread, shows a result toast and refreshes the world management page on success.
+- **UX**: the name dialog is pre-filled with the file name without the `.zip` suffix; the entered value becomes both the install folder name and the in-game world name. Duplicate names, parse failures and IO errors are reported instead of failing silently; the temporary zip is cleaned up on both success and failure.
+- **Version**: versionCode 24 / versionName 0.2.4.
+
 ## [0.2.3] - 2026-12-20
 
 ### 中文
