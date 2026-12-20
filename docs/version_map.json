@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 28,
+    "versionName": "0.2.8",
+    "date": "2026.12.20",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "FCL-CE v0.2.8：iOS 启动器层功能对齐安卓 v0.2.7（151 项功能对齐，105 项启动器功能 Swift 原创实现，124 文件云端编译通过）。游戏运行时（JVM/Metal/JIT）属 T03 阶段，本版仅框架，进游戏显示「仅启动器模式」。IPA：arm64/iOS 15.0/TrollStore 安装。下载：FCL-CE-0.2.8.ipa"
+      },
+      {
+        "lang": "en",
+        "text": "FCL-CE v0.2.8: iOS launcher feature parity with Android v0.2.7 (151 features aligned, 105 launcher features in clean-room Swift, 124 files compiled). Game runtime (JVM/Metal/JIT) is T03, this build is framework only. IPA: arm64/iOS 15.0/TrollStore. Download: FCL-CE-0.2.8.ipa"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.2.8/FCL-CE-0.2.8.ipa"
+  },
+  {
+    "type": "release",
     "versionCode": 27,
     "versionName": "0.2.7",
     "date": "2026.12.20",
