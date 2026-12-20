@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.2.5] - 2026-12-20
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x/0.2.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+## 🐛 修复：下载损坏世界时无提示
+
+- **问题**：下载一个损坏的世界 zip 后，界面毫无反应（既无成功提示也无失败提示），与「下载世界没反应」同类体验问题。
+- **根因**：`installDownloadedWorld()` 只捕获 `FileAlreadyExistsException` 与 `IOException`；opennbt 1.5 的 `ByteArrayTag/IntArrayTag/LongArrayTag.read(DataInput)` 读到损坏 `level.dat` 的长度字段时会直接 `new byte[len]`，抛出 `NegativeArraySizeException` / `OutOfMemoryError` 等 `RuntimeException`/`Error`，不属于 `IOException`，逃逸出 catch 后 UI 线程的提示回调不再执行。
+- **修复**：在 `catch (IOException)` 之后增加兜底 `catch (Throwable t)`（顺序为 FileAlreadyExistsException → IOException → Throwable），任何解包失败都设置统一的 `world_import_failed` 失败文案并记录 WARNING 日志，确保 UI 线程一定给出明确提示；临时 zip 仍在 `finally` 中清理。
+- **范围**：仅增加异常兜底；下载主流程、命名对话框、其它下载类型、蓝图、数据源一律未改。
+- **版本**：versionCode 25 / versionName 0.2.5。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved, signature b8f82162...b765 (v2+v3), safe in-place update that keeps saves.
+
+## Bugfix: no feedback when downloading a corrupt world
+
+- **Issue**: after downloading a corrupt world zip, the interface showed no result at all (neither success nor failure toast), the same kind of experience problem as "downloaded world did nothing".
+- **Root cause**: `installDownloadedWorld()` only caught `FileAlreadyExistsException` and `IOException`. When opennbt 1.5 parses a corrupt `level.dat`, `ByteArrayTag/IntArrayTag/LongArrayTag.read(DataInput)` allocates `new byte[len]` from the unvalidated length field, throwing `NegativeArraySizeException` / `OutOfMemoryError` (a `RuntimeException`/`Error`, not an `IOException`). Such a throwable escaped the catch, so the UI-thread toast callback never ran.
+- **Fix**: added a fallback `catch (Throwable t)` after `catch (IOException)` (order: FileAlreadyExistsException → IOException → Throwable). Any unpacking failure now sets the generic `world_import_failed` message and logs a WARNING, so the UI thread always shows an explicit result; the temporary zip is still cleaned up in `finally`.
+- **Scope**: exception handling fallback only; the download flow, name dialog, other download categories, blueprints and data sources are untouched.
+- **Version**: versionCode 25 / versionName 0.2.5.
+
 ## [0.2.4] - 2026-12-20
 
 ### 中文
