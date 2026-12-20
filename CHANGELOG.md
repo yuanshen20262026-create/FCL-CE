@@ -1,5 +1,44 @@
 # Changelog
 
+## [0.2.7] - 2026-12-20
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x/0.2.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+## 🚀 优化：下载页标签栏手动滑动后不再被瞬态宽度变化拉回
+
+- **问题**：用户手动把下载页标签栏滑到右侧查看其它页签后，软键盘、分屏或临时详情页引发 ViewPager2 重测量、TabLayout 宽度瞬变时，标签栏会被瞬间拉回选中页签处，产生跳动，原本浏览的页签被推出视野。
+- **根因**：`DownloadUI` 的 `OnLayoutChangeListener` 只要宽度变化就无条件调用 `scrollSelectedTabIntoView()`，而该方法用 `setScrollPosition(position, 0f, true)` 强制把选中页签滚动到固定位置并带动画，没有判断用户当前的浏览位置，也没有判断选中页签是否真的不可见。
+- **修复**：仅在「宽度变化前选中页签完整可见、变化后不可见」时才自愈，认定这是布局抖动造成的意外滚出；用户主动滑走导致的不可见不再干预，保留手动浏览位置。自愈改用可见性判断 + 最小滚动量：页签在左侧越界则对齐左边缘、在右侧越界则对齐右边缘，页签宽于视口时优先显示左边缘，并 clamp 到合法滚动范围；直接调用 TabLayout（HorizontalScrollView 基类）的 `scrollTo`，不触碰选中态/指示器，也不引入居中语义与动画。
+- **范围**：仅修改 `DownloadUI.java` 的标签栏滚动逻辑；tab 选中、页面切换、下载逻辑、其它 UI 类均未改动。
+- **测试**：全量单测 68/68 通过；`assembleFordebug` 构建成功。沙箱无 Android 真机，真机手感未验证。
+- **版本**：versionCode 27 / versionName 0.2.7。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved, signature b8f82162...b765 (v2+v3), safe in-place update that keeps saves.
+
+## Improvement: download tab bar no longer snaps back after manual scrolling
+
+- **Issue**: after manually swiping the download page tab bar to the right to browse other tabs, a transient TabLayout width change (soft keyboard, split screen, or ViewPager2 remeasurement while opening a temporary detail page) snapped the tab bar back to the selected tab, causing a visible jump and pushing the browsing position out of view.
+- **Root cause**: `DownloadUI`'s `OnLayoutChangeListener` called `scrollSelectedTabIntoView()` on every width change, and that method used `setScrollPosition(position, 0f, true)` to force the selected tab to a fixed offset with an animation. It neither respected the user's browsing position nor checked whether the selected tab was actually out of view.
+- **Fix**: self-healing now runs only when the selected tab was fully visible before the width change and is invisible afterwards, which identifies an accidental scroll-out caused by layout jitter. Invisibility caused by the user's own swipe is left untouched. The heal path uses a visibility check plus the minimum scroll amount: align the left edge when the tab overflows to the left, the right edge when it overflows to the right, and prefer the left edge when the tab is wider than the viewport, clamped to the valid range. It calls `scrollTo` on TabLayout (a HorizontalScrollView) directly, without touching selection/indicator and without the centering semantics or animation of `setScrollPosition`.
+- **Scope**: only the tab bar scrolling logic in `DownloadUI.java` changed; tab selection, page switching, download logic and other UI classes are untouched.
+- **Tests**: full unit suite passes 68/68; `assembleFordebug` builds successfully. No Android device is available in the sandbox, so on-device feel was not verified.
+- **Version**: versionCode 27 / versionName 0.2.7.
+
+### iOS 版（IPA）
+
+> 本版起同时发布 `FCL-CE-0.2.7.ipa`（洁净室原创 Swift 重写，社区非官方版，GPL-3.0，保留 FCL-Team 署名）。
+
+- **构建**：由 GitHub 云端 macOS runner（macos-latest）编译 + ldid 签名产出，架构 arm64，最低 iOS 15.0，bundle id `com.fclce.ios`；注入 `get-task-allow` entitlement。SHA-256 `0ba23a0aeaab65dd0da41a06addc5f8f6f450e639ad57f33761d7be5a33d9723`。
+- **能力边界**：这是**可安装的启动器骨架**——UI、数据层、版本/下载/管理页可运行；**Minecraft 运行时（JVM/Metal/JIT/输入桥接）尚未集成**，启动游戏显示"仅启动器模式"提示。运行时按 `docs/ios-adaptation-plan-v0.2.6.md` 分期实现。
+- **安装**：iOS 14.0β2–16.6.1 / 16.7 RC / 17.0 用 TrollStore 直接安装；17.0.1+ 用 AltStore/SideStore 重签 + 外接电脑 JIT。
+- **源码与云端构建**：https://github.com/yuanshen20262026-create/fcl-ce-ios
+
 ## [0.2.6] - 2026-12-20
 
 ### 中文
