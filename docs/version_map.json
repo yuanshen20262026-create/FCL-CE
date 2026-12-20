@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 25,
+    "versionName": "0.2.5",
+    "date": "2026.12.20",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n属于 0.0.x/0.1.x/0.2.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。\n\nv0.2.5 修复「下载损坏世界时无提示」：解包异常兜底捕获，任何失败都给出明确提示。\n\n【修复：下载世界解包异常兜底】\n- 问题：下载一个损坏的世界 zip 后界面毫无反应（既无成功也无失败提示）。\n- 根因：installDownloadedWorld() 只捕获 FileAlreadyExistsException 与 IOException；opennbt 1.5 的 ByteArrayTag/IntArrayTag/LongArrayTag.read(DataInput) 读到损坏 level.dat 的长度字段时直接 new byte[len]，抛出 NegativeArraySizeException / OutOfMemoryError 等非 IOException，逃逸出 catch 后 UI 线程提示回调不执行。\n- 修复：在 catch (IOException) 之后增加兜底 catch (Throwable t)（顺序 FileAlreadyExistsException → IOException → Throwable），任何解包失败都设置统一的 world_import_failed 文案并记 WARNING 日志，UI 线程必定给出明确提示；临时 zip 仍在 finally 清理。\n- 范围：仅增加异常兜底，下载主流程、命名对话框、其它下载类型、蓝图、数据源均未改动。\n\n下载：FCL-CE-0.2.5.apk"
+      },
+      {
+        "lang": "en",
+        "text": "fclce v0.2.5 fixes the missing feedback when downloading a corrupt world: unpacking errors are caught by a fallback so every failure shows a clear message.\n\n[Fix: fallback for world unpacking errors]\n- Issue: after downloading a corrupt world zip, the interface showed no result at all (neither success nor failure toast).\n- Root cause: installDownloadedWorld() only caught FileAlreadyExistsException and IOException. When opennbt 1.5 parses a corrupt level.dat, ByteArrayTag/IntArrayTag/LongArrayTag.read(DataInput) allocates new byte[len] from the unvalidated length field, throwing NegativeArraySizeException / OutOfMemoryError (not an IOException). The throwable escaped the catch, so the UI-thread toast callback never ran.\n- Fix: added a fallback catch (Throwable t) after catch (IOException) (order: FileAlreadyExistsException -> IOException -> Throwable). Any unpacking failure now sets the generic world_import_failed message and logs a WARNING, so the UI thread always shows an explicit result; the temporary zip is still cleaned up in finally.\n- Scope: exception fallback only; the download flow, name dialog, other download categories, blueprints and data sources are untouched.\n\n[License & signing] GPL-3.0, FCL-Team authorship preserved; package com.tungsten.fcl.debug; unchanged signature b8f82162...b765 with v2+v3 signing, safe in-place update that keeps saves.\n\nDownload: FCL-CE-0.2.5.apk"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.2.5/FCL-CE-0.2.5.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 24,
     "versionName": "0.2.4",
     "date": "2026.12.20",
