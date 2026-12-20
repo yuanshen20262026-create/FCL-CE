@@ -1,3 +1,32 @@
+## [0.2.8] - 2026-12-20
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 署名。本版聚焦 iOS 版（IPA）。
+
+## iOS 启动器层功能对齐安卓 v0.2.7
+
+- **范围**：按安卓 0.0.1–0.2.7 的 151 项功能逐项对齐，启动器层 105 项以 Swift 洁净室原创实现，124 个 Swift 文件经 GitHub 云端 macOS runner 全量编译通过（Batch A–E 全绿）。
+- **功能域**：启动/版本/下载/模组/世界/蓝图/资源包/光影/整合包/账户/联机/设置/工具——含断点续传、SHA1 校验、镜像回退、依赖解析、世界备份、蓝图导入、外置登录框架、皮肤 3D 预览、局域网联机框架、布局分享码、崩溃诊断等。
+- **边界（如实）**：游戏运行时（JVM/Metal/JIT/输入）属 T03 阶段（12–22 人月），本版只交付桥接协议与框架，7 处标注 TODO(runtime spike)，进游戏显示「仅启动器模式」；TrollStore/JIT/SceneKit/Network 等需真机验证。
+- **IPA**：arm64，最低 iOS 15.0，bundle id com.fclce.ios，ldid 注入 get-task-allow；SHA-256 0c61539e74e2f471441561dab126a907d1204c853cf90e792324c3395112b849。
+- **安装**：iOS 14.0β2–16.6.1/16.7RC/17.0 用 TrollStore；17.0.1+ 用 AltStore/SideStore + 外接电脑 JIT。
+- **源码**：https://github.com/yuanshen20262026-create/fcl-ce-ios
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved. This release focuses on iOS (IPA).
+
+## iOS launcher feature parity with Android v0.2.7
+
+- **Scope**: aligned all 151 Android features (0.0.1-0.2.7); 105 launcher-layer features implemented in clean-room Swift; 124 Swift files fully compiled on GitHub macOS runner (Batch A-E all green).
+- **Domains**: launch/versions/download/mods/worlds/blueprints/resourcepacks/shaders/modpacks/accounts/multiplayer/settings/tools.
+- **Boundary (honest)**: game runtime (JVM/Metal/JIT/input) is T03 (12-22 person-months); this build ships bridge protocols and framework only, 7 TODO(runtime spike) markers, launching game shows "launcher-only mode".
+- **IPA**: arm64, min iOS 15.0, bundle id com.fclce.ios, ldid-signed with get-task-allow.
+- **Source**: https://github.com/yuanshen20262026-create/fcl-ce-ios
+
 # Changelog
 
 ## [0.2.7] - 2026-12-20
