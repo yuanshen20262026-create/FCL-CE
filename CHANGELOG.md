@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.2.1] - 2026-12-20
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x/0.2.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+## 🚀 新增：管理版本「管理蓝图」页 + 下载蓝图自动导入
+
+- **新页签位置**：「管理版本」在「光影」右侧新增「管理蓝图」，作为最后一个页签；UI、布局与交互与光影页完全一致（下载、导入、刷新、搜索、多选删除、重命名、详情）。
+- **自动识别已装载蓝图**：扫描当前游戏版本运行目录下的 `schematics` 文件夹，识别 `.litematica` 及常见投影后缀（`.schematic`/`.schem`/`.nbt`），并支持识别内含投影文件的 zip 容器；切换版本/游戏目录变更时自动重载。
+- **下载自动导入**：下载页「蓝图」文件继续落到当前游戏版本的 `schematics` 目录（与引擎 `${game_directory}` 一致，不落到全局目录）；若下载的是 zip 容器，完成后自动解出其中的投影文件到同目录并移除容器，管理页与 Litematica 可直接识别，导入完成后管理页自动刷新。
+- **版本**：versionCode 21 / versionName 0.2.1。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved, signature b8f82162...b765 (v2+v3), safe in-place update that keeps saves.
+
+## New: "Manage Blueprints" tab + auto-import downloaded blueprints
+
+- **New tab**: Manage Versions gains a "Manage Blueprints" tab right after Shader Packs (last tab), with the same UI, layout and interactions as the shader page (download, import, refresh, search, multi-select delete, rename, info).
+- **Auto-detection**: scans the `schematics` folder under the current version's run directory, recognizing `.litematica` and common projection suffixes (`.schematic`/`.schem`/`.nbt`) plus zip containers holding projection files; reloads on version/run-directory changes.
+- **Auto-import**: blueprint downloads still land in the current version's `schematics` directory (same as `${game_directory}`, never a global folder); zip containers are unpacked into that directory on completion and removed, so both the manage page and in-game Litematica see the schematics immediately. The manage page refreshes automatically afterwards.
+- **Version**: versionCode 21 / versionName 0.2.1.
+
 ## [0.2.0] - 2026-12-20
 
 ### 中文
