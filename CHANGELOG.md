@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.2.2] - 2026-12-20
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x/0.2.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+## 🐛 修复：Litematica 投影扩展名笔误（.litematica → .litematic）
+
+- **根因**：Litematica 模组的原生投影文件扩展名是 `.litematic`（结尾无 a），这是官方标准；v0.2.1 全篇误写成 `.litematica`，导致真实投影文件被判为非蓝图。
+- **修复：识别与下载导入**：投影后缀集合改为包含正确的 `litematic`（保留 `litematica` 做无害兼容），「自动识别已装载蓝图」可正常列出真实 `.litematic` 文件；下载的 zip 容器内 `.litematic` 条目不再被过滤，`extracted` 不再为 0，解包后原 zip 被移除，Litematica 可直接读取。
+- **修复：手动导入文件选择器**：过滤列表加入 `.litematic`，用户可选中真正的投影文件（同时兼容 `.litematica`）。
+- **修复：手动导入 zip 解包**：通过「导入」选中的 zip 在落地后同样调用 `extractSchematics()` 解出投影文件，行为与「下载自动导入」一致；解包失败不影响其他文件的导入统计。
+- **版本**：versionCode 22 / versionName 0.2.2。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved, signature b8f82162...b765 (v2+v3), safe in-place update that keeps saves.
+
+## Bugfix: Litematica projection extension typo (.litematica -> .litematic)
+
+- **Root cause**: Litematica's native schematic extension is `.litematic` (no trailing "a"), the official standard. v0.2.1 mistakenly used `.litematica` everywhere, so real projection files were rejected.
+- **Fix: detection and download auto-import**: the extension set now includes `litematic` (keeping `litematica` as harmless compatibility). Auto-detection of loaded blueprints lists real `.litematic` files again; `.litematic` entries inside downloaded zip containers are no longer filtered out, so extraction succeeds and the container is removed, making schematics readable in-game.
+- **Fix: import file picker**: `.litematic` was added to the filter so users can pick real projection files (`.litematica` still accepted).
+- **Fix: manual zip import**: zips added via the import button are now unpacked with `extractSchematics()` just like downloaded zips; an extraction failure does not affect the success/failure accounting of other files.
+- **Version**: versionCode 22 / versionName 0.2.2.
+
 ## [0.2.1] - 2026-12-20
 
 ### 中文
