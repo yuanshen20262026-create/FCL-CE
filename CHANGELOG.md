@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.2.6] - 2026-12-20
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x/0.2.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+## 🐛 修复：控制布局转换（FCL→ZL）摇杆默认值与基准不一致
+
+- **问题**：ControlConverter 正向转换（FCL→ZL）中，摇杆未显式声明 `deadZone` / `canLock` 时走默认值路径，产出 `deadZoneRatio=0.0`、`canLock=false`，与 Go 基准 golden 不一致，导致 `goldenFclToZlSemanticMatch` / `goldenFclToZlByteMatch` 两项 golden 对拍测试失败。
+- **根因**：正向转换 `CcDirection.kt` 中 `deadZone` 缺省值误写为 `0.0`（应为 `50.0`，÷100 得 `0.5`）；`canLock` 字段缺失时 `pyTruthy(null)=false`，而基准语义为缺省 `true`。反向转换（ZL→FCL）一直使用 `deadZoneRatio` 缺省 `0.5`、`lockThreshold` 缺省 `0.3`，正向默认值与反向不对称。
+- **修复**：正向 `deadZone` 缺省改为 `50.0`（→ `deadZoneRatio=0.5`）；`canLock` 缺省改为 `true`（字段缺失或 JsonNull 时取 `true`，有值仍按原 `pyTruthy` 判定）；`lockThreshold` 缺省 `30.0`（→ `0.3`）本就正确，未改动。反向转换、其它转换逻辑、golden 资源、测试文件一律未动。
+- **测试**：补齐 2 项 golden 回归测试（FCL→ZL 语义/字节对拍），全量单测 68/68 通过（修复前 68 项 / 2 失败）。
+- **版本**：versionCode 26 / versionName 0.2.6。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved, signature b8f82162...b765 (v2+v3), safe in-place update that keeps saves.
+
+## Bugfix: joystick default values in control layout conversion (FCL->ZL) did not match the baseline
+
+- **Issue**: in ControlConverter's forward conversion (FCL->ZL), a joystick without explicit `deadZone` / `canLock` fell back to defaults and produced `deadZoneRatio=0.0`, `canLock=false`, mismatching the Go baseline golden. This made the two golden comparison tests `goldenFclToZlSemanticMatch` / `goldenFclToZlByteMatch` fail.
+- **Root cause**: in `CcDirection.kt` the forward `deadZone` default was `0.0` (should be `50.0`, giving `0.5` after /100); when `canLock` was missing, `pyTruthy(null)=false`, while the baseline semantics default it to `true`. The reverse conversion (ZL->FCL) has always used `deadZoneRatio` default `0.5` and `lockThreshold` default `0.3`, so the forward defaults were asymmetric with the reverse.
+- **Fix**: forward `deadZone` default changed to `50.0` (-> `deadZoneRatio=0.5`); `canLock` now defaults to `true` when the field is missing or JsonNull (present values still use the original `pyTruthy`); `lockThreshold` default `30.0` (-> `0.3`) was already correct and was left untouched. Reverse conversion, all other conversion logic, golden resources and test files are untouched.
+- **Tests**: restored the 2 golden regression tests (FCL->ZL semantic/byte comparison); full unit suite passes 68/68 (previously 68 tests / 2 failures).
+- **Version**: versionCode 26 / versionName 0.2.6.
+
 ## [0.2.5] - 2026-12-20
 
 ### 中文
