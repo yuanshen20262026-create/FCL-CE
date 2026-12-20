@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 24,
+    "versionName": "0.2.4",
+    "date": "2026.12.20",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n属于 0.0.x/0.1.x/0.2.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。\n\nv0.2.4 修复「下载世界不会自动安装」。\n\n【修复：下载世界自动解包安装】\n- 问题：下载页下载世界（World）后，zip 只是被下载，没有安装到当前游戏版本的 saves 目录，游戏内看不到世界。\n- 根因：下载回调 switch 缺少 PAGE_ID_DOWNLOAD_WORLD 分支，落到 default: callback = null；详情页拿到空回调，下载完成后没有任何安装动作。\n- 修复：为世界模式补齐下载回调；下载时先弹命名对话框确认世界名，zip 落到缓存目录（不直接进 saves），下载完成后在 IO 线程用 World 解析并解包安装到当前游戏版本的 saves 目录，成功后提示并自动刷新世界管理页。\n- 体验：命名对话框默认值为去掉 .zip 后缀的文件名，输入值即安装目录名与游戏内世界名；重名、解析失败、IO 错误分别提示，临时 zip 无论成败都会清理。\n\n下载：FCL-CE-0.2.4.apk"
+      },
+      {
+        "lang": "en",
+        "text": "fclce v0.2.4 fixes downloaded worlds not being installed automatically.\n\n[Fix: downloaded worlds are unpacked and installed]\n- Issue: downloading a World from the download page only saved the zip; it was never installed into the current game version's saves directory, so the world did not show up in-game.\n- Root cause: the download-callback switch had no PAGE_ID_DOWNLOAD_WORLD case and fell through to default: callback = null; the detail page got a null callback and performed no install after the download.\n- Fix: added the missing world callback. Downloading now asks for a world name, saves the zip to the cache directory (never directly into saves), then parses and unpacks it into the current version's saves directory on the IO thread, shows a result toast and refreshes the world management page on success.\n- UX: the name dialog is pre-filled with the file name without the .zip suffix; the entered value becomes both the install folder name and the in-game world name. Duplicate names, parse failures and IO errors are reported; the temporary zip is cleaned up on both success and failure.\n\n[License & signing] GPL-3.0, FCL-Team authorship preserved; package com.tungsten.fcl.debug; unchanged signature b8f82162...b765 with v2+v3 signing, safe in-place update that keeps saves.\n\nDownload: FCL-CE-0.2.4.apk"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.2.4/FCL-CE-0.2.4.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 23,
     "versionName": "0.2.3",
     "date": "2026.12.20",
