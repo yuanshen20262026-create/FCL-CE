@@ -1,5 +1,363 @@
 # Changelog
 
+## [0.1.9] - 2026-12-20
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+## 🚀 新增：下载页「蓝图」标签（投影文件）
+
+- **需求**：下载页在「模组」与「资源包」之间新增「蓝图」选项，用于下载投影模组所需的投影文件（蓝图）。
+- **实现**：基于 FCL-CE 现有共享下载页架构自行开发，新增独立的 `BLUEPRINT` 资源类型与 CurseForge Blueprints 数据源（该分类为 CurseForge 专有，Modrinth 无对应类型，故按单源模式处理，与「世界」一致）；支持搜索、分类、排序、版本选择与详情页。
+- **下载目录**：蓝图文件下载到当前游戏目录的 `schematics` 文件夹，Litematica 等投影模组可直接读取。
+- **收藏**：蓝图条目可收藏，收藏页新增「蓝图」类别筛选，可一键跳回对应下载页。
+- **说明**：这是 FCL-CE 自有功能，未照搬其它启动器；沿用 v0.1.6 起的 CurseForge 多候选 URL 与重试机制，以及 v0.1.7/v0.1.8 的测速择优与缓存。
+
+### English
+
+fclce v0.1.9 adds a "Blueprint" download tab for projection (schematic) files.
+
+## 🚀 New: "Blueprint" download tab (projection files)
+
+- **Request**: add a "Blueprint" tab between Mods and Resource Packs for downloading projection files (blueprints) used by projection mods.
+- **Implementation**: developed natively on FCL-CE's shared download-page architecture; adds a dedicated `BLUEPRINT` resource type and the CurseForge Blueprints data source (a CurseForge-only category with no Modrinth equivalent, so it uses single-source mode like Worlds). Search, categories, sorting, version selection and detail pages all work.
+- **Download directory**: blueprints are saved to the `schematics` folder of the current game directory, ready for Litematica and other projection mods.
+- **Favorites**: blueprint entries can be favorited, with a new "Blueprint" filter and one-click jump back to the download page.
+- **Note**: this is an FCL-CE original feature, not copied from another launcher; it reuses the multi-URL/retry mechanism since v0.1.6 and the speed-probe selection and caching from v0.1.7/v0.1.8.
+
+## [0.1.8] - 2026-12-19
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+## 🐛 修复：游戏下载变慢（v0.1.7 测速回归）
+
+- **问题**：v0.1.7 的下载测速择优对每个下载任务都重新探测一次。游戏由数百个小文件（依赖库、资源）组成，每个文件都要等一次探测（最多 2.5 秒）才开始真正下载，累积成巨大延迟，反而让游戏下载更慢。
+- **修复**：测速结果按"主机集合"全局缓存（TTL 10 分钟），同一组源（如 BMCLAPI + 官方）只探测一次，之后所有文件直接复用排序结果；探测时同主机集合加互斥锁，避免并发重复探测。
+- **效果**：游戏首个文件探测一次后，后续数百个文件零探测开销、直接走最快的源；网络状况变化后 10 分钟自动重新探测。Modrinth/CurseForge 的测速择优仍然保留。
+
+### English
+
+fclce v0.1.8 fixes a game-download slowdown introduced by v0.1.7's per-file speed probing.
+
+## 🐛 Fix: slow game downloads (v0.1.7 speed-probe regression)
+
+- **Issue**: v0.1.7 re-probed download speed for every single task. A game consists of hundreds of small files (libraries, assets), each waiting for a probe (up to 2.5s) before the real download — accumulating into a huge delay that made game downloads slower.
+- **Fix**: speed results are now globally cached per host-set (10-minute TTL); the same source group (e.g. BMCLAPI + official) is probed once, and all later files reuse the sorted result; a lock prevents concurrent duplicate probes for the same host-set.
+- **Result**: after the first game file probes once, the following hundreds of files have zero probe overhead and go straight to the fastest source; re-probes automatically after 10 minutes. Modrinth/CurseForge speed selection is retained.
+
+## [0.1.7] - 2026-12-19
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+## 🚀 优化：Modrinth/CurseForge 下载自动测速择优
+
+- **需求**：Modrinth 下载太慢，希望每次下载自动走速度最快的源。
+- **实现**：下载前对来自不同主机的候选 URL（如 Modrinth 官方 CDN `cdn.modrinth.com` 与 MCIM 镜像 `mod.mcimirror.top`）并发测速——各发起一次限时探测（最多 2.5 秒、512KB），按实测下载速率从快到慢排序后再正式下载。
+- **效果**：镜像有缓存时自动走镜像、镜像回源慢时自动走官方，每次下载都动态选择当前最快的源，不再固定顺序；同主机的多 URL（游戏依赖）不受影响，探测失败自动排到末尾作兜底。
+
+### English
+
+fclce v0.1.7 adds automatic speed-based source selection for Modrinth/CurseForge downloads.
+
+## 🚀 Improvement: auto speed-test and pick fastest download source
+
+- **Request**: Modrinth downloads were slow; pick the fastest source automatically on every download.
+- **Implementation**: before downloading, candidates from different hosts (e.g. Modrinth official CDN `cdn.modrinth.com` and the MCIM mirror `mod.mcimirror.top`) are speed-tested concurrently with a short probe (max 2.5s / 512KB), then sorted by measured download speed before the real download starts.
+- **Result**: automatically uses the mirror when cached and fast, falls back to the official CDN when the mirror is slow, dynamically picking the fastest source each time; same-host URLs (game dependencies) are unaffected, and failed probes are moved to the end as fallback.
+
+## [0.1.6] - 2026-12-19
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+v0.1.6 修复整合包/资源包/世界/光影下载、切换分类、搜索等场景下偶发"无法使用 CurseForge"的问题。
+
+## 🐛 修复：CurseForge 各分类偶发"无法使用"
+
+- **问题**：免 key 镜像（mod.mcimirror.top）只稳定缓存 Mod，对整合包/资源包/世界/光影等分类频繁返回 502；而此前所有 CurseForge API 请求只走镜像单个 URL、且不重试（重试次数默认 1），镜像一抖就导致搜索/分类/文件/指纹全部失败，界面显示"无法使用 CurseForge"。
+- **修复**（对齐上游 HMCL #5030）：
+  - CurseForge 搜索改为**多候选 URL**（镜像 + 官方），逐个尝试、失败自动回退，任一成功即返回；
+  - 给所有 CurseForge API 请求（搜索/分类/版本/文件/指纹）统一加 **6 次重试**，覆盖镜像间歇性 502；
+  - Modrinth 详情/版本/分类/指纹等接口同步加 4 次重试，提升弱网稳定性。
+- **效果**：整合包/资源包/世界/光影下载与切标签/搜索不再因镜像抖动而失败；注入了有效 API key 时官方源可覆盖全部分类。
+
+### English
+
+fclce v0.1.6 fixes intermittent "CurseForge unavailable" errors when downloading modpacks/resource packs/worlds/shaders, switching categories, or searching.
+
+## 🐛 Fix: intermittent "CurseForge unavailable" across categories
+
+- **Issue**: the keyless mirror (mod.mcimirror.top) only reliably caches mods and frequently returns 502 for modpacks/resource packs/worlds/shaders; all CurseForge API calls used a single mirror URL with no retry (default retryTimes=1), so any mirror hiccup failed search/categories/files/fingerprints and showed "CurseForge unavailable".
+- **Fix** (aligned with upstream HMCL #5030):
+  - CurseForge search now uses multiple candidate URLs (mirror + official), trying each with automatic fallback and returning on first success;
+  - all CurseForge API calls (search/categories/versions/files/fingerprints) now retry up to 6 times, covering intermittent mirror 502s;
+  - Modrinth detail/version/category/fingerprint endpoints also get 4 retries for better weak-network stability.
+- **Result**: modpack/resource pack/world/shader downloads and category switching/searching no longer fail due to mirror hiccups; with a valid API key, the official source covers all categories.
+
+## [0.1.5] - 2026-12-19
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+v0.1.5 彻底修复内置动态壁纸选择界面"无法下滑、找不到确定键"的问题（v0.1.4 重发补丁仍未解决）。
+
+## 🐛 修复：选择界面无法下滑、找不到确定键
+
+- **问题**：v0.1.4 虽把内容放进 ScrollView 并限制窗口高度，但在部分设备上仍无法滚动到底部的确定键。
+- **修复**：重构对话框布局——"确定/取消"按钮从可滚动内容中移出，固定停靠在对话框底部；上方预览与缩略图区域放入一个占满剩余空间的 ScrollView。窗口高度固定为屏幕高度的 82%，无论内容多少、屏幕多小，确定键始终固定在底部可见、可点，无需下滑。
+
+### English
+
+fclce v0.1.5 thoroughly fixes the built-in live wallpaper picker where the OK button was unreachable (the v0.1.4 republish patch did not resolve it).
+
+## 🐛 Fix: picker cannot scroll / OK button off-screen
+
+- **Issue**: v0.1.4 put content in a ScrollView and capped the window height, but on some devices the OK button at the bottom was still unreachable.
+- **Fix**: restructured the dialog layout — the OK/Cancel buttons are moved out of the scrollable area and docked at the bottom of the dialog; the preview and thumbnails go into a ScrollView that fills the remaining space. The window height is fixed at 82% of the screen, so the OK button is always visible and tappable at the bottom regardless of content or screen size, with no scrolling needed.
+
+## [0.1.4] - 2026-12-19
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+v0.1.4 修复 v0.1.3 内置动态壁纸选择界面的两个显示 bug（含重发补丁）。
+
+## 🐛 修复：壁纸预览右侧白色空白
+
+- **问题**：选择界面上方的壁纸预览框按视频原始比例居中显示，未铺满预览框，右侧露出白色背景（深色模式下更突兀）。
+- **修复**：预览框背景改为黑色圆角，并让视频以裁剪方式（centerCrop）铺满整个预览框，两款壁纸预览均完整填满、无空白。
+
+## 🐛 修复：选择界面无法下滑、找不到确定键（重发补丁）
+
+- **问题**：对话框根节点为 ConstraintLayout + wrap_content，窗口高度也设为 WRAP_CONTENT；当内容总高度超过屏幕可用高度时，底部"确定/取消"按钮被挤出屏幕外，且整个界面无法滚动。
+- **修复**：对话框根节点改为 ScrollView，并参考 FCLAlertDialog 的做法在布局完成后检测内容高度，超过屏幕可用高度时把窗口高度限制在屏幕内，使内容可滚动、确定键始终可达。
+
+### English
+
+fclce v0.1.4 fixes display bugs in the v0.1.3 built-in live wallpaper picker (including a republished patch).
+
+## 🐛 Fix: white gap in wallpaper preview
+
+- **Issue**: the preview showed the video at its native aspect ratio centered in the frame, leaving a white blank area on the right (more noticeable in dark mode).
+- **Fix**: the preview frame now uses a black rounded background and the video is cropped to fill (centerCrop), so both wallpapers fill the preview with no blank space.
+
+## 🐛 Fix: picker cannot scroll / OK button off-screen (republished patch)
+
+- **Issue**: the dialog root was a ConstraintLayout with wrap_content and the window height was WRAP_CONTENT; when content exceeded the available screen height, the bottom OK/Cancel buttons were pushed off-screen and the whole dialog could not scroll.
+- **Fix**: the dialog root is now a ScrollView; following FCLAlertDialog, after layout it measures content height and caps the window height within the screen when needed, so content scrolls and the OK button stays reachable.
+
+## [0.1.3] - 2026-12-19
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+v0.1.3 新增 **内置动态壁纸** 功能：设置页一键挑选内置高质量动态壁纸，每款壁纸自带一套启动器专属配色。
+
+## 🎬 新增：内置动态壁纸
+
+- **入口**：启动器设置 →「启动器背景」分组下新增「内置动态壁纸」行，右侧「选择」按钮进入选择界面。
+- **选择界面**：上方为 VideoView 循环预览当前壁纸（静音），下方为壁纸缩略图网格；点任意壁纸即可实时切换上方预览，右下角「确定」应用。
+- **两款内置壁纸**（均为无水印原片，随包内置，无需联网）：
+  - **月下星轨**：黑发少女与银白月轮、流光轨迹，主色玫红、辅色银紫。
+  - **龙焰剑舞**：白发剑士与白龙、粉紫火焰，主色亮紫、辅色玫红。
+- **专属配色**：选定壁纸后自动应用该壁纸配套的亮/暗主色与次要色，整个启动器 UI（按钮、进度条、选中态等）随壁纸换装；配色实时保存，重启后保留。
+- **实现**：复用现有实时视频背景机制（内置视频流写入 `live.mp4`，由 MainActivity 循环播放），不改动原有自定义视频背景与音量设置。
+
+### English
+
+fclce v0.1.3 adds **built-in live wallpapers**: pick a bundled animated wallpaper from settings, each with its own signature launcher color theme.
+
+## 🎬 New: Built-in Live Wallpapers
+
+- **Entry**: Launcher settings → under the "Launcher Background" group, a new "Built-in Live Wallpaper" row with a "Choose" button opens the picker.
+- **Picker**: a VideoView loops a silent preview of the current wallpaper on top; a thumbnail grid below lets you tap any wallpaper to preview it live, then "OK" at the bottom-right applies it.
+- **Two bundled wallpapers** (watermark-free, shipped in-app, no network needed):
+  - **Moonlit Orbit**: a dark-haired girl with a silver moon and light trails; crimson primary, silver-purple secondary.
+  - **Dragon Blaze**: a white-haired swordsman with a white dragon and pink-purple flames; bright purple primary, crimson secondary.
+- **Signature colors**: applying a wallpaper also applies its matching light/dark primary and secondary colors, restyling the whole launcher UI (buttons, progress bars, selection states); colors are saved and persist across restarts.
+- **Implementation**: reuses the existing live video background mechanism (the bundled video stream is written to `live.mp4` and looped by MainActivity), leaving the custom video background and volume settings untouched.
+
+## [0.1.2] - 2026-12-19
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x/0.1.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+v0.1.2 是一个 bug 修复版，修复你反馈的三个下载问题：CurseForge 下载不可用、模组下载慢、点取消后有延迟。不叠加其它改动。（本版为补充修复后的重新发布。）
+
+## 🐛 修复一：CurseForge 下载全面恢复
+
+- **根因**：社区版构建时未内置 CurseForge API Key，`curse_api_key` 被注入为字面量 `"null"`。启动器的模组搜索会走 BMCL 镜像所以看似正常，但**点进详情、拉版本列表、下载文件、指纹匹配**这些后续请求仍直连官方 `api.curseforge.com` 并带上 `X-API-KEY: null`，被官方以 403 拒绝——表现为"搜得到但下载不了"。
+- **修复**：所有 CurseForge API 请求统一按 key 状态选路——没有有效 key 时走国内免 key 镜像 `mod.mcimirror.top/curseforge`（与 BMCL 下载源同源，已逐项验证搜索/详情/文件列表/文件详情/分类/指纹匹配全部可用）；若你自行构建了带 key 的版本，仍照旧走官方并携带 key，行为不变。
+- **附带**：整合包导出/更新时依赖的 CurseForge 指纹反查也一并恢复，不再因误判"不可用"而跳过。
+
+## ⚡ 修复二：模组下载提速
+
+- **根因**：模组/资源包下载直接用元数据里的原始 CDN 地址（`edge.forgecdn.net` / `cdn.modrinth.com`），没有经过下载源的镜像注入，国内直连很慢。
+- **修复**：下载 URL 改为经下载源注入候选，并**镜像优先**——优先走 `mod.mcimirror.top` 镜像（快），镜像不可用时自动回退原始 CDN。覆盖单模组下载、前置依赖下载、版本页"另存为"三个入口。
+
+## ⏱️ 修复三：点"取消"立即响应
+
+- **根因**：取消只设置一个标志，正在阻塞的 `stream.read()` 要等读超时（约 10 秒）才返回，任务才结束、条目才从下载管理面板消失——所以点取消后有明显延迟。
+- **修复**：任务取消时**主动关闭当前下载连接**，立即打断阻塞读取；下载管理面板在点击取消的瞬间就移除条目，给出即时反馈。后台下载随即快速停止，不再空等超时。
+
+## 协议与签名
+
+GPL-3.0，保留 FCL-Team 署名；包名 `com.tungsten.fcl.debug`；签名指纹不变（b8f82162…b765），v2+v3 签名，可覆盖安装、存档保留。
+
+下载：FCL-CE-0.1.2.apk
+
+### English
+
+> This is an unofficial community build, not affiliated with FCL-Team; official build: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> Part of the 0.0.x/0.1.x community line, unrelated to the removed legacy 1.x packages. GPL-3.0, unchanged signature b8f82162...b765 (v2+v3), safe in-place update that keeps saves.
+
+v0.1.2 is a bug-fix release addressing three reported download issues: CurseForge downloads not working, slow mod downloads, and a delay after tapping Cancel. No other changes. (Re-published after these additional fixes.)
+
+## 🐛 Fix 1: CurseForge downloads restored
+
+- **Root cause**: The community build ships without a CurseForge API key, so `curse_api_key` was injected as the literal `"null"`. Mod search goes through the BMCL mirror and appeared fine, but subsequent requests (mod details, version lists, file downloads, fingerprint matching) still hit official `api.curseforge.com` with `X-API-KEY: null` and were rejected with 403 — showing up as "searchable but not downloadable".
+- **Fix**: All CurseForge API requests now pick the endpoint based on key availability — without a valid key they use the domestic keyless mirror `mod.mcimirror.top/curseforge` (same origin as the BMCL download source; all endpoints verified: search/detail/file list/file detail/categories/fingerprints). If you build with your own key, it still uses the official API with that key, unchanged.
+- **Side effect**: CurseForge fingerprint lookups used by modpack export/update are restored and no longer skipped due to a false "unavailable" check.
+
+## ⚡ Fix 2: Faster mod downloads
+
+- **Root cause**: Mod/resource-pack downloads used the raw CDN URL from metadata (`edge.forgecdn.net` / `cdn.modrinth.com`) without going through the download source's mirror injection, which is slow in mainland China.
+- **Fix**: Download URLs now go through the download source's candidate injection with **mirror-first priority** — the `mod.mcimirror.top` mirror is tried first (fast), falling back to the original CDN if unavailable. Covers single-mod download, required-dependency download, and the version page's "Save as".
+
+## ⏱️ Fix 3: Instant Cancel response
+
+- **Root cause**: Cancel only set a flag; the blocked `stream.read()` had to wait for the read timeout (~10s) before returning, so the task ended and the entry disappeared from the download panel only after a noticeable delay.
+- **Fix**: Cancelling now **actively closes the current download connection**, immediately interrupting the blocked read; the download panel removes the entry the instant Cancel is tapped for immediate feedback. The background download then stops quickly instead of idling until timeout.
+
+## License & signing
+
+GPL-3.0, FCL-Team authorship preserved; package com.tungsten.fcl.debug; unchanged signature b8f82162...b765 with v2+v3 signing, safe in-place update that keeps saves.
+
+Download: FCL-CE-0.1.2.apk
+
+## [0.1.1] - 2026-12-19
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+v0.1.1 是一个**社区体验修补版，不堆新功能**。此前核对发现：官方 1.3.5.3 的四项修复已在 v0.1.0 同步；常被误认为"待同步"的三项交互修复（同时控制视角、假释放、26.3+ openURL）CE 基线早已具备，上游也没有更新的 release。因此本版只做**真实缺口 + 你最在意的 Jar 增强 + 一份让后续省事的清单**。
+
+## 🛡️ 1. 新增"边缘手势抑制"开关（真实缺口）
+
+- 游戏内菜单 → 手势分类新增 **"边缘手势抑制"** 开关，**默认关闭**、不影响正常用户。
+- 开启后在屏幕左右边缘声明**系统手势排除区**（API 29+），避免滑动视角时误触系统返回 / 快捷栏；关闭即时清空排除区，无需重启游戏。
+- 排除区宽度取屏幕短边 8%（上限 24dp），仅覆盖边缘，不影响屏幕中部与底部导航。
+- 这是清单里唯一 CE 确实没有、且有明确用户反馈的功能——官方长期未覆盖，正好是社区版该补的位。
+
+## 🧰 2. Jar 运行增强：运行历史 + 参数复用
+
+- 新增 **"运行历史"**：Java 管理对话框新增入口，记录最近 **10 次**运行的 jar（自动识别 Java 版本、去重、新→旧）。
+- 点击历史条目即**用当时参数与 Java 版本再次运行**；长按**复制完整命令**；文件已不存在时提示移除；支持**清空全部**。
+- 原有的"执行 Jar 文件"与"使用自定义参数执行"入口保留不变，每次运行后自动记入历史。
+- stdin 交互依赖 native 层、风险较高，留待后续版本评估，本版不做。
+
+## 📋 3. 新增官方修复同步清单
+
+- 新增 `docs/upstream-fix-sync.md`，把 FCL 1.3.x 修复分类为**已同步 / 待同步 / 不适用**，每条注明对应 CE 提交与 issue。
+- 以后看到"官方又修了啥"，先查此表即可判断要不要动，无需每次重复核对。
+
+## 协议与签名
+
+GPL-3.0，保留 FCL-Team 署名；包名 `com.tungsten.fcl.debug`；签名指纹不变（b8f82162…b765），v2+v3 签名，可覆盖安装、存档保留。
+
+下载：FCL-CE-0.1.1.apk
+
+## [0.1.0] - 2026-12-18
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+v0.1.0 **同步 FCL 原版 1.3.5.3 的四项修复**，同时保留 FCL-CE 自有的诊断/修复功能。四项全部来自上游，逐项落地，并附上对应 issue 编号。
+
+## ☕ 1. 内置 JRE 25 更新至 25.0.6（上游 #2063 #2090）
+
+- 四套 jre25 资产（universal + arm/arm64/x86_64）整体替换为 **OpenJDK 25.0.6**（原 25.0.5.1），resource version 4→5。
+- 修复 **JLI Holder 方法缺失**导致的启动失败。已安装的旧运行时会在下次启动按 version 自动重新解压，无需清除数据。
+
+## 📄 2. 崩溃页长日志黑屏闪退修复（上游 #2109）
+
+- 日志改为 **IO 线程流式扫描建立行偏移索引**，用 mmap 按需读取可见行 + LRU 缓存，不再把整份日志读入内存。
+- 日志区改为 **RecyclerView 按行虚拟化**，只绑定可见行；增加**可拖动滚动条**，超长日志可直接跳转位置。
+- 超长单行按 UTF-8 字符边界切段，避免半个字符乱码。
+- Fabric 报错区块与 hs_err 路径在流式扫描时同步提取，不改变原支持范围。
+- FCL-CE 自有的诊断摘要、已知问题匹配、一键修复、快照回滚、诊断报告、反馈包**全部保留**：诊断改用有界采样日志（头+尾各 512KB）喂给规则库，兼顾长日志不 OOM。
+
+## 🧩 3. MioLibPatcher 相关崩溃修复（上游 #2094 #2102 #2103）
+
+- 更新内置 MioLibPatcher.jar（sha1 `a34223cc…`）：为 msgpack 新增 **MessageBuffer 补丁**，把 `isAndroid` 判定改为 false 并回退 Unsafe 实现，修复 MTR 4.0.5 在 `java.runtime.name` 含 Android 时初始化崩溃。
+- 将 oshi 7.x 的 libc 桩方法改为 **transform 时注入目标类自身**，删除 OshiLibcFunctionsStub，修复游戏侧 classloader 不暴露 agent jar 内类导致的 `NoClassDefFoundError` / oshi 初始化失败（连带 AsyncParticles 崩溃）。
+
+## ✅ 4. 模组列表复选框可见性修复（上游 #2108）
+
+- 选中行未勾选的复选框与行背景同色不可见：选中行复选框改用**暗色描边**（opaqueDkColor），未选中行用主题色。
+- 修正暗色主题下的取色；主题切换后回写 tint，避免被 FCLCheckBox 自身回调覆盖。
+
+## 协议与签名
+
+GPL-3.0，保留 FCL-Team 署名；包名 `com.tungsten.fcl.debug`；签名指纹不变（b8f82162…b765），v2+v3 签名，可覆盖安装、存档保留。
+
+下载：FCL-CE-0.1.0.apk
+
+## [0.0.9] - 2026-12-18
+
+### 中文
+
+> 本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> 属于 0.0.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，签名指纹 b8f82162…b765（v2+v3），可覆盖安装、存档保留。
+
+v0.0.9 是一个 **bug 修复版**，聚焦两处你实际反馈的问题：**Vulkan 支持检测误报**、**按键布局分享码过长**。没有新功能堆叠，只把这两处做对。
+
+## 🩹 修复一：Vulkan 支持检测不再误报一片红字
+
+此前检测弹窗把「驱动没有上报某个扩展名」直接等同于「该能力缺失」。于是像 `VK_KHR_dynamic_rendering`、`VK_KHR_synchronization2`、`VK_EXT_vertex_attribute_divisor` 这类**已被 Vulkan 核心吸纳**的能力，即使设备完全可用，也被标红成「（缺失）」，看上去像整台设备都不支持 Vulkan。
+
+- **按真实能力判定**：对已核心化的扩展，改看对应核心特性位（`dynamicRendering` / `synchronization2` / `vertexAttributeInstanceRateDivisor`）。核心特性可用即视为支持，不再只看扩展名。
+- **正向标注**：这类能力显示「已由 Vulkan 核心特性提供（无需扩展即可用）」，而不是红色「缺失」。
+- **shim 补齐保持一致**：vkshim 已能补齐的 divisor 合成、`fillModeNonSolid` 模拟仍按可用处理；真正无法补齐的条目才保留红色「缺失」。
+- **结论与启动判定同步**：总体结论改用真实能力，避免「检测说能用、启动又拦」的自相矛盾。
+
+> 举例：截图里那台 Adreno / 26.3 设备，`dynamic_rendering` 与 `synchronization2` 由核心特性提供，现在显示为可用；`fillModeNonSolid` 仍由 shim 补齐为可用；没有 KHR 别名可合成的 divisor 才保留为真实缺失。
+
+## 🔗 修复二：按键布局分享码缩短，支持长按复制
+
+- **GZIP 压缩短码**：分享码先压缩再编码，JSON 里大量重复的样式与坐标字段名压缩率很高，短码通常只有原来的 **1/5～1/10**，聊天软件里一屏能放下。
+- **URL 安全字符表**：新码去掉 `+` `/` 和填充 `=`，复制粘贴到微信、QQ 不会被转义或截断。
+- **长按复制**：导出弹窗里长按分享码文本即可复制整段，不必再点「复制分享码」按钮；按钮仍保留。
+- **完全兼容旧码**：`FCLCE1:` 旧分享码仍可正常导入；新码以 `FCLCE2:` 开头，导入时自动识别两种前缀。
+
+## 📄 协议与签名
+
+GPL-3.0，保留 FCL-Team 署名；包名 `com.tungsten.fcl.debug`；签名指纹不变（`b8f82162…b765`），v2+v3 签名，可覆盖安装、存档保留。
+
+下载：`FCL-CE-0.0.9.apk`
+
 ## [0.0.8] - 2026-12-18
 
 ### 中文
