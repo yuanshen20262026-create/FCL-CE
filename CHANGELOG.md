@@ -1,9 +1,19 @@
-## [0.2.8] - 2026-12-20
+## [0.2.8] - 2026-12-21
 
 ### 中文
 
 > 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
-> GPL-3.0，保留 FCL-Team 署名。本版聚焦 iOS 版（IPA）。
+> GPL-3.0，保留 FCL-Team 署名。本版同时提供安卓 APK 与 iOS IPA。
+
+## 安卓 v0.2.8：修复检查更新误下载 iOS 包
+
+- **修复（BUG-1）**：version_map 顶部误置 iOS 0.2.8 条目（versionCode 28 / IPA），安卓 v0.2.7 检查更新会命中它，把 IPA 当 APK 下载安装导致解析包失败，并污染本地更新缓存。
+- **版本表分平台**：该条目 `url` 已改为安卓 `FCL-CE-0.2.8.apk`，新增 `ipaUrl` 指向 iOS `FCL-CE-0.2.8.ipa`（并列信息，不影响安卓更新）。
+- **UpdateChecker 平台过滤**：`check()` 循环仅接受 `url` 以 `.apk` 结尾（大小写不敏感）的候选，跳过 IPA 等跨端条目，并做 null 安全判断，从根上防止 iOS 条目再污染安卓更新。
+- **版本号对齐**：versionCode 28 / versionName 0.2.8，与 version_map 顶部条目一致。
+- **范围**：仅改 docs/version_map.json、UpdateChecker.java、build.gradle.kts、CHANGELOG.md；其它源码（DownloadUI/DownloadPage/Blueprint.kt 等）未动。
+- **合规**：GPL-3.0，保留 FCL-Team 署名、非官方声明与官方地址。
+- **测试**：`assembleFordebug` 构建验证（结果见发布回报）。
 
 ## iOS 启动器层功能对齐安卓 v0.2.7
 
@@ -17,7 +27,17 @@
 ### English
 
 > Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
-> GPL-3.0, FCL-Team authorship preserved. This release focuses on iOS (IPA).
+> GPL-3.0, FCL-Team authorship preserved. This release ships both Android APK and iOS IPA.
+
+## Android v0.2.8: fix update check downloading the iOS package
+
+- **Fix (BUG-1)**: the top entry of version_map mistakenly held the iOS 0.2.8 entry (versionCode 28 / IPA); Android v0.2.7 update check matched it, downloaded the IPA as an APK and failed to parse the package, polluting the local update cache.
+- **Per-platform version map**: the entry's `url` now points to the Android `FCL-CE-0.2.8.apk`; an `ipaUrl` field points to the iOS `FCL-CE-0.2.8.ipa` (parallel info, not affecting Android updates).
+- **UpdateChecker platform filter**: `check()` now only accepts candidates whose `url` ends with `.apk` (case-insensitive), skips IPA and other cross-platform entries, and is null-safe, preventing iOS entries from polluting Android updates at the root.
+- **Version alignment**: versionCode 28 / versionName 0.2.8, consistent with the top version_map entry.
+- **Scope**: only docs/version_map.json, UpdateChecker.java, build.gradle.kts and CHANGELOG.md changed; other sources (DownloadUI/DownloadPage/Blueprint.kt, etc.) untouched.
+- **Compliance**: GPL-3.0, FCL-Team authorship, unofficial notice and official URL preserved.
+- **Tests**: `assembleFordebug` build verification (see release report).
 
 ## iOS launcher feature parity with Android v0.2.7
 
