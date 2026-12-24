@@ -1,3 +1,33 @@
+## [0.2.9] - 2026-12-23
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 署名。本版仅发布安卓 APK（iOS IPA 未改动，仍为 v0.2.8 的启动器骨架版）。
+
+## 安卓 v0.2.9：体验修复版
+
+- **体验修复：蓝图 zip 解包失败提示**：`Blueprint.kt` 的 `extractSchematics` 新增 `ExtractionState`/`ExtractionResult`，不再静默吞异常；`DownloadPage.java`、`BlueprintListPage.kt` 两个调用点按 SUCCESS/NO_SCHEMATIC/FAILED 给出明确提示（成功 toast 数量、无投影条目提示「未发现可导入的蓝图」、解包失败提示「蓝图解包失败」），新增 `blueprint_import_failed`、`blueprint_import_no_schematic` 字符串。
+- **体验修复：小语种翻译补全**：近期新增功能相关的 70 个字符串 key 补全到 12 个语种（繁中 TW/HK、日、德、俄、巴葡、波斯、印尼、土、乌、越、简中），共补 616 条，零缺失、零重复 key、零占位符错位。
+- **版本**：versionCode 29 / versionName 0.2.9，与 version_map 顶部条目一致；下载 `FCL-CE-0.2.9.apk`。
+- **范围**：仅发布安卓 APK，iOS IPA 未改动（仍为 v0.2.8 启动器骨架版）；未修其它 bug、未更新 iOS。
+- **合规**：GPL-3.0，保留 FCL-Team 署名、非官方声明与官方地址。
+- **测试**：编译通过、单测全绿、QA 回归 NoOne。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved. This release ships the Android APK only (the iOS IPA is unchanged, still the v0.2.8 launcher-only build).
+
+## Android v0.2.9: experience-fix release
+
+- **Experience fix: blueprint zip extraction failure feedback**: `Blueprint.kt`'s `extractSchematics` now returns `ExtractionState`/`ExtractionResult` instead of silently swallowing exceptions; both call sites (`DownloadPage.java`, `BlueprintListPage.kt`) show explicit messages for SUCCESS/NO_SCHEMATIC/FAILED (toast with count on success, "No importable blueprints found" when there are no schematic entries, "Blueprint extraction failed" on failure); added `blueprint_import_failed` and `blueprint_import_no_schematic` strings.
+- **Experience fix: minor-language translations completed**: 70 string keys from recent features added to 12 locales (Traditional Chinese TW/HK, Japanese, German, Russian, Brazilian Portuguese, Persian, Indonesian, Turkish, Ukrainian, Vietnamese, Simplified Chinese), 616 entries in total, zero missing/duplicate keys and zero placeholder mismatches.
+- **Version**: versionCode 29 / versionName 0.2.9, consistent with the top version_map entry; download `FCL-CE-0.2.9.apk`.
+- **Scope**: Android APK only; the iOS IPA is unchanged (still the v0.2.8 launcher-only build). No other bug fixes and no iOS update.
+- **Compliance**: GPL-3.0, FCL-Team authorship, unofficial notice and official URL preserved.
+- **Tests**: build passes, unit tests all green, QA regression NoOne.
+
 ## [0.2.8] - 2026-12-21
 
 ### 中文
