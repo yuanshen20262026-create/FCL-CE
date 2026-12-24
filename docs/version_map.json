@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 29,
+    "versionName": "0.2.9",
+    "date": "2026.12.23",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n属于 0.0.x/0.1.x/0.2.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，保留 FCL-Team 署名。\n\nv0.2.9 为安卓体验修复版，仅发布安卓 APK（iOS IPA 未改动，仍为 v0.2.8 的启动器骨架版），涵盖两项体验修复：\n1. 蓝图 zip 解包失败提示：Blueprint.kt 的 extractSchematics 新增 ExtractionState/ExtractionResult，不再静默吞异常；DownloadPage.java、BlueprintListPage.kt 两个调用点按 SUCCESS/NO_SCHEMATIC/FAILED 给出明确提示（成功 toast 数量、无投影条目提示「未发现可导入的蓝图」、解包失败提示「蓝图解包失败」），新增 blueprint_import_failed、blueprint_import_no_schematic 字符串。\n2. 小语种翻译补全：近期新增功能相关的 70 个字符串 key 补全到 12 个语种（繁中 TW/HK、日、德、俄、巴葡、波斯、印尼、土、乌、越、简中），共补 616 条，零缺失、零重复 key、零占位符错位。\n\n测试：编译通过、单测全绿、QA 回归 NoOne。\n\n下载：FCL-CE-0.2.9.apk"
+      },
+      {
+        "lang": "en",
+        "text": "fclce v0.2.9 is an Android experience-fix release, shipping the Android APK only (the iOS IPA is unchanged, still the v0.2.8 launcher-only build), covering two experience fixes:\n1. Blueprint zip extraction failure feedback: Blueprint.kt's extractSchematics now returns ExtractionState/ExtractionResult instead of silently swallowing exceptions; both call sites (DownloadPage.java, BlueprintListPage.kt) show explicit messages for SUCCESS/NO_SCHEMATIC/FAILED (toast with count on success, \"No importable blueprints found\" when no schematic entries, \"Blueprint extraction failed\" on failure); added blueprint_import_failed and blueprint_import_no_schematic strings.\n2. Minor-language translations completed: 70 string keys from recent features added to 12 locales (Traditional Chinese TW/HK, Japanese, German, Russian, Brazilian Portuguese, Persian, Indonesian, Turkish, Ukrainian, Vietnamese, Simplified Chinese), 616 entries in total, zero missing/duplicate keys and zero placeholder mismatches.\n\nTests: build passes, unit tests all green, QA regression NoOne.\n\n[License] Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5. GPL-3.0, FCL-Team authorship preserved.\n\nDownload: FCL-CE-0.2.9.apk"
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.2.9/FCL-CE-0.2.9.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 28,
     "versionName": "0.2.8",
     "date": "2026.12.21",
