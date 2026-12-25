@@ -1,3 +1,41 @@
+## [0.2.10] - 2026-12-25
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 署名。本版同时发布安卓 APK 与 iOS IPA（`FCL-CE-0.2.10.apk` / `FCL-CE-0.2.10.ipa`）。
+
+## 安卓 v0.2.10：内置动态壁纸可读性修复
+
+- **问题**：开启显式内置动态壁纸后，右侧面板上的文字与图标看不清。
+- **根因**：右侧面板的 `use_theme_color` 控件实际取 `ThemeData.getColor2()`（暗色模式取 `color2Dark`），在内置动态壁纸下该主题色为深紫/深玫红，而面板背景 `#40F4F4F4` 仅 25% 白（其余透出壁纸视频），两者对比度只有 1.5~2.6:1，远低于可读阈值。
+- **修复**：新增 `ThemeContrast.kt`，提供 WCAG 2.x 对比度计算与 `readableColor` 自适应混色（优先保留原主题色，对比度不足时朝黑/白方向混色校正）；`ThemeData.getPanelBackground()` 在内置动态壁纸下改用高不透明度面板底色（浅色 `#F2F4F4F4` / 深色 `#F2161616`），`ThemeData.getReadableColor2()` 在内置动态壁纸下按面板底色以 7:1 目标对比度校正前景色；静态背景与自定义主题色保持原行为不变。`FCLTextView`、`FCLImageButton`、`FCLImageView` 的 `useThemeColor` 分支与启动按钮描边接入可读色。
+- **兼容**：存量已保存的壁纸配色无需迁移，升级后即时生效。
+- **版本**：versionCode 30 / versionName 0.2.10，与 version_map 顶部条目一致；下载 `FCL-CE-0.2.10.apk`。
+- **范围**：仅修复动态壁纸下的可读性问题；未改其它功能逻辑。
+- **合规**：GPL-3.0，保留 FCL-Team 署名、非官方声明与官方地址。
+- **测试**：新增 9 项 `ThemeContrastTest` 单测；编译通过、单测全绿（195 tasks）、QA 回归 NoOne。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved. This release ships both the Android APK and the iOS IPA (`FCL-CE-0.2.10.apk` / `FCL-CE-0.2.10.ipa`).
+
+## Android v0.2.10: built-in live wallpaper readability fix
+
+- **Issue**: after enabling the built-in live wallpaper, text and icons on the right-hand panel became hard to read.
+- **Root cause**: the panel's `use_theme_color` controls actually read `ThemeData.getColor2()` (dark mode uses `color2Dark`). Under the built-in live wallpaper that theme color is a dark purple / dark magenta, while the panel background `#40F4F4F4` is only 25% white (the rest shows the wallpaper video through), leaving a contrast ratio of only 1.5-2.6:1, far below the readable threshold.
+- **Fix**: added `ThemeContrast.kt` providing WCAG 2.x contrast computation and an adaptive `readableColor` mixer (keeps the original theme color whenever it is readable, otherwise mixes toward black/white until the target contrast is met); `ThemeData.getPanelBackground()` now uses a high-opacity panel color under the built-in live wallpaper (light `#F2F4F4F4` / dark `#F2161616`), and `ThemeData.getReadableColor2()` corrects the foreground against the panel background to a 7:1 target contrast under the built-in live wallpaper; static backgrounds and custom theme colors keep the original behavior. `FCLTextView`, `FCLImageButton` and `FCLImageView` `useThemeColor` branches plus the launch button stroke now use the readable color.
+- **Compatibility**: previously saved wallpaper color settings take effect immediately after upgrade, no migration needed.
+- **Version**: versionCode 30 / versionName 0.2.10, consistent with the top version_map entry; download `FCL-CE-0.2.10.apk`.
+- **Scope**: only the live-wallpaper readability issue is fixed; no other feature logic changed.
+- **Compliance**: GPL-3.0, FCL-Team authorship, unofficial notice and official URL preserved.
+- **Tests**: added 9 `ThemeContrastTest` unit tests; build passes, all unit tests green (195 tasks), QA regression NoOne.
+
+### iOS 版（IPA）
+
+> 本版同时发布 `FCL-CE-0.2.10.ipa`（社区非官方版，GPL-3.0，保留 FCL-Team 署名）；iOS 侧本轮继续移植：真实更新检查、内置动态壁纸、运行时深化。
+
 ## [0.2.9] - 2026-12-23
 
 ### 中文
