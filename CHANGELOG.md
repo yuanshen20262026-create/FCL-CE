@@ -36,6 +36,33 @@
 - **QA round-1 fixes**: corrected rule facts and ranges to official values — `allowFireTicksAwayFromPlayer` default is now `false`, `snowAccumulationHeight` range is `0–8`, and `maxCommandForkCount` minimum is `1` (official 1.21.11 Minimum 1); fixed boolean switch save-failure rollback re-entry where `setChecked(!isChecked)` re-triggered the listener (added the `suppressBooleanCommit` guard so the listener returns during rollback, while rollback of an originally missing rule still only removes the newly written key and leaves no default value); added `ipaUrl` to the top 0.3.4 `docs/version_map.json` entry (pointing to the iOS v0.3.3.1 IPA special edition with multiplayer available); added pure-logic regression tests for these facts and missing-key boolean rollback.
 - **Tests**: 10 new tests in `GameRuleVNextTest` and updated `GameRuleTest` (62-rule table uniqueness/defaults/ranges, modern alias and inverted NBT read/write, legacy/modern/alias key priority, reset and snapshot rollback, unknown-key preservation, search/filter pure logic, paired EN/ZH resource validation, fact-value regression and missing-key boolean rollback); full suite 19 test classes / 126 offline unit tests / 0 failures (`./gradlew :FCL:testFordebugUnitTest`); full clean build `./gradlew :FCL:clean :FCL:assembleFordebug` succeeded.
 
+## [0.3.4-ios-r1] - 2026-12-26（iOS v0.3.4 R1：JRE 与渲染库内置；仍不能进游戏 / iOS R1: embedded JRE and renderers, still cannot enter the game）
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 署名。本版为用户选择「A 路线：保留 Swift 启动器 + JRE 与渲染器全部内置」后的 **R1 阶段**：只把 iOS 运行时组件打进 IPA 并做清点，**不接通启动链路，本版不能进入游戏、未真机验证**。
+
+- **4 套 iOS arm64 JRE 随包内置**：`java-8-openjdk`（1.8.0_472）、`java-17-openjdk`（17.0.20）、`java-21-openjdk`（21.0.8）、`java-25-openjdk`（25.0.4），来自 Witch-Launcher/JDK-Java_iOS `jre-runtimes-20261108`，CI 按固定 SHA-256 下载；全部剔除 `Lucida*.ttf` 专有字体（包内实测 0 个）。
+- **3 套 LWJGL（3.3.3 / 3.3.6 / 3.4.1）与 5 类渲染库随包内置**：GL4ES 1.1.4、MetalANGLE（libEGL/libGLESv2）、MoltenVK、Mesa OSMesa·Zink + glapi、virglrenderer。
+- **清点与自检**：新增 `Runtime/EmbeddedRuntimeInventory.swift` 登记 12 项资产并在自检页显示（后台线程扫描）；移植自检断言 171 → 175 条；`RendererPolicy` 标注原生库已随包内置但转译桥未接通，`start()` 仍失败、`status()` 仍 `.notIntegrated`、`isGameRuntimeReady()` 仍 false。
+- **CI 打包**：新增按 SHA-256 拉取并校验资产的步骤、对 `Runtime/` 下 170 个 Mach-O 统一 `chmod 755` 并 `ldid -S`、载荷校验（JRE 版本 / LWJGL / 渲染器 / arm64 / 可执行位 / Lucida 0 个）。CI run `51965107106` 成功（提交 `c9668d9`）。
+- **产物**：`FCL-CE-0.3.4.ipa`，223,256,886 字节，SHA-256 `aa3552b5b43bd563559d7400e61525b96299e652ad31e0edede98160b8294a72`；bundle `com.fclce.ios`，version 0.3.4 / build 36 / MinimumOS 15.0；`Runtime/` 共 366 个文件、解压约 552 MB。
+- **诚实边界**：JLI 启动、图形转译桥、输入桥、真实 `.minecraft` 安装与启动均未接通，**不能进游戏**；仅经云端编译与载荷校验，**未真机验证**；多人联机可用的 iOS 版本仍为 v0.3.3.1 IPA 特供版。
+- **法务**：按用户明确决定覆盖既有 Gate 1.5「JRE 不进 IPA」；OpenJDK GPL-2.0-only 与 GPL-3.0 兼容性仍需律师书面复核，GPLv2 §3 源码/要约义务待落实，仅限侧载分发。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. GPL-3.0, FCL-Team authorship preserved. This is **R1** of option A (keep the Swift launcher, embed JRE and renderers): runtime components are bundled and inventoried only — the launch path is not wired, **the game still cannot be launched and nothing is verified on device**.
+
+- **Four iOS arm64 JREs bundled**: `java-8-openjdk` (1.8.0_472), `java-17-openjdk` (17.0.20), `java-21-openjdk` (21.0.8), `java-25-openjdk` (25.0.4) from Witch-Launcher/JDK-Java_iOS `jre-runtimes-20261108`, fetched by CI with pinned SHA-256; all proprietary `Lucida*.ttf` fonts removed (0 in the IPA).
+- **Three LWJGL versions (3.3.3 / 3.3.6 / 3.4.1) and five renderer components bundled**: GL4ES 1.1.4, MetalANGLE (libEGL/libGLESv2), MoltenVK, Mesa OSMesa·Zink + glapi, virglrenderer.
+- **Inventory and self-check**: new `Runtime/EmbeddedRuntimeInventory.swift` registers the 12 assets and shows them in the self-check screen (scanned off the main thread); porting self-check assertions 171 → 175; `RendererPolicy` now states that native libraries are bundled while the translation bridge is not wired; `start()` still fails, `status()` stays `.notIntegrated`, `isGameRuntimeReady()` stays false.
+- **CI packaging**: new pinned-SHA-256 fetch/verify step, `chmod 755` + `ldid -S` on all 170 Mach-O files under `Runtime/`, payload verification (JRE versions / LWJGL / renderers / arm64 / executable bits / 0 Lucida). CI run `51965107106` succeeded (commit `c9668d9`).
+- **Artifact**: `FCL-CE-0.3.4.ipa`, 223,256,886 bytes, SHA-256 `aa3552b5b43bd563559d7400e61525b96299e652ad31e0edede98160b8294a72`; bundle `com.fclce.ios`, version 0.3.4 / build 36 / MinimumOS 15.0; `Runtime/` has 366 files, ~552 MB uncompressed.
+- **Honest boundary**: JLI launch, graphics/input bridges and real `.minecraft` installation/launch are not wired — **cannot enter the game**; only cloud-built and payload-verified, **not verified on device**; the iOS build with working multiplayer remains v0.3.3.1.
+- **Legal**: per the user's explicit decision, the earlier Gate 1.5 ("JRE does not go into the IPA") is overridden; OpenJDK GPL-2.0-only vs GPL-3.0 compatibility still needs a lawyer's written review, GPLv2 §3 source/offer obligations remain outstanding, sideload-only distribution.
+
 ## [0.3.3.1-ios] - 2026-12-26（iOS IPA 特供版 / iOS special IPA）
 
 ### 中文
