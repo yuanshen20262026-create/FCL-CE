@@ -1,3 +1,30 @@
+## [0.3.5-ios-r2.1] - 2026-12-26（iOS v0.3.5 R2.1：内置 JRE 自检接入 + JLI 最小主类启动；未真机验证，不能进游戏 / iOS R2.1: bundled JRE self-check and minimal JLI launch, not verified on device, cannot enter the game）
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 署名。A 路线 R2 的第一个增量：让 R1 内置 JRE 真正进入可执行的 JNI/JLI 代码路径，但游戏启动、图形桥、输入桥仍未接通，**不能进游戏、未真机验证**。
+
+- **内置 JRE 发现与选择**：新增 `Runtime/BundledJavaRuntime.swift`，从 `Runtime/java_runtimes/java-{8,17,21,25}-openjdk` 定位 4 套 JRE，部署计划 `assetIdentifier=bundled-java-<N>`，JVM 参数追加 `-Djava.home=` 且不重复；`RuntimeBridge.defaultJniSelfCheckRequest(javaMajor:)` / `probeJniChain(javaMajor:)` 改用内置 plan。
+- **JLI 最小主类启动链路**：新增 `Runtime/JliLauncher.swift`，`dlopen(libjli, RTLD_NOW | RTLD_GLOBAL)` + `dlsym("JLI_Launch")`，按 OpenJDK 官方 14 参数 ABI 调用（反汇编核实 4 套 libjli 均为此 ABI）；argv 含 `-Djava.home` / `-Xmx256m` / `-cp` / `fclce.Bootstrap`；恢复致命信号为 `SIG_DFL`；fd 重定向捕获 stdout/stderr；仅返回码 0 且输出含 `FCLCE_BOOTSTRAP_OK` 判成功；全进程仅真正调用一次。
+- **最小主类**：`Resources/JliSelfCheck/fclce/Bootstrap.class`（1,168 字节，Java 8 字节码 major 52），源码 `Tools/jli-selfcheck/Bootstrap.java` 不进包；`project.yml` folder 引用，CI 断言存在。
+- **单 JVM 门闩共享**：`JvmProcessGate.shared` 同时约束 JNI 与 JLI，两个自检按钮运行中互斥禁用。
+- **自检页**：新增「内置 JRE 启动自检（R2.1）」卡片（Java 8/17/21/25 选择、JNI 自检、JLI 最小主类自检、结果/失败原因与输出尾部、固定脚注未真机验证/不能进游戏）。
+- **断言与版本**：自检断言 175 → 186；`Info.plist` 0.3.5 / build 37；CI run `51974279341` 在 `macos-15` 上成功（`macos-latest` 队列连续被取消）。
+- **产物**：`FCL-CE-0.3.5.ipa`，223,342,637 字节，SHA-256 `a41d28d4fd39d033c55b20a1d139d606b231b5dccc25d7bd3489cc7bede2dac6`；`Runtime/` 366 文件 / 约 552 MB，170 个 Mach-O 全部 arm64 且可执行，Lucida 0 个。
+- **边界**：`start()` 仍失败、`status()` 仍 `.notIntegrated`、`isGameRuntimeReady()` 仍 false；图形/输入桥与真实 `.minecraft` 启动未接通；未真机验证；法务风险同 v0.3.4 R1（覆盖 Gate 1.5，GPL-2.0-only/GPL-3.0 兼容性待律师复核）。
+
+### English
+
+- **Bundled JRE discovery/selection**: new `Runtime/BundledJavaRuntime.swift` locates the four bundled JREs, builds `bundled-java-<N>` deployment plans and appends `-Djava.home=` once; JNI self-check and probes now use the bundled plans.
+- **Minimal JLI launch path**: new `Runtime/JliLauncher.swift` — `dlopen` + `dlsym("JLI_Launch")` using the official 14-parameter OpenJDK ABI (verified by disassembly of all four bundled libjli binaries); argv with `-Djava.home`, `-Xmx256m`, `-cp`, `fclce.Bootstrap`; resets fatal signals to `SIG_DFL`; captures stdout/stderr via fd redirect; success requires exit code 0 and `FCLCE_BOOTSTRAP_OK`; at most one real launch per process.
+- **Bootstrap class**: `Resources/JliSelfCheck/fclce/Bootstrap.class` (1,168 bytes, Java 8 major 52), source in `Tools/jli-selfcheck/` not shipped; folder reference and CI assertion.
+- **Shared single-JVM latch** `JvmProcessGate.shared`; mutually exclusive self-check buttons.
+- **Self-check screen**: new R2.1 card (Java 8/17/21/25 picker, JNI self-check, JLI bootstrap self-check, honest result/failure display, fixed not-verified/cannot-enter-game footnote).
+- **Assertions 175 → 186**; `Info.plist` 0.3.5 / build 37; CI run `51974279341` succeeded on `macos-15`.
+- **Artifact**: `FCL-CE-0.3.5.ipa`, 223,342,637 bytes, SHA-256 `a41d28d4fd39d033c55b20a1d139d606b231b5dccc25d7bd3489cc7bede2dac6`.
+- **Boundaries**: `start()` still fails, `status()` still `.notIntegrated`, `isGameRuntimeReady()` still false; graphics/input/game launch not wired; not verified on device; legal risks unchanged.
+
 ## [0.3.4] - 2026-12-26
 
 ### 中文
