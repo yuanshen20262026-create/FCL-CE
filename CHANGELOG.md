@@ -1,3 +1,47 @@
+## [0.3.1] - 2026-12-26
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 署名。本版修复「蓝图（投影文件）收藏与下载链路类型丢失」主 bug，并顺带修复下载页查实问题；iOS IPA `FCL-CE-0.3.1.ipa` 由后续 iOS 轮次补传同一 Release。
+
+## 安卓 v0.3.1：蓝图收藏/下载类型修复与下载页查实修复
+
+- **蓝图收藏被存成「模组」（主 bug，`RemoteModListAdapter.kt`、`RemoteModInfoPage.java`）**：
+  - 根因：下载列表与详情页的 `favoriteType()` 只映射到 MODPACK / RESOURCE_PACK / SHADER_PACK / WORLD，漏了蓝图页 `PAGE_ID_DOWNLOAD_BLUEPRINT`，落入默认分支 `MOD`。
+  - 表现：在蓝图 Tab 或蓝图详情页点收藏后，收藏实体类别为 MOD——收藏页标签显示「模组」、按「蓝图」筛选看不到；点开收藏时 `FavoritePage.openFavorite` 按类别切到 MOD 下载模式（下载回调写 `mods` 目录、不解包投影文件），蓝图被当模组下载。
+  - 修复：新增 `DownloadFavoriteTypeMapping.typeForPageId / pageIdForType` 统一映射（含 BLUEPRINT），列表页、详情页、收藏页共用；`FavoritePage.repositoryFor` 按收藏类别选择对应 CurseForge / Modrinth 仓库实例（此前固定 `MODS`）。收藏星标按 `source:modId` 判定（`FavoriteManager.idOf` 不含 type），收藏/取消状态本身一致。
+  - 旧数据兼容：不迁移 Room 结构；打开旧收藏时若类别为 MOD 且 CurseForge classId=17（Worlds class，世界 Tab 一直有 WORLD 映射，故只可能是旧版误存的蓝图），自动按蓝图打开并把该条 `type` 修正为 BLUEPRINT（`FavoriteManager.repairType` 仅更新该行字段）。
+- **世界/蓝图页 CurseForge 分类筛选无效、切 Tab 后丢失（`DownloadPage.java`）**：根因是分类下拉框存 `CategoryIndented` 包装，`toSingleSourceCategory` 与 `refreshCategory` 恢复逻辑未解包——搜索时分类恒为 null，恢复比较恒不相等而退回「全部」。修复：新增 `categoryFilterKey` 归一化，两处均先解包；选中的分类在搜索与切 Tab 恢复后均生效。
+- **蓝图页预置 `schematic` 时页码未归零（`DownloadPage.java`）**：`switchType` 预置关键词分支补 `searchState.pageOffset = 0`，避免残留旧页码导致「带关键词却停在空页」。
+- **蓝图下载改名漏后缀（`DownloadPage.java`）**：用户改写文件名去掉后缀会让解包（仅识别 `.zip`）与蓝图管理页（按投影后缀识别）都判定失败、文件不可用；新增 `normalizeBlueprintFileName`，仅在输入名不含扩展名时补回原始下载文件后缀。
+- **单源模式 `repositoryFor` 兜底（`DownloadPage.java`）**：世界/蓝图单源模式聚合仓库为 null，改为直接返回页面仓库，避免非 CurseForge 条目被路由到 null。
+- **链路核查结论**：蓝图仅 CurseForge 有对应分类（Modrinth 无），CurseForge `getModById` / `getRemoteVersionsById` 与 section 无关，按类别选仓库后类型/分类一致；蓝图下载回调写 `schematics` 目录，`notifyModsChanged` 对非 mods 目录安全跳过；`importBlueprints` 在 IO 线程解包完成后再回 UI 线程提示并刷新管理蓝图页，无文件竞态；直接下载的非 zip 投影文件静默 `SKIPPED` 合理；聚合相关路径（`isAggregate`、`searchAggregated`、`ModDependenciesResolver`）在蓝图模式不可达且已 null 安全。
+- **版本**：versionCode 32 / versionName 0.3.1，与 version_map 顶部条目一致；下载 `FCL-CE-0.3.1.apk`。
+- **合规**：GPL-3.0，保留 FCL-Team 署名、非官方声明与官方地址。
+- **测试**：新增 9 项离线单测 `BlueprintFavoriteTypeTest`（pageId↔类型映射全覆盖含蓝图/世界、旧数据修复、分类解包、文件名兜底）；全量 17 个测试类 110 项单测、0 失败（`./gradlew :FCL:testFordebugUnitTest`）；全量 clean 构建 `./gradlew :FCL:clean :FCL:assembleFordebug` 成功（96 tasks，4 个 ABI native 重新编译）。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved. This release fixes the blueprint (schematic) favorite/download type-loss bug plus verified download-page issues; the iOS IPA `FCL-CE-0.3.1.ipa` will be uploaded to the same Release in the follow-up iOS round.
+
+## Android v0.3.1: blueprint favorite/download type fix and verified download-page fixes
+
+- **Blueprint favorites saved as "mod" (main bug, `RemoteModListAdapter.kt`, `RemoteModInfoPage.java`)**:
+  - Root cause: `favoriteType()` on the download list and detail pages mapped only MODPACK / RESOURCE_PACK / SHADER_PACK / WORLD and missed the blueprint tab `PAGE_ID_DOWNLOAD_BLUEPRINT`, falling through to `MOD`.
+  - Symptom: favoriting on the Blueprint tab or on a blueprint detail page stored the entity as MOD — the favorites page showed the "mod" tag and the Blueprint filter could not find it; tapping it opened MOD download mode (`FavoritePage.openFavorite` switches by type), whose callback writes to `mods/` and never extracts the schematic, so the blueprint was downloaded as a mod.
+  - Fix: new `DownloadFavoriteTypeMapping.typeForPageId / pageIdForType` (including BLUEPRINT) shared by list/detail/favorites; `FavoritePage.repositoryFor` now selects the CurseForge / Modrinth repository matching the favorite type (previously always `MODS`). The favorite star is keyed by `source:modId` (`FavoriteManager.idOf` does not include type), so star state itself stays consistent.
+  - Legacy data: no Room migration; when opening an old favorite whose type is MOD and whose CurseForge classId is 17 (Worlds class — World tab always mapped WORLD, so only legacy blueprints were mis-saved), it is opened as a blueprint and its `type` is corrected in place via `FavoriteManager.repairType` (updates only that row's field).
+- **CurseForge category filter on World/Blueprint tabs ineffective and lost after switching tabs (`DownloadPage.java`)**: the category spinner stores a `CategoryIndented` wrapper; `toSingleSourceCategory` and `refreshCategory` restore did not unwrap it, so the search category was always null and restore never matched, falling back to "All". Fix: `categoryFilterKey` normalization applied in both places; selected categories now work in search and survive tab switches.
+- **Blueprint preset `schematic` kept a stale page index (`DownloadPage.java`)**: the `switchType` preset branch now resets `searchState.pageOffset = 0`.
+- **Blueprint download filename rename guard (`DownloadPage.java`)**: removing the extension in the download dialog made zip extraction (recognizes `.zip` only) and blueprint management (recognizes schematic suffixes) fail silently; new `normalizeBlueprintFileName` restores the original extension only when the edited name has none.
+- **Single-source `repositoryFor` guard (`DownloadPage.java`)**: aggregate repositories are null in World/Blueprint single-source mode; return the page repository directly to avoid routing non-CurseForge items to null.
+- **Chain verification**: blueprints are CurseForge-only (Modrinth has no such type); CurseForge `getModById` / `getRemoteVersionsById` are independent of section, so type-matched repositories stay consistent; the blueprint callback targets `schematics` and `notifyModsChanged` safely skips non-mods directories; `importBlueprints` extracts on an IO thread and only then posts toasts and refreshes BlueprintListPage on the UI thread (no file race); non-zip schematic files silently returning `SKIPPED` is intended; aggregate-only paths (`isAggregate`, `searchAggregated`, `ModDependenciesResolver`) are unreachable in blueprint mode and null-safe.
+- **Version**: versionCode 32 / versionName 0.3.1, consistent with the top version_map entry; download `FCL-CE-0.3.1.apk`.
+- **Compliance**: GPL-3.0, FCL-Team authorship, unofficial notice and official URL preserved.
+- **Tests**: 9 new offline unit tests in `BlueprintFavoriteTypeTest` (pageId/type mapping including blueprint & world, legacy repair, category unwrapping, filename guard); full suite 17 test classes / 110 tests / 0 failures (`./gradlew :FCL:testFordebugUnitTest`); full clean build `./gradlew :FCL:clean :FCL:assembleFordebug` succeeded (96 tasks, native rebuilt for 4 ABIs).
+
 ## [0.3.0] - 2026-12-26
 
 ### 中文
