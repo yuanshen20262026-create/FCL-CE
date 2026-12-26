@@ -1,3 +1,31 @@
+## [0.3.3] - 2026-12-26
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 署名。本版安卓端无功能改动，仅为与 iOS v0.3.3 多人联机移植版本对齐版本号而发布；iOS IPA 由 iOS 轮次上传同一 Release（`FCL-CE-0.3.3.ipa`）。
+
+## 安卓 v0.3.3：版本号对齐发布（无功能改动）
+
+- **安卓端无功能改动**：业务代码与资源与 v0.3.2 完全一致（含 v0.3.2「世界游戏规则管理」功能及 QA 后最小修复）。
+- **发布原因**：与 iOS v0.3.3 对齐版本号；iOS v0.3.3 为多人联机移植版本（红石联机节点服务、自定义节点、隧道控制层、地址解析、失败诊断、端口探测、陶瓦联机控制层）。
+- **版本**：versionCode 34 / versionName 0.3.3，与 version_map 顶部条目一致；下载 `FCL-CE-0.3.3.apk`。
+- **合规**：GPL-3.0，保留 FCL-Team 署名、非官方声明与官方地址。
+- **测试**：全量 18 个测试类 116 项离线单测、0 失败（`./gradlew :FCL:testFordebugUnitTest`）；全量 clean 构建 `./gradlew :FCL:clean :FCL:assembleFordebug` 成功（96 tasks）。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved. This Android release has no functional changes; it only syncs the version number with iOS v0.3.3 multiplayer port. The iOS IPA will be uploaded to the same Release in the iOS round (`FCL-CE-0.3.3.ipa`).
+
+## Android v0.3.3: version alignment release (no functional changes)
+
+- **No Android functional changes**: code and resources are identical to v0.3.2 (including the v0.3.2 Game Rules management feature and post-QA minimal fixes).
+- **Reason**: align the version number with iOS v0.3.3, which is the multiplayer port release (redstone multiplayer node service, custom nodes, tunnel control layer, address parsing, failure diagnostics, port probing, Terracotta multiplayer control layer).
+- **Version**: versionCode 34 / versionName 0.3.3, consistent with the top version_map entry; download `FCL-CE-0.3.3.apk`.
+- **Compliance**: GPL-3.0, FCL-Team authorship, unofficial notice and official URL preserved.
+- **Tests**: full suite 18 test classes / 116 offline unit tests / 0 failures (`./gradlew :FCL:testFordebugUnitTest`); full clean build `./gradlew :FCL:clean :FCL:assembleFordebug` succeeded (96 tasks).
+
 ## [0.3.2] - 2026-12-26
 
 ### 中文
