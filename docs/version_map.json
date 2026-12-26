@@ -1,6 +1,24 @@
 [
   {
     "type": "release",
+    "versionCode": 32,
+    "versionName": "0.3.1",
+    "date": "2026.12.26",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n属于 0.0.x/0.1.x/0.2.x/0.3.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，保留 FCL-Team 署名。\n\nv0.3.1 修复「蓝图（投影文件）收藏与下载链路类型丢失」主 bug，并顺带修复下载页查实问题：\n1. 蓝图收藏被存成模组（主 bug）：下载列表 RemoteModListAdapter 与详情页 RemoteModInfoPage 的收藏类型映射漏了蓝图页 PAGE_ID_DOWNLOAD_BLUEPRINT，落到默认分支 MOD。表现：收藏页条目标签显示「模组」、按「蓝图」筛选看不到、点开收藏会切到 MOD 下载模式（下载回调写 mods 目录、不解包投影文件）。修复：新增 DownloadFavoriteTypeMapping（typeForPageId / pageIdForType，含 BLUEPRINT）供列表页、详情页、收藏页共用；收藏页 repositoryFor 改为按收藏类别选对应 CurseForge / Modrinth 仓库实例（此前固定 MODS）。旧版误存为 MOD 的蓝图收藏：打开时按 CurseForge classId=17（Worlds class）识别并自动修正该条 type（不改 Room 结构），筛选与打开恢复正常。\n2. 世界/蓝图页 CurseForge 分类筛选无效且切 Tab 后丢失：下拉框存的是 CategoryIndented 包装，搜索与恢复时未解包，分类参数恒为 null、恢复比较恒不相等退回「全部」。修复：DownloadPage 新增 categoryFilterKey 归一化，toSingleSourceCategory 与 refreshCategory 恢复均先解包。\n3. 蓝图页预置 schematic 搜索词时页码归零：switchType 预置关键词分支补 pageOffset=0，避免旧页码残留导致带关键词却停在空页。\n4. 蓝图下载改名漏后缀兜底：新增 normalizeBlueprintFileName，仅当用户输入名无扩展名时补回原始文件后缀，避免解包（仅识别 .zip）与管理页识别失效。\n5. 单源模式（世界/蓝图）repositoryFor 兜底：聚合仓库为 null 时直接返回页面仓库，避免非 CurseForge 条目路由到 null。\n链路核查：蓝图为 CurseForge 单源（Modrinth 无对应类型），CurseForge getModById / getRemoteVersionsById 与 section 无关；蓝图下载回调写 schematics 目录，notifyModsChanged 对非 mods 目录安全跳过；importBlueprints 在 IO 线程解包后再回 UI 线程提示并刷新管理蓝图页，无竞态；直接下载的非 zip 投影文件静默跳过（SKIPPED）合理。\n版本：versionCode 32 / versionName 0.3.1；下载 FCL-CE-0.3.1.apk（iOS IPA 由后续 iOS 轮次补传同一 Release）。\n测试：新增 9 项离线单测 BlueprintFavoriteTypeTest；全量 17 个测试类 110 项 0 失败；全量 clean 构建成功。"
+      },
+      {
+        "lang": "en",
+        "text": "Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\nPart of the 0.0.x/0.1.x/0.2.x/0.3.x community line, unrelated to the purged old 1.x packages. GPL-3.0, FCL-Team authorship preserved.\n\nfclce v0.3.1 fixes the blueprint (schematic) favorite/download type-loss bug and other verified download-page issues:\n1. Blueprint favorites saved as MOD (main bug): favoriteType() in RemoteModListAdapter (list) and RemoteModInfoPage (detail) omitted PAGE_ID_DOWNLOAD_BLUEPRINT and fell through to MOD. Result: favorites page showed the \"mod\" tag, blueprint filter could not find them, and tapping one opened MOD download mode (writes to mods/ and never extracts the schematic). Fix: new DownloadFavoriteTypeMapping (typeForPageId / pageIdForType, including BLUEPRINT) shared by list/detail/favorites; FavoritePage.repositoryFor now picks the CurseForge/Modrinth repository matching the favorite type instead of always MODS. Legacy blueprint favorites wrongly saved as MOD are detected when opened (CurseForge classId 17 = Worlds class) and their type is repaired in place (no Room schema change).\n2. CurseForge category filter on World/Blueprint tabs was ineffective and lost after switching tabs: the spinner stored a CategoryIndented wrapper; search and restore compared/forwarded it without unwrapping, so the filter was always null and restore never matched. Fix: DownloadPage.categoryFilterKey normalizes it, used by toSingleSourceCategory and refreshCategory restore.\n3. Blueprint preset \"schematic\" filter now resets pageOffset to 0 on switch, avoiding a stale page index.\n4. Blueprint filename rename guard: normalizeBlueprintFileName restores the original extension only when the edited name has none, so zip extraction and blueprint management keep working.\n5. Single-source (World/Blueprint) repositoryFor returns the page repository early, avoiding routing to null aggregate repositories.\nChain verification: blueprints are CurseForge-only (Modrinth has no such type); CF getModById / getRemoteVersionsById are independent of section; blueprint download callback targets the schematics directory and notifyModsChanged safely skips non-mods directories; importBlueprints extracts on an IO thread then posts toasts and refreshes BlueprintListPage on the UI thread without a race; non-zip blueprint files silently return SKIPPED as intended.\nVersion: versionCode 32 / versionName 0.3.1; download FCL-CE-0.3.1.apk (iOS IPA will follow in the iOS release round on the same Release).\nTests: 9 new offline unit tests in BlueprintFavoriteTypeTest; full suite 17 test classes / 110 tests / 0 failures; full clean build succeeded."
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.3.1/FCL-CE-0.3.1.apk",
+    "ipaUrl": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.3.1/FCL-CE-0.3.1.ipa"
+  },
+  {
+    "type": "release",
     "versionCode": 31,
     "versionName": "0.3.0",
     "date": "2026.12.26",
