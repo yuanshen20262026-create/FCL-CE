@@ -1,3 +1,55 @@
+## [0.3.2] - 2026-12-26
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 署名。本版新增安卓「游戏规则管理」功能；iOS IPA 资产登记为 `FCL-CE-0.3.2.ipa`（由后续 iOS 轮次补传同一 Release）。
+
+## 安卓 v0.3.2：世界详情页「游戏规则管理」
+
+- **入口（`WorldInfoPage.java`、`page_manage_world_info.xml`）**：在世界详情页玩家信息区（`player_info`）之后、列表最底部新增可点击的「游戏规则管理」条目（左侧 FCLTextView 文案 + 右侧 `>`，带 `selectableItemBackground` 反馈）。该条目位于 `player_info` 容器之外，`player_info` 因缺少玩家数据被置为 GONE 时入口仍始终可见；点击通过 `ManageUI.showTempPage` 打开 `GameRulePage`。
+- **新页面（`GameRulePage.java`、`page_manage_game_rules.xml`）**：继承 `FCLPage`，标题区显示「游戏规则管理」+ 当前世界名，含页面内返回按钮（调用 `ManageUI.dismissCurrentTempPage()`，与系统返回键一致）与「恢复默认」按钮；可滚动列表按分组动态渲染规则行（`item_game_rule.xml`、`item_game_rule_group.xml`）。
+- **规则读写（`GameRulePage.java`、`GameRuleNbt.java`）**：
+  - 数据源为 `world.getLevelData()` → `Data.GameRules`（CompoundTag，规则 id → StringTag 文本值）。布尔规则使用 `FCLSwitch`，整数规则使用 `FCLEditText`（数字键盘，失焦/完成时校验；空值、非整数、超范围拒绝并 Toast 提示后恢复原值）。
+  - 每次改动只替换目标规则的 StringTag（`GameRuleNbt.putString`），随后调用 `world.writeWorldData()` 写回；成功 Toast 提示，失败 Toast 明确原因并回滚内存改动。
+  - `GameRules` 缺失或不是 CompoundTag：页面显示「该世界存档未找到游戏规则数据」空态，禁用重置并拒绝写入，不崩溃。
+  - 内置表之外的未知/旧版本规则键原样保留在 NBT 中，按值自动推断为布尔开关 / 整数输入 / 只读文本，并按规则 id 排序追加在列表末尾。「恢复默认」仅重置存档中已存在的内置规则，缺失键不新增、未知键保持不动。
+- **内置规则表（`GameRules.kt`，纯逻辑可单测）**：45 条 1.20/1.21 主流 Java 版规则，覆盖时间与天气、生物与生成、玩家、世界与方块、生物群系与袭击、高级/命令六组；包含布尔解析（大小写/空白容错）、整数范围校验与未知值类型推断等纯函数；默认值仅作为缺键时的展示提示，不主动写入。不确定/非 Java 版规则（如 `spawnMonsters`、`gamespeed`、`commandBlocksEnabled`、`projectileCanBreakBlocks` 等）未列入，避免错误默认值。
+- **本地化**：`values/strings.xml`（英文）与 `values-zh/strings.xml`（中文）新增全部文案（入口名、标题、空态、保存成功/失败、校验提示、分组名、45 条规则名）；其它语言目录未新增，依赖 Android 回退英文，可接受。
+- **QA 后最小修复（不改变功能范围）**：
+  - 恢复默认重建列表时持有焦点的整数输入框失焦会以旧文本写回：`GameRulePage.resetDefaults()` 期间置 `suppressCommit` 抑制提交，`commitIntegerEdit()` 增加 `suppressCommit || !editText.isAttachedToWindow()` 守卫。
+  - 系统返回键与页面内返回按钮行为统一：`FCLPage` 新增可覆写 `onBeforeDismiss()`，`FCLMultiPageUI.dismissCurrentTempPage()` 在移除视图前调用栈顶页面的该钩子；`GameRulePage` 覆写为提交未失焦的整数编辑并阻止关闭后的延迟写盘；页面返回按钮改为直接调用 `dismiss()`，避免重复提交。
+  - 恢复默认无变化时补充「内置规则已是默认值」Toast（中英文成对新增 `game_rules_reset_none`）。
+  - 中文规则名 `game_rule_spawn_radius` 由「重生半径」改为「出生点半径」。
+- **版本**：versionCode 33 / versionName 0.3.2，与 version_map 顶部条目一致；下载 `FCL-CE-0.3.2.apk`。
+- **合规**：GPL-3.0，保留 FCL-Team 署名、非官方声明与官方地址。
+- **测试**：新增 6 项离线单测 `GameRuleTest`（规则表无重复与默认值类型/范围匹配、布尔解析与推断、整数校验与超界、NBT 写回保留未知键与序列化往返、恢复默认仅触及已存在内置规则、缺失/非法 GameRules 状态）；全量 18 个测试类 116 项单测、0 失败（`./gradlew :FCL:testFordebugUnitTest`）；全量 clean 构建 `./gradlew :FCL:clean :FCL:assembleFordebug` 成功。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved. This release adds Android Game Rules management; the iOS IPA asset `FCL-CE-0.3.2.ipa` is registered for the follow-up iOS round on the same Release.
+
+## Android v0.3.2: Game Rules management on the World Info page
+
+- **Entry (`WorldInfoPage.java`, `page_manage_world_info.xml`)**: added a clickable "Game Rules" row at the bottom of the World Info page, after the `player_info` container (left FCLTextView label + right `>`, with `selectableItemBackground` feedback). Because it sits outside `player_info`, the entry stays visible even when `player_info` is set to GONE due to missing player data; tapping opens `GameRulePage` via `ManageUI.showTempPage`.
+- **New page (`GameRulePage.java`, `page_manage_game_rules.xml`)**: extends `FCLPage`, header shows "Game Rules" plus the world name, includes an in-page Back button (calls `ManageUI.dismissCurrentTempPage()`, consistent with system back) and a "Reset defaults" button; scrollable grouped rule list rendered dynamically (`item_game_rule.xml`, `item_game_rule_group.xml`).
+- **Rule read/write (`GameRulePage.java`, `GameRuleNbt.java`)**:
+  - Data source is `world.getLevelData()` → `Data.GameRules` (CompoundTag, rule id → StringTag text value). Booleans use `FCLSwitch`; integers use `FCLEditText` (numeric keyboard, validated on focus loss / editor action; empty, non-integer or out-of-range values are rejected with a toast and reverted).
+  - Each change replaces only the target rule's StringTag (`GameRuleNbt.putString`), then saves via `world.writeWorldData()`; success and explicit failure reasons are toasted, and failures roll back the in-memory change.
+  - Missing or non-CompoundTag `GameRules`: shows the "No GameRules data found in this world save" empty state, disables reset and refuses to write, without crashing.
+  - Unknown/legacy rule keys outside the built-in table are preserved as-is in NBT, shown by inferred type (boolean switch / integer field / read-only text) and appended in rule-id order; "Reset defaults" only resets existing built-in rules (missing keys are not added, unknown keys stay untouched).
+- **Built-in rule table (`GameRules.kt`, pure logic, unit-testable)**: 45 mainstream Java Edition 1.20/1.21 rules in six groups (time & weather, mobs & spawning, player, world & blocks, biomes & raids, advanced/commands); includes tolerant boolean parsing, integer range validation and unknown-value type inference; defaults are only a hint when a key is missing and are never written proactively. Uncertain/non-Java rules (e.g. `spawnMonsters`, `gamespeed`, `commandBlocksEnabled`, `projectileCanBreakBlocks`) were omitted to avoid wrong defaults.
+- **Localization**: all new strings added to `values/strings.xml` (English) and `values-zh/strings.xml` (Chinese); other locales rely on Android's English fallback, which is acceptable.
+- **Post-QA minimal fixes (no functional scope change)**:
+  - A focused integer field's focus-loss during reset/rebuild could write the old text back: `GameRulePage.resetDefaults()` now sets `suppressCommit` while rebuilding, and `commitIntegerEdit()` guards with `suppressCommit || !editText.isAttachedToWindow()`.
+  - System back and the in-page Back button now behave identically: `FCLPage` gained an overridable `onBeforeDismiss()` hook invoked by `FCLMultiPageUI.dismissCurrentTempPage()` before removing the view; `GameRulePage` overrides it to commit unfocused integer edits and block delayed writes after dismissal; the in-page Back button now just calls `dismiss()` so nothing is committed twice.
+  - A toast is shown when reset finds all built-in rules already at defaults (new `game_rules_reset_none` string in both EN and ZH).
+  - Chinese rule name `game_rule_spawn_radius` changed from 重生半径 to 出生点半径.
+- **Version**: versionCode 33 / versionName 0.3.2, consistent with the top version_map entry; download `FCL-CE-0.3.2.apk`.
+- **Compliance**: GPL-3.0, FCL-Team authorship, unofficial notice and official URL preserved.
+- **Tests**: 6 new offline unit tests in `GameRuleTest` (table uniqueness and default type/range, boolean parsing and inference, integer validation/bounds, NBT write-back preserving unknown keys with serialization round-trip, reset defaults touching only existing built-in rules, missing/malformed GameRules state); full suite 18 test classes / 116 tests / 0 failures (`./gradlew :FCL:testFordebugUnitTest`); full clean build `./gradlew :FCL:clean :FCL:assembleFordebug` succeeded.
+
 ## [0.3.1] - 2026-12-26
 
 ### 中文
