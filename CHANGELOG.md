@@ -1,3 +1,45 @@
+## [0.3.0] - 2026-12-26
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 署名。本版为上游同步版，安卓 8 项上游修复/改进同步落地，CE 自有功能（蓝图导入、世界 zip 下载安装、更新检查镜像、主题对比度、控制布局分享码等）全部保留；同时登记 iOS IPA 资产 `FCL-CE-0.3.0.ipa`。
+
+## 安卓 v0.3.0：上游 FCL 1.3.5.4 之后 8 项修复同步
+
+- **版本数据更新（上游 `bd9db94`）**：`assets/game/versions.txt` 追加 `26.4-snapshot-8..10`、`26.4-pre-1..3`、`26.4-rc-1/2`、`26.4`、`26.4.1-rc-1..4`、`26.4.1` 共 14 条，安装页可选到最新快照/预发布/正式版本；文件无空行、无重复。
+- **版本列表贴顶时新增条目不可见（上游 `599cf8d`）**：根因为列表停留在旧滚动位置；`InstallerListPage` / `VersionInstallPage` 的 `applyFilters()` 在筛选结果变化后回到列表顶部，新增版本立即可见。
+- **#2107 详情页请求失败错误态被 loading 覆盖（上游 `34bf3e4`）**：`RemoteModDownloadPage` / `RemoteModInfoPage` 区分失败与加载态，失败后显示错误提示与重试入口，不再一直转圈。
+- **#2096 首页皮肤预览 EGL 重建与帧循环恢复（上游 `dd959f6`，对应 #2058）**：`MainUI` 后台只停帧不改可见性；`SkinViewer` 新增 surface 状态记忆与 `ensureRendering()` 自愈入口（onResume/attach/窗口可见性/尺寸变化均可触发），EGL 重建放在渲染线程内完成、swap 失败即重建，修复 releaseRenderThread 竞态与 0 尺寸 NaN 投影矩阵，恢复后皮肤不再消失。
+- **#2115 游戏内日志窗口 RecyclerView 重写（上游 `d2e6fea`）**：删除 `LogWindow.java`，新增同包 `LogWindow.kt` 与 `res/layout/item_log_line.xml`，`GameMenu` / `JarExecutorMenu` 同步改用；大量日志输出不再卡顿，修复尾行跟随与祖先隐藏判断。
+- **移除返回桌面 Intent（上游 `8756404`）**：`MainActivity` 改用 `finishAffinity()`，避免部分缺少 `DEVICE_POWER` 权限的设备返回桌面时崩溃。
+- **#2122/#2124 下载页切换后分页状态与结果错乱（上游 `6bd5606`）**：`DownloadPage` 与 `DownloadSearchViewModel.State` 新增 `searchRequestId`，只有最新请求允许写回状态与界面；各模式分页/在途任务按 pageId 隔离，搜索失败后筛选控件恢复可用；CE 适配：单源仓库快照选择同时覆盖 CE 蓝图单源模式（该模式聚合仓库为 null，直接取页面仓库），修复蓝图 Tab 搜索空指针。
+- **#2099 native 致命错误转发到游戏日志（上游 `c3080bb`）**：新增 `jni/native_hooks/crash_log_hook.c`，把 `abort` / `__assert2` / `android_set_abort_message` 的消息转发到 stderr（已重定向到游戏日志），SIGABRT 时输出信号、pid/tid 与 `/proc/self/maps` 中的 so/linker 映射；同时修复日志线程管道 EOF 空转与 `sigaction` 结构体未初始化。
+- **版本**：versionCode 31 / versionName 0.3.0，与 version_map 顶部条目一致；下载 `FCL-CE-0.3.0.apk`。
+- **范围**：仅同步上述 8 项上游提交并联调版本号与发布元数据；未改 CE 自有功能逻辑。
+- **合规**：GPL-3.0，保留 FCL-Team 署名、非官方声明与官方地址。
+- **测试**：新增 15 项离线单测（`VersionListAssetTest` 4 项、`DownloadSearchViewModelTest` 5 项、`DownloadPageExecutorTest` 1 项、`DownloadPageRepositorySelectionTest` 5 项）；全量 101 项单测（16 个测试类）全绿、0 失败（`./gradlew :FCL:testFordebugUnitTest`）；全量 clean 构建 `./gradlew :FCL:clean :FCL:assembleFordebug` 成功（native 库重新编译，4 个 ABI）。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved. This is an upstream sync release: 8 upstream fixes/improvements landed on Android, all CE-specific features (blueprint import, world zip download/install, update-check mirror, theme contrast, control layout share code, etc.) are kept; the iOS IPA asset `FCL-CE-0.3.0.ipa` is registered as well.
+
+## Android v0.3.0: 8 upstream fixes after FCL 1.3.5.4
+
+- **Version data update (upstream `bd9db94`)**: `assets/game/versions.txt` appends 14 entries (`26.4-snapshot-8..10`, `26.4-pre-1..3`, `26.4-rc-1/2`, `26.4`, `26.4.1-rc-1..4`, `26.4.1`), so the latest snapshots/pre-releases/releases are selectable on the install pages; no blank lines, no duplicates.
+- **New entries invisible when the list was scrolled to top (upstream `599cf8d`)**: root cause was the stale scroll position; `applyFilters()` in `InstallerListPage` / `VersionInstallPage` now returns to the top after the filtered list changes, so freshly added versions are visible immediately.
+- **#2107 failure on the detail page masked by loading (upstream `34bf3e4`)**: `RemoteModDownloadPage` / `RemoteModInfoPage` now distinguish failure from loading and show an error message plus a retry entry instead of spinning forever.
+- **#2096 home skin preview EGL rebuild and frame loop recovery (upstream `dd959f6`, upstream #2058)**: `MainUI` only stops frames in background without hiding the view; `SkinViewer` remembers surface state and adds `ensureRendering()` self-healing (onResume/attach/window visibility/size change), rebuilds EGL inside the render thread and rebuilds on swap failure, fixes the releaseRenderThread race and the 0-size NaN projection matrix, so the skin no longer disappears after resume.
+- **#2115 in-game log window rewritten with RecyclerView (upstream `d2e6fea`)**: `LogWindow.java` removed, `LogWindow.kt` and `res/layout/item_log_line.xml` added, `GameMenu` / `JarExecutorMenu` updated; heavy log output no longer stutters, tail-following and ancestor-visibility checks fixed.
+- **Removed back-to-home Intent (upstream `8756404`)**: `MainActivity` now calls `finishAffinity()`, avoiding crashes on devices lacking the `DEVICE_POWER` permission when returning home.
+- **#2122/#2124 scrambled pagination state/results after switching download pages (upstream `6bd5606`)**: `DownloadPage` and `DownloadSearchViewModel.State` gained `searchRequestId` so only the newest request may write back state and UI; per-mode pagination and in-flight tasks are isolated by pageId, and filter controls become usable again after a failed search; CE adaptation: the single-source repository snapshot selection now also covers CE's CurseForge-only blueprint mode (its aggregate repositories are null, so the page repository is used directly), fixing the blueprint tab search NPE.
+- **#2099 native fatal errors forwarded to the game log (upstream `c3080bb`)**: new `jni/native_hooks/crash_log_hook.c` forwards `abort` / `__assert2` / `android_set_abort_message` messages to stderr (already redirected into the game log); on SIGABRT it prints the signal, pid/tid and so/linker mappings from `/proc/self/maps`; also fixes log-thread busy-spin on pipe EOF and uninitialized `sigaction` structs.
+- **Version**: versionCode 31 / versionName 0.3.0, consistent with the top version_map entry; download `FCL-CE-0.3.0.apk`.
+- **Scope**: only the 8 upstream commits above plus version bump and release metadata; no CE-specific behavior changed.
+- **Compliance**: GPL-3.0, FCL-Team authorship, unofficial notice and official URL preserved.
+- **Tests**: 15 new offline unit tests (`VersionListAssetTest` x4, `DownloadSearchViewModelTest` x5, `DownloadPageExecutorTest` x1, `DownloadPageRepositorySelectionTest` x5); the full 101-test suite (16 test classes) is green with 0 failures (`./gradlew :FCL:testFordebugUnitTest`); a full clean build `./gradlew :FCL:clean :FCL:assembleFordebug` succeeded (native libraries rebuilt for 4 ABIs).
+
 ## [0.2.10] - 2026-12-25
 
 ### 中文
