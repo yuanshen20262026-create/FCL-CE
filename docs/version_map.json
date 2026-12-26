@@ -1,6 +1,24 @@
 [
   {
     "type": "release",
+    "versionCode": 34,
+    "versionName": "0.3.3",
+    "date": "2026.12.26",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "本版为社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n属于 0.0.x/0.1.x/0.2.x/0.3.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，保留 FCL-Team 署名。\n\nv0.3.3 安卓端无功能改动，仅同步版本号：为与 iOS v0.3.3（多人联机移植：红石联机节点服务、自定义节点、隧道控制层、地址解析、失败诊断、端口探测、陶瓦联机控制层）保持同一版本号而发布。安卓包内容与 v0.3.2 相同（含 v0.3.2「世界游戏规则管理」功能与全部 QA 修复）。\n版本：versionCode 34 / versionName 0.3.3，与 version_map 顶部条目一致；下载 FCL-CE-0.3.3.apk（iOS IPA 由 iOS 轮次上传同一 Release 的 FCL-CE-0.3.3.ipa）。\n测试：全量 18 个测试类 116 项离线单测 0 失败（./gradlew :FCL:testFordebugUnitTest）；全量 clean 构建 ./gradlew :FCL:clean :FCL:assembleFordebug 成功。"
+      },
+      {
+        "lang": "en",
+        "text": "Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\nPart of the 0.0.x/0.1.x/0.2.x/0.3.x community line, unrelated to the purged old 1.x packages. GPL-3.0, FCL-Team authorship preserved.\n\nfclce v0.3.3 has no Android functional changes; it is a version-number sync release aligned with iOS v0.3.3 (multiplayer port: redstone multiplayer node service, custom nodes, tunnel control layer, address parsing, failure diagnostics, port probing, Terracotta multiplayer control layer). The Android package content is identical to v0.3.2 (including the v0.3.2 Game Rules management feature and all QA fixes).\nVersion: versionCode 34 / versionName 0.3.3, consistent with the top version_map entry; download FCL-CE-0.3.3.apk (the iOS IPA will be uploaded as FCL-CE-0.3.3.ipa on the same Release in the iOS round).\nTests: full suite 18 test classes / 116 offline unit tests / 0 failures (./gradlew :FCL:testFordebugUnitTest); full clean build ./gradlew :FCL:clean :FCL:assembleFordebug succeeded."
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.3.3/FCL-CE-0.3.3.apk",
+    "ipaUrl": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.3.3/FCL-CE-0.3.3.ipa"
+  },
+  {
+    "type": "release",
     "versionCode": 33,
     "versionName": "0.3.2",
     "date": "2026.12.26",
