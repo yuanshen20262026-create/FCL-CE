@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 37,
+    "versionName": "0.3.5",
+    "date": "2026.12.26",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n仅 iOS IPA（v0.3.5 R2.1，无安卓 APK）：让 R1 内置的 JRE 真正进入 JNI/JLI 自检代码路径——内置 4 套 JRE（8/17/21/25）可选并生成 bundled-java-<N> 部署计划；新增 JLI_Launch（OpenJDK 官方 14 参数 ABI）最小主类自检 fclce.Bootstrap（输出 FCLCE_BOOTSTRAP_OK 才判成功）；共享单 JVM 门闩；自检断言 175→186。仍不能进游戏、未真机验证；start() 仍失败。"
+      },
+      {
+        "lang": "en",
+        "text": "Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\niOS IPA only (v0.3.5 R2.1, no Android APK): the R1-bundled JREs now feed real JNI/JLI self-check code paths — Java 8/17/21/25 selectable with bundled-java-N deployment plans; new minimal JLI_Launch (official 14-parameter OpenJDK ABI) bootstrap self-check running fclce.Bootstrap (success only on exit 0 + FCLCE_BOOTSTRAP_OK); shared single-JVM latch; assertions 175→186. Still cannot enter the game, not verified on device; start() still fails."
+      }
+    ],
+    "ipaUrl": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.3.5/FCL-CE-0.3.5.ipa"
+  },
+  {
+    "type": "release",
     "versionCode": 35,
     "versionName": "0.3.4",
     "date": "2026.12.26",
