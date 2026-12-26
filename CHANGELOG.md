@@ -1,3 +1,65 @@
+## [0.3.4] - 2026-12-26
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 署名。本版扩展「世界游戏规则管理」：规则表增至 62 条，新增搜索与「仅看已修改」筛选，并兼容 1.21.11+ 注册表 snake_case 规则键与反值语义。
+
+## 安卓 v0.3.4：游戏规则扩展（62 条）、搜索/筛选与 1.21.11+ 兼容
+
+- **规则表扩展（`GameRules.kt`，纯 Kotlin 逻辑）**：内置规则由 45 条增至 62 条，仍分时间与天气、生物与生成、玩家、世界与方块、生物群系与袭击、高级/命令六组，保留原有 45 条的 id、类型、默认值与分组结构（其中 `snowAccumulationHeight` 上限与 `maxCommandForkCount` 下限已按 1.21.11 事实在 QA 轮修正）。按 Minecraft Wiki 核对新增 17 条 Java 版已确认规则：`projectilesCanBreakBlocks`、`enderPearlsVanishOnDeath`、`spawnChunkRadius`（1.20.5 加入 / 1.21.9 移除，0–32，默认 2）、`minecartMaxSpeed`（实验性，1–1000，默认 8）、`tntExplodes`、`allowFireTicksAwayFromPlayer`（1.21.5 加入 / 1.21.11 移除）、`locatorBar`（旧别名 `useLocatorBar`）、`spawnMonsters`、`spawnerBlocksEnabled`、`commandBlocksEnabled`（1.21.9 正式名，旧别名 `enableCommandBlocks`）、`allowEnteringNetherUsingPortals`、`playersNetherPortalCreativeDelay`（默认 0，min 0）、`playersNetherPortalDefaultDelay`（默认 80，min 0）、`disablePlayerMovementCheck`、`globalSoundEvents`、`doLimitedCrafting`、`fireSpreadRadiusAroundPlayer`（1.21.11 新增，默认 128，min -1）。全表覆盖 1.21.11 当前 59 条 Java 版注册表规则与 `doFireTick`/`allowFireTicksAwayFromPlayer`/`spawnChunkRadius` 3 条已移除旧规则，不编造不存在的 Java 规则。
+- **现代 26.x 兼容别名与反值（`GameRules.kt`、`GameRuleNbt.java`）**：每条规则带可选 `modernId`/`modernInverted`（如 `doDaylightCycle`↔`advance_time`、`keepInventory`↔`keep_inventory`、`snowAccumulationHeight`↔`max_snow_accumulation_height`、`spawnRadius`↔`respawn_radius`）；`disableRaids`↔`raids`、`disableElytraMovementCheck`↔`elytra_movement_check`、`disablePlayerMovementCheck`↔`player_movement_check` 读写时布尔值反转。`resolveKey` 优先沿用存档中已存在的真实键（旧 camelCase id → 旧别名 → 现代 id）；缺键时若该 `Data.GameRules` 已出现任意已知现代 snake_case 键则写现代键，否则写旧 camelCase 键；旧版世界继续写旧名，不新增无关键。
+- **重置与回滚**：`resetBuiltInDefaults` 按解析出的真实键名与反值语义重置，只重置存档中已存在的内置规则，缺失键不新增、未知键原样保留；保存失败仍通过快照回滚内存改动。
+- **搜索与筛选（`GameRulePage.java`、`page_manage_game_rules.xml`、`GameRules.kt`）**：顶部新增搜索框，按规则 id、英文名、本地化名称实时过滤（忽略大小写/首尾空白，并支持别名与资源键），无结果展示空态提示；新增「仅看已修改」开关，实时显示「已修改 N 项」，开启后按分组只展示与默认值不同的规则（缺键不算已修改）。规则值变化与恢复默认后同步刷新计数与筛选列表，保留分组展示、未知规则展示与未知键原样保留。
+- **保留既有交互**：整数失焦/完成提交、防失焦回写（`suppressCommit`/`commitIntegerEdit`）、`onBeforeDismiss` 提交未失焦输入、保存失败回滚并提示原因、恢复默认无变化提示、未知键只读/推断展示。
+- **本地化**：17 条新增规则名称与搜索框、空态、仅看已修改、已修改计数文案均成对加入 `values/strings.xml`（英文）与 `values-zh/strings.xml`（中文）。
+- **版本**：versionCode 35 / versionName 0.3.4，与 version_map 顶部条目一致；下载 `FCL-CE-0.3.4.apk`。
+- **合规**：GPL-3.0，保留 FCL-Team 署名、非官方声明与官方地址；不修改远端 Release。
+- **QA 第 1 轮修复**：按官方口径校正规则事实与范围——`allowFireTicksAwayFromPlayer` 默认值改为 `false`，`snowAccumulationHeight` 范围改为 `0–8`，`maxCommandForkCount` 下限改为 `1`（1.21.11 官方 Minimum 1）；修复布尔开关保存失败回滚时 `setChecked(!isChecked)` 触发监听重入的问题（增加 `suppressBooleanCommit` 抑制标志，回滚期间监听直接返回，原缺键规则回滚仍只移除新写入键、不残留默认值）；`docs/version_map.json` 顶部 0.3.4 条目补 `ipaUrl`（指向 iOS v0.3.3.1 IPA 特供版，多人联机可用）；补充事实值与缺键回滚纯逻辑回归单测。
+- **测试**：新增 `GameRuleVNextTest` 10 项并更新 `GameRuleTest`（规则表 62 条唯一性与默认值/范围、现代别名与反值 NBT 读写、旧世界/现代世界/别名键优先级、重置与快照回滚、未知键保留、搜索/筛选纯逻辑、中英资源成对校验、事实值回归与缺键布尔回滚）；全量 19 个测试类 126 项离线单测 0 失败（`./gradlew :FCL:testFordebugUnitTest`）；全量 clean 构建 `./gradlew :FCL:clean :FCL:assembleFordebug` 成功。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved. This release expands Game Rules management: the rule table grows to 62 rules, adds search and a "Modified only" filter, and supports the 1.21.11+ registry snake_case rule keys with inverted boolean semantics.
+
+## Android v0.3.4: expanded Game Rules (62 rules), search/filter, and 1.21.11+ compatibility
+
+- **Expanded rule table (`GameRules.kt`, pure Kotlin logic)**: built-in rules grow from 45 to 62 across the same six groups (time & weather, mobs & spawning, player, world & blocks, biomes & raids, advanced/commands), keeping all 45 existing ids, types, defaults and grouping structure (with the `snowAccumulationHeight` upper bound and `maxCommandForkCount` lower bound corrected to 1.21.11 facts in the QA round). Verified against the Minecraft Wiki, 17 confirmed Java Edition rules were added: `projectilesCanBreakBlocks`, `enderPearlsVanishOnDeath`, `spawnChunkRadius` (added 1.20.5 / removed 1.21.9, 0–32, default 2), `minecartMaxSpeed` (experimental, 1–1000, default 8), `tntExplodes`, `allowFireTicksAwayFromPlayer` (added 1.21.5 / removed 1.21.11), `locatorBar` (legacy alias `useLocatorBar`), `spawnMonsters`, `spawnerBlocksEnabled`, `commandBlocksEnabled` (1.21.9 release name, legacy alias `enableCommandBlocks`), `allowEnteringNetherUsingPortals`, `playersNetherPortalCreativeDelay` (default 0, min 0), `playersNetherPortalDefaultDelay` (default 80, min 0), `disablePlayerMovementCheck`, `globalSoundEvents`, `doLimitedCrafting`, `fireSpreadRadiusAroundPlayer` (new in 1.21.11, default 128, min -1). The table covers all 59 current Java Edition registry rules in 1.21.11 plus 3 removed legacy rules (`doFireTick`, `allowFireTicksAwayFromPlayer`, `spawnChunkRadius`); no non-existent Java rules were invented.
+- **Modern 26.x aliases and inversion (`GameRules.kt`, `GameRuleNbt.java`)**: each rule carries optional `modernId`/`modernInverted` (e.g. `doDaylightCycle`↔`advance_time`, `keepInventory`↔`keep_inventory`, `snowAccumulationHeight`↔`max_snow_accumulation_height`, `spawnRadius`↔`respawn_radius`); `disableRaids`↔`raids`, `disableElytraMovementCheck`↔`elytra_movement_check`, `disablePlayerMovementCheck`↔`player_movement_check` invert booleans on read/write. `resolveKey` prefers an existing real key in the save (legacy camelCase id → legacy alias → modern id); when missing, it writes the modern key if the `Data.GameRules` compound already contains any known modern snake_case key, otherwise the legacy camelCase key; legacy worlds keep writing legacy names and no unrelated keys are added.
+- **Reset and rollback**: `resetBuiltInDefaults` resets using the resolved real key and inversion semantics, only touching built-in rules already present in the save; missing keys are not added and unknown keys stay untouched; save failures still roll back the in-memory change via snapshot.
+- **Search and filter (`GameRulePage.java`, `page_manage_game_rules.xml`, `GameRules.kt`)**: the top area adds a search field filtering live by rule id, English name and localized name (case/trim-insensitive, also matching aliases and resource keys) with an empty-state hint when nothing matches; a "Modified only" switch shows the live "Modified: N" count and, when enabled, displays only rules whose value differs from the default, still grouped (missing keys are not counted as modified). The modified count and filtered list refresh after rule value changes and reset defaults, preserving grouping, unknown-rule display and unknown-key preservation.
+- **Existing interactions preserved**: integer commit on focus loss/editor action, focus-loss write-back guard (`suppressCommit`/`commitIntegerEdit`), `onBeforeDismiss` committing unfocused input, save-failure rollback with explicit reason toast, reset-with-no-changes toast, and inferred/read-only unknown rule rows.
+- **Localization**: names for the 17 new rules plus search hint, empty state, modified-only label and modified count are added in pairs to `values/strings.xml` (English) and `values-zh/strings.xml` (Chinese).
+- **Version**: versionCode 35 / versionName 0.3.4, consistent with the top version_map entry; download `FCL-CE-0.3.4.apk`.
+- **Compliance**: GPL-3.0, FCL-Team authorship, unofficial notice and official URL preserved; no remote Release changes.
+- **QA round-1 fixes**: corrected rule facts and ranges to official values — `allowFireTicksAwayFromPlayer` default is now `false`, `snowAccumulationHeight` range is `0–8`, and `maxCommandForkCount` minimum is `1` (official 1.21.11 Minimum 1); fixed boolean switch save-failure rollback re-entry where `setChecked(!isChecked)` re-triggered the listener (added the `suppressBooleanCommit` guard so the listener returns during rollback, while rollback of an originally missing rule still only removes the newly written key and leaves no default value); added `ipaUrl` to the top 0.3.4 `docs/version_map.json` entry (pointing to the iOS v0.3.3.1 IPA special edition with multiplayer available); added pure-logic regression tests for these facts and missing-key boolean rollback.
+- **Tests**: 10 new tests in `GameRuleVNextTest` and updated `GameRuleTest` (62-rule table uniqueness/defaults/ranges, modern alias and inverted NBT read/write, legacy/modern/alias key priority, reset and snapshot rollback, unknown-key preservation, search/filter pure logic, paired EN/ZH resource validation, fact-value regression and missing-key boolean rollback); full suite 19 test classes / 126 offline unit tests / 0 failures (`./gradlew :FCL:testFordebugUnitTest`); full clean build `./gradlew :FCL:clean :FCL:assembleFordebug` succeeded.
+
+## [0.3.3.1-ios] - 2026-12-26（iOS IPA 特供版 / iOS special IPA）
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 署名。本版本为 iOS 特供版（`FCL-CE-0.3.3.1.ipa`，构建 35），安卓未同步此版本号（安卓功能版为 v0.3.4）。
+
+- **红石联机真正可用**：纯 Swift 原创实现红石中继主机侧协议（`HongshiWireProtocol`、`HongshiTunnelEngine`，仅 Foundation + Network）——控制 8080 建隧道、控制事件 `new_joiner` 触发数据 8000 握手、首包 HTTP/TLS 扫描过滤、连本机游戏端口双向转发；红石页展示真实状态、公网地址复制、隧道日志与协议失败人话诊断。
+- **陶瓦 iOS 特供兼容模式**：官方 Terracotta/EasyTier 仍不集成、不互通；特供版用同一红石中继承载「开房 → `FCLI1-…` 邀请码 → 加入」流程，仅 FCL-CE iOS 用户互通。文案明确「经红石中继转发，并非 P2P 直连」；客人成功态仅表示目标端口 TCP 可达。
+- **验证**：CI 增加 `Protocol loopback self-test`（本地模拟中继 + `swiftc` 端到端回环，失败即中止构建）；最终 run `51922847343` success（提交 `498c264`）；App 自检断言 171 条（`UIScale` 11 + `PortingSelfCheck` 成功路径 160，旧版同口径 143，本轮 +28）。
+- **QA**：两轮独立 QA，修正误导性 P2P 文案与断言计数口径后通过；IPA 3,759,995 字节，SHA-256 `bfe3d0da7f0295312af2ba76f788e2bb3a837489efad8af0bfef71a3748b68f3`。
+- **诚实边界**：iOS 仍为启动器层，游戏运行时未集成、不能直接进游戏；公网真实节点连通与真实 Minecraft 客户端加入待真机验证；官方陶瓦/EasyTier 网络不互通。移植清单 151 项：✅76 / 🟡57 / ⚠️13 / ❌5。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved. iOS special edition (`FCL-CE-0.3.3.1.ipa`, build 35); Android did not adopt this version number (the Android feature release is v0.3.4).
+
+- **Redstone multiplayer made real**: a clean-room Swift implementation of the relay host protocol (`HongshiWireProtocol`, `HongshiTunnelEngine`, Foundation + Network only) — control port 8080 tunnel creation, `new_joiner` events driving data port 8000 handshakes, first-chunk HTTP/TLS scan-probe filtering, and bidirectional forwarding to the local game port; the page shows real state, copyable public address, tunnel logs and protocol failure diagnostics.
+- **Terracotta iOS-compatible mode**: official Terracotta/EasyTier is still not bundled and not interoperable; the special mode reuses the same redstone relay for "host → `FCLI1-…` invite code → join" and works only between FCL-CE iOS users. Copy explicitly states traffic is relayed (not P2P), and guest success only means the target TCP port is reachable.
+- **Verification**: CI adds `Protocol loopback self-test` (local mock relay + `swiftc` loopback end-to-end, failing the build on error); final run `51922847343` succeeded (commit `498c264`); in-app self-check has 171 assertions (`UIScale` 11 + `PortingSelfCheck` 160 on success paths; previous count 143 under the same rule, +28 this round).
+- **QA**: two independent QA rounds; misleading P2P copy and assertion count were fixed before passing. IPA 3,759,995 bytes, SHA-256 `bfe3d0da7f0295312af2ba76f788e2bb3a837489efad8af0bfef71a3748b68f3`.
+- **Honest limits**: iOS remains a launcher-layer build without the game runtime and cannot enter the game; live public relay connectivity and real Minecraft client joins await device testing; official Terracotta/EasyTier networks are not interoperable. Parity checklist: 151 items, ✅76 / 🟡57 / ⚠️13 / ❌5.
+
 ## [0.3.3] - 2026-12-26
 
 ### 中文
