@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 38,
+    "versionName": "0.3.6",
+    "date": "2026.12.27",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n仅 iOS IPA（v0.3.6 R2.2，无安卓 APK）：图形桥接入可执行 JNI 层——新增第一方 JNI 桥 Runtime/bridge/libfclcebridge.dylib（10 个导出符号）、JVM 内对 7 个内置渲染库（GL4ES / MetalANGLE libEGL+libGLESv2 / MoltenVK / OSMesa / glapi / virgl）dlopen/符号探测、MetalANGLE EGL 初始化探测、JVM 内 native→Java 输入回环自检；主二进制补 LC_RPATH @executable_path/Runtime/renderers；自检页新增图形桥卡片（四按钮互斥）；断言 186→206。明确不做：不创建表面/GL 上下文、不绑定 UIView/CAMetalLayer、不注入/不启动游戏；Swift 侧推送未启用（JLI 返回即 DestroyJavaVM）；LWJGL 自带 libglfw 等为 macOS 构建、iOS 不可加载。仍未真机验证、本版仍不能进游戏，start() 仍失败。"
+      },
+      {
+        "lang": "en",
+        "text": "Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\niOS IPA only (v0.3.6 R2.2, no Android APK): the graphics bridge reaches executable JNI code — a first-party JNI bridge Runtime/bridge/libfclcebridge.dylib (10 exported symbols), in-JVM dlopen/symbol probes for 7 bundled renderer libraries (GL4ES / MetalANGLE libEGL+libGLESv2 / MoltenVK / OSMesa / glapi / virgl), MetalANGLE EGL init probe, and an in-JVM native→Java input loopback self-check; added LC_RPATH @executable_path/Runtime/renderers to the main binary; new graphics bridge card on the self-check screen (four mutually exclusive buttons); assertions 186→206. Explicitly not done: no surface/GL context, no UIView/CAMetalayer binding, no game injection/launch; Swift-side push is not enabled (JVM is destroyed before JLI returns); LWJGL's bundled libglfw etc. are macOS builds and cannot load on iOS. Still not verified on device and cannot enter the game; start() still fails."
+      }
+    ],
+    "ipaUrl": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.3.6/FCL-CE-0.3.6.ipa"
+  },
+  {
+    "type": "release",
     "versionCode": 37,
     "versionName": "0.3.5",
     "date": "2026.12.26",
