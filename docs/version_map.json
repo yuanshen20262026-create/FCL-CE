@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 39,
+    "versionName": "0.3.5",
+    "date": "2026.12.27",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n属于 0.0.x/0.1.x/0.2.x/0.3.x 社区版本线，与已清理的旧 1.x 包无关。GPL-3.0，保留 FCL-Team 署名。\n\nv0.3.5 为安卓 bug 修复版（无新功能）：\n1. 修复现代规则写键：fireSpreadRadiusAroundPlayer 在 1.21.11+ 只写 snake_case 的 fire_spread_radius_around_player（不再依赖存档是否已出现其他现代键），并自动迁移 v0.3.4 误写的 camelCase 旧键（旧键仍可读出，写入与恢复默认时迁移并清理）。\n2. 修正 v0.3.4 中三处过窄上限：randomTickSpeed、maxEntityCramming、spawnRadius 上限恢复官方 Int 上限（2147483647），min 与默认值不变。\n3. 规则页：列表重建/筛选前先提交未失焦的整数输入（不再静默丢弃）；搜索框输入去抖 120 ms，清空立即重建。\n4. 下载页：切换语言后下载源恢复修正（旧语言显示文本不再导致下拉框显示与实际搜索仓库不一致）。\n5. 蓝图：下载文件名后缀按可识别后缀（.zip / 投影后缀）判定并补全；重命名校验非法名称、未改动不再误报「已存在」、失败原因区分；导入时确保打开的文件流关闭，不再泄漏 fd。\n6. 更新弹窗：对缺少 description/type 的版本条目的防护，不再崩溃，缺更新说明时不弹出坏弹窗。\n版本：versionCode 39 / versionName 0.3.5，下载 FCL-CE-0.3.5.apk。\n测试：全量 23 个测试类 142 项离线单测 0 失败（./gradlew :FCL:testFordebugUnitTest）；全量 clean 构建 ./gradlew :FCL:clean :FCL:assembleFordebug 成功。"
+      },
+      {
+        "lang": "en",
+        "text": "Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\nPart of the 0.0.x/0.1.x/0.2.x/0.3.x community line, unrelated to the purged old 1.x packages. GPL-3.0, FCL-Team authorship preserved.\n\nv0.3.5 is an Android bug-fix release (no new features):\n1. Fixed modern rule key writing: on 1.21.11+ fireSpreadRadiusAroundPlayer is written only as the snake_case key fire_spread_radius_around_player (no longer depends on whether other modern keys exist in the save), and camelCase keys written by mistake in v0.3.4 are migrated (still readable, migrated and cleaned up on write/reset).\n2. Corrected three over-narrow upper bounds from v0.3.4: randomTickSpeed, maxEntityCramming and spawnRadius now use the official Int maximum (2147483647), with minimums and defaults unchanged.\n3. Rules page: pending unfocused integer input is committed before the list is rebuilt/filtered (no longer silently dropped); search input is debounced by 120 ms and rebuilds immediately when cleared.\n4. Download page: restoring the download source after a language switch is fixed (an old-language label no longer makes the dropdown disagree with the repository actually searched).\n5. Blueprints: downloaded file names get their suffix appended based on recognized suffixes (.zip / blueprint extensions); renaming now validates illegal names, does not report 'already exists' when unchanged, and distinguishes failure reasons; import closes opened streams so no fds leak.\n6. Update dialog: guards for version entries missing description/type — no more crash, and no broken dialog when update notes are absent.\nVersion: versionCode 39 / versionName 0.3.5, download FCL-CE-0.3.5.apk.\nTests: full suite 23 test classes / 142 offline unit tests / 0 failures (./gradlew :FCL:testFordebugUnitTest); full clean build ./gradlew :FCL:clean :FCL:assembleFordebug succeeded."
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.3.5/FCL-CE-0.3.5.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 38,
     "versionName": "0.3.6",
     "date": "2026.12.27",
