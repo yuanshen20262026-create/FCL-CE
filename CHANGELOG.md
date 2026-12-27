@@ -1,3 +1,35 @@
+## [0.3.6-ios-r2.2] - 2026-12-27（iOS v0.3.6 R2.2：图形桥接入 JNI 探测 / MetalANGLE EGL 初始化自检 / 输入回环自检；未真机验证，不能进游戏 / iOS R2.2: graphics bridge JNI probe, MetalANGLE EGL init probe, in-JVM input loopback, not verified on device, cannot enter the game）
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 署名。A 路线 R2 的第二个增量：把图形桥接到可执行的 JNI 代码层，但**未创建游戏表面/GL 上下文、未绑定 UIView/CAMetalLayer、未注入/未启动游戏、未真机验证**，`start()` 仍失败。
+
+- **第一方 JNI 桥 `Runtime/bridge/libfclcebridge.dylib`**（69,520 字节，arm64，ad-hoc 签名）：源码 `Tools/graphics-bridge/src/{fclce_bridge.m,fclce_graphics.m}`，CI 用 `clang -target arm64-apple-ios15.0 -dynamiclib -fobjc-arc -install_name @rpath/libfclcebridge.dylib` 编译；导出 4 个 C API + 5 个 JNI 函数 + `JNI_OnLoad` = 10 个符号；JNI 头文件为 OpenJDK 8u `jni.h`/`jni_md.h`（GPL-2.0-only + Classpath Exception，仅编译期、不进 IPA）。
+- **7 库 dlopen/符号探测**：gl4es、metalangle_egl、metalangle_gles、moltenvk、osmesa、glapi、virgl（固定顺序，逐符号统计，失败如实 `dlopen_failed`/`symbols_incomplete`）。
+- **MetalANGLE EGL 初始化探测**：`eglGetDisplay` → `eglGetPlatformDisplayEXT(ANGLE Metal)` 回退 → `eglInitialize` → `eglQueryString` → `eglTerminate`；不创建 context/surface、不调用任何 gl* 渲染入口。
+- **主二进制 `LC_RPATH @executable_path/Runtime/renderers`**：解决 gl4es 对 MetalANGLE frameworks 与 OSMesa 对 glapi 的 `@rpath` 依赖；CI 用 `otool -l` 断言。
+- **JVM 内 native→Java 输入回环自检**（`fclce.bridge.InputSink` + `nativeInputSelfTest`）；**Swift 侧推送本轮不启用**——OpenJDK launcher `LEAVE()` 在 `JLI_Launch` 返回前 `DestroyJavaVM`，探针 `main` 返回前调用 `NativeBridge.nativeShutdown()` 清空 C 侧 VM 状态（`input_ready`→0、`input_push`→-1），Swift `JniBridge` 仅保留只读探测。
+- **自检页「图形桥自检（R2.2）」卡片**：本进程 7 库探测 + LWJGL natives Mach-O 平台判定 + JVM 内图形桥自检（JLI_Launch → `fclce.bridge.GraphicsBridgeProbe`，标记 `FCLCE_GRAPHICS_BRIDGE_OK`）；与 JNI/JLI/探测共四按钮两两互斥。
+- **LWJGL 平台事实**：三套 LWJGL natives 中 `liblwjgl*.dylib` 为 iOS 构建，`libglfw.dylib`/`libglfw_async.dylib`/`libopenal.dylib`/`libfreetype.dylib`/`libspirv-cross.dylib`（3.3.x 含 `libshaderc.dylib`）为 macOS 构建（Cocoa/AppKit）、iOS 不可加载；自检页如实标记，GLFW 窗口路径待后续。
+- **断言与版本**：断言 186 → 206（第 15 节新增 20 条）；`Info.plist` 0.3.6 / 38；`runtime-manifest.json` `v0.3.6-R2.2` + `firstPartyBridge`。
+- **CI**：run `52034119266`（提交 `4e203f7`）在 `macos-15` 全绿；载荷校验 Runtime 367 文件 / 552 MB、171 个 Mach-O 全部 arm64 且可执行、桥 69,520 字节 10 符号、主二进制 rpath 存在、3 个新 Java class 存在。QA 静态审查 2 轮（第 1 轮 2×P1 + 2×P2 + 7×P3 全修，第 2 轮 NO_BUG）。
+- **产物**：`FCL-CE-0.3.6.ipa`，223,405,723 字节，SHA-256 `538a6d1ce4b597a4f722cc58dff823c70cf82c2047264a69d94746e2543db684`。
+- **边界**：`start()` 仍失败、`status()` 仍 `.notIntegrated`、`isGameRuntimeReady()` 仍 false；无表面/GL 上下文、无输入注入、无游戏启动；未真机验证；法务风险同 v0.3.4 R1（覆盖 Gate 1.5，OpenJDK 许可律师复核待办）。
+
+### English
+
+- **First-party JNI bridge `Runtime/bridge/libfclcebridge.dylib`** (69,520 bytes, arm64, ad-hoc signed), built in CI via `clang -target arm64-apple-ios15.0 -dynamiclib -fobjc-arc -install_name @rpath/libfclcebridge.dylib`; exports 4 C APIs + 5 JNI functions + `JNI_OnLoad` = 10 symbols; OpenJDK 8u JNI headers are build-time only.
+- **7-library dlopen/symbol probe** (gl4es, metalangle_egl, metalangle_gles, moltenvk, osmesa, glapi, virgl) with honest per-library results.
+- **MetalANGLE EGL init probe only** (eglGetDisplay → ANGLE Metal platform fallback → eglInitialize → eglQueryString → eglTerminate); no context/surface, no gl* rendering calls.
+- **Main binary `LC_RPATH @executable_path/Runtime/renderers`** for gl4es/OSMesa `@rpath` dependencies, asserted via `otool -l`.
+- **In-JVM native→Java input loopback self-check**; Swift-side push not enabled because OpenJDK's `LEAVE()` calls `DestroyJavaVM` before `JLI_Launch` returns — the probe calls `NativeBridge.nativeShutdown()` before returning and `JniBridge` keeps read-only probing.
+- **Self-check screen card** with in-process probe, LWJGL platform classification, in-JVM graphics bridge self-check (`FCLCE_GRAPHICS_BRIDGE_OK`), four mutually exclusive buttons.
+- **LWJGL platform fact**: `liblwjgl*.dylib` are iOS builds; `libglfw*`, `libopenal`, `libfreetype`, `libspirv-cross` (and `libshaderc` in 3.3.x) are macOS builds and cannot load on iOS.
+- **Assertions 186 → 206**; `Info.plist` 0.3.6 / 38; manifest `v0.3.6-R2.2`; CI run `52034119266` green on `macos-15`; QA 2 rounds (round 2 NO_BUG).
+- **Artifact**: `FCL-CE-0.3.6.ipa`, 223,405,723 bytes, SHA-256 `538a6d1ce4b597a4f722cc58dff823c70cf82c2047264a69d94746e2543db684`.
+- **Boundaries**: `start()` still fails, `status()` still `.notIntegrated`, `isGameRuntimeReady()` still false; no surface/GL context, no injection, no game launch; not verified on device; legal risks unchanged.
+
 ## [0.3.5-ios-r2.1] - 2026-12-26（iOS v0.3.5 R2.1：内置 JRE 自检接入 + JLI 最小主类启动；未真机验证，不能进游戏 / iOS R2.1: bundled JRE self-check and minimal JLI launch, not verified on device, cannot enter the game）
 
 ### 中文
