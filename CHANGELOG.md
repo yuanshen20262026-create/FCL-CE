@@ -1,3 +1,28 @@
+## [0.3.7-ios-r2.3-r3] - 2026-12-31（iOS v0.3.7：Amethyst 原生桥 R2.3 + 启动链路 R3，仅 IPA，未真机验证）
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 及上游（Amethyst-iOS / Boardwalk / PojavLauncher）署名。本版仅 iOS IPA（0.3.7 / versionCode 39），与安卓 v0.3.6（versionCode 40）互不影响；安卓最新仍为 v0.3.6。
+
+- **R2.3 原生桥（Amethyst-iOS @ `f98c4133`，GPL-3.0）**：新增第一方 `Runtime/bridge/libfclceamethyst.dylib`（C 注册/输入入口 + JNI：patched GLFW `RegisterNatives`、EGL/GL 桥、输入桥 v3、fishhook）；常驻 JLI（后台线程 `JLI_Launch`，不调用 `nativeShutdown`，stdout/stderr 持久脱敏到 `latestlog.txt`）；`CAMetalLayer` ↔ `eglCreateWindowSurface` ↔ `eglCreateContext`，`org.lwjgl.opengl.libname=libgl4es_114.dylib`，`glGetString` 取自真实上下文；自检页新增「R2.3 真实 EGL 上下文自检（CAMetalLayer / GL4ES / MetalANGLE）」，输出 `FCLCE_EGL_SELFTEST_OK gl_version=… gl_renderer=… gl_vendor=… egl_vendor=… egl_version=… surface=CAMetalLayer` 或 `FCLCE_EGL_SELFTEST_FAIL stage=… error=…`（不创建 JVM、不占 `JvmProcessGate`）；`RuntimeBridge.status()` 保持 `.notIntegrated`、`isGameRuntimeReady()` 保持 `false`。
+- **R3 启动链**：CI 用 Azul Zulu 8（`javac -source 8 -target 8 -XDignore.symbol.file`，class major 52）编译 patched Java 启动器与 GLFW → `Runtime/bridge/fclce-pojav-glfw.jar`、`fclce-pojav-launcher.jar`、`patchjna_agent.jar`、`libs_caciocavallo/`、`libs_caciocavallo17/`、`libawt_xawt.dylib`（拷入 4 套 JRE `lib/`）；`AME_HOME`/`GAME_DIR`/多目录软链/0600 账户文件；`fclce/launch/FclLaunchConfig.java`；Swift `JliGameLauncher`/`NativeSurfaceRegistry`/`GameSurfaceView`/`GameSurfaceInputController`/`GameSurfaceHostingView(.nativeBridgeGame)` 接通输入链；「启动」页点「启动游戏（R3 · 未真机验证）」进入全屏游戏表面 → 校验 `.minecraft/versions/<实例版本>/` → `LaunchService.launch` → `RuntimeBridge.startGame` → `JLI_Launch` → `PojavLauncher.main`。
+- **真机验证前修复（P0/P1）**：① 启动入口接线——`LaunchView` 以 `fullScreenCover` 展示 `GameSurfaceView`，等 `NativeSurfaceRegistry.hasCurrentSurface` 后启动（此前 `GameSurfaceView` 无任何入口，`startGame` 必报 `R3_SURFACE_UNREGISTERED`）；② 启动页新增「导入 .minecraft（zip）」（`MinecraftArchiveImporter`：zip 顶层 `.minecraft/` 或 `versions/…` 两种结构；跳过 `__MACOSX/.DS_Store/._*/Thumbs.db`；自命名顶层明确失败；≤500MB 提示）；③ 实例「游戏版本」可编辑（新建实例表单新增版本输入；版本详情新增「编辑游戏版本」；此前恒为 1.20.1）；④ 设置 → 日志导出新增「导出游戏日志并分享（latestlog.txt）」（尾部 ≤512KB、二次脱敏）；⑤ CI 修复：`build-java-bridge.sh` JDK 8 版本解析（`javac 1.8.0_514` 前缀）、`unpack_jars` 相对路径、workflow 校验步骤 `RT` 绝对路径；Swift 重名属性/方法（`NativeSurfaceRegistry.eglSelfCheck`）改名。
+- **真机验证**：新增 `docs/DEVICE_VERIFICATION_GUIDE.md`（fcl-ce-ios 仓库）——R2.3 门禁（JIT 探测 + 真实 EGL 自检）→ 导入 `.minecraft`/实例/离线账户 → R3 启动 → 输入/画面/退出检查 → 记录表与日志导出。**未真机验证，本版仍不能进游戏**；仅当用户按手册全部通过后才升级能力位与文案。
+- **版本与产物**：`CFBundleShortVersionString=0.3.7`、`CFBundleVersion=39`；`FCL-CE-0.3.7.ipa`（232,636,750 字节；SHA-256 `68c8c1f2fec5d4ea13ea60a7e74ffad1a593195e04f067084a3aa1ff466b2618`；CI run 52972796922，提交 `3e6ee8d`）；上传至新建 v0.3.7 Release（仅 IPA）；`docs/version_map.json` 顶部新增 iOS 0.3.7 条目（versionCode 39，仅 `ipaUrl`，不含 `url`，不污染安卓更新候选）。
+- **已知限制**：仅支持 Minecraft ≤ 1.16.5 + Java 8 + GL4ES；iOS 15–18 优先（iOS 26 未适配）；仅侧载 + JIT；仅离线账户路径；触控为固定布局；同一进程只能创建一次 JVM（JVM 自检与「启动游戏」共用一次性门闩）；OpenJDK GPL-2.0-only 与项目 GPL-3.0 兼容性仍待律师书面复核。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team and upstream (Amethyst-iOS / Boardwalk / PojavLauncher) attributions preserved. iOS IPA only (0.3.7 / versionCode 39); Android stays at v0.3.6 (versionCode 40).
+
+- **R2.3 native bridge (Amethyst-iOS @ `f98c4133`, GPL-3.0)**: first-party `Runtime/bridge/libfclceamethyst.dylib` (C registration/input entries + JNI: patched GLFW `RegisterNatives`, EGL/GL bridge, input bridge v3, fishhook); resident JLI (`JLI_Launch` on a background thread, no `nativeShutdown`, stdout/stderr persistently redacted to `latestlog.txt`); `CAMetalLayer` ↔ `eglCreateWindowSurface` ↔ `eglCreateContext` with `org.lwjgl.opengl.libname=libgl4es_114.dylib`; new real EGL self-check returning `FCLCE_EGL_SELFTEST_OK …` or `FCLCE_EGL_SELFTEST_FAIL stage=… error=…` (no JVM, no gate); `status()` stays `.notIntegrated`, `isGameRuntimeReady()` stays false.
+- **R3 launch chain**: CI builds patched Java launchers/GLFW with Azul Zulu 8 (class major 52) → `fclce-pojav-glfw.jar`, `fclce-pojav-launcher.jar`, `patchjna_agent.jar`, `libs_caciocavallo{,-17}/`, `libawt_xawt.dylib` (copied into all 4 JREs); `AME_HOME`/`GAME_DIR`/symlink/0600 account file; Swift `JliGameLauncher`/`NativeSurfaceRegistry`/`GameSurfaceView`/`GameSurfaceInputController`; Launch tab "启动游戏（R3 · 未真机验证）" → full-screen surface → `.minecraft/versions/<version>/` check → `LaunchService.launch` → `RuntimeBridge.startGame` → `JLI_Launch` → `PojavLauncher.main`.
+- **Pre-device-verification fixes (P0/P1)**: launch entry wired to `GameSurfaceView` (previously no entry, `R3_SURFACE_UNREGISTERED`); `.minecraft` zip import; editable instance game version (previously hardcoded 1.20.1); "export game log (latestlog.txt)"; CI fixes (JDK 8 version parsing, `unpack_jars` relative path, verify step `RT` absolute path); renamed duplicate `NativeSurfaceRegistry.eglSelfCheck` property.
+- **Artifact & version**: `0.3.7` / `39`; `FCL-CE-0.3.7.ipa` (232,636,750 bytes; SHA-256 `68c8c1f2fec5d4ea13ea60a7e74ffad1a593195e04f067084a3aa1ff466b2618`; CI run 52972796922, commit `3e6ee8d`); v0.3.7 Release (IPA only); `docs/version_map.json` gains an iOS 0.3.7 entry on top (versionCode 39, `ipaUrl` only).
+- **Verification**: `docs/DEVICE_VERIFICATION_GUIDE.md` (fcl-ce-ios) — R2.3 gate (JIT probe + real EGL self-check) → import `.minecraft`/instance/offline account → R3 launch → input/frame/exit checks → record sheet + log export. **Not device-verified; cannot enter the game yet.**
+
 ## [0.3.6] - 2026-12-29（安卓 v0.3.6：清零 v0.3.5 剩余 P3 / Android P3 cleanup release）
 
 ### 中文
