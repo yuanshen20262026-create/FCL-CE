@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 39,
+    "versionName": "0.3.7",
+    "date": "2026.12.31",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n仅 iOS IPA（v0.3.7，versionCode 39，无安卓 APK；安卓最新仍为 v0.3.6）：R2.3 Amethyst 原生桥移植（第一方 libfclceamethyst.dylib、常驻 JLI、CAMetalLayer↔eglCreateWindowSurface/eglCreateContext、真实 EGL 上下文自检）+ R3 启动链路（patched Java 启动器与 GLFW jar、AME_HOME/GAME_DIR/0600 账户文件、Swift 输入桥、启动页全屏游戏表面→LaunchService.launch→PojavLauncher.main）。真机验证前修复：启动入口接线（GameSurfaceView 无入口会导致 R3_SURFACE_UNREGISTERED）、.minecraft zip 导入入口、实例游戏版本可编辑、latestlog.txt 导出。仍未真机验证、本版仍不能进游戏；status() 仍 .notIntegrated、isGameRuntimeReady() 仍 false；真机步骤见 fcl-ce-ios 仓库 docs/DEVICE_VERIFICATION_GUIDE.md。"
+      },
+      {
+        "lang": "en",
+        "text": "Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\niOS IPA only (v0.3.7, versionCode 39; no Android APK, Android remains v0.3.6): R2.3 Amethyst native bridge port (first-party libfclceamethyst.dylib, resident JLI, CAMetalLayer↔eglCreateWindowSurface/eglCreateContext, real EGL context self-check) + R3 launch chain (patched Java launchers/GLFW jars, AME_HOME/GAME_DIR/0600 account file, Swift input bridge, Launch tab full-screen game surface → LaunchService.launch → PojavLauncher.main). Pre-verification fixes: launcher entry wiring (previously R3_SURFACE_UNREGISTERED), .minecraft zip import, editable instance game version, latestlog.txt export. Still not device-verified and cannot enter the game; status() stays .notIntegrated, isGameRuntimeReady() stays false; device steps in fcl-ce-ios docs/DEVICE_VERIFICATION_GUIDE.md."
+      }
+    ],
+    "ipaUrl": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.3.7/FCL-CE-0.3.7.ipa"
+  },
+  {
+    "type": "release",
     "versionCode": 40,
     "versionName": "0.3.6",
     "date": "2026.12.29",
