@@ -1,3 +1,29 @@
+## [0.3.8-ios-r4] - 2027-01-01（iOS v0.3.8：R4 真机验证前静态加固，仅 IPA，未真机验证）
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 及上游（Amethyst-iOS / Boardwalk / PojavLauncher）署名。本版仅 iOS IPA（0.3.8 / versionCode 41），与安卓 v0.3.6（versionCode 40）互不影响；安卓最新仍为 v0.3.6。
+
+- **背景**：v0.3.7 已给出 R2.3 原生桥 + R3 启动链路的首个可侧载候选，但尚未真机验证。本版在不动能力位的前提下，对整条启动链做了一次端到端只读审查（QA `PASS_WITH_FIXES`），修复会导致首次真机失败或排障失能的问题。
+- **BUNDLE_PATH + log4j 配置**：`JliGameLauncher` 在启动 JLI 前 `setenv("BUNDLE_PATH", Bundle.main.bundlePath, 1)`；`log4j-rce-patch-1.12.xml` 与 `1.7.xml` 随包放到 bundle 根（此前 `Tools.DIR_BUNDLE` 为 null，1.16.5 的 log4j 配置指向空路径，`latestlog.txt` 几乎无 Minecraft 日志）。
+- **表面/窗口/光标尺寸统一**：`MetalSurface.onLayoutChange` + `GameSurfaceHostingView.syncSurfaceSize` 以承载 `CAMetalLayer` 的子视图 `bounds×contentsScale`（偶数化）注册/更新 surface，并同步 `pushSize`、`-Dcacio.managed.screensize`、`LaunchService.launch` 的 surface 尺寸与手势光标倍率（此前整屏像素 vs 子视图尺寸不一致，会画面裁剪与触摸偏移）；`NativeSurfaceRegistry.isCurrent(layer:)` 确保只有当前 surface 的图层能改尺寸（自检卡 `layoutSubviews` 不再把游戏表面改回 100pt）。
+- **JVM 退出回传 UI + 启动前 fail-fast**：`LaunchService.launch(onExit:)` 透传 `RuntimeBridge.startGame` 的 `onExit` 到游戏页状态条（JVM 内异常/退出不再永远停在「正在启动…」）；`GameSurfaceView.performLaunch` 启动前检查 `versions/<v>/<v>.jar`、`libraries/`、`assets/` 并给出中文提示。
+- **JNA / asm-all 路径**：`Tools.preProcessLibraries` 不再把 `jna` 改写为 5.13.0、`asm-all` 改写为 5.0.4（保留 `.minecraft` 版本 json 的真实版本）。
+- **`-Djava.library.path`**：按 key 去重（last-wins），最终 argv 只一条，值为 `Runtime/bridge:Runtime/renderers:natives-ios`。
+- **日志导出**：`导出游戏日志并分享（latestlog.txt）` 改为 ≤512KB 整文件、否则头 256KB + 尾 256KB（`Data(contentsOf:options:.mappedIfSafe)` + 容错解码）。
+- **CI 清理**：`bridge-classpath.txt` 改为相对路径，不再把 GitHub runner 绝对路径打入包。
+- **版本与产物**：`CFBundleShortVersionString=0.3.8`、`CFBundleVersion=41`；`FCL-CE-0.3.8.ipa`（232,645,749 字节；SHA-256 `2febea95cc1b637d7dbcb9921f671e014dbf1ad3b4e01813699004a96474ee45`；CI run 53064696519，提交 `1ad693d`）；新建 v0.3.8 Release（仅 IPA）；`docs/version_map.json` 顶部新增 iOS 0.3.8（versionCode 41，仅 `ipaUrl`）。
+- **真机验证**：`docs/DEVICE_VERIFICATION_GUIDE.md`（fcl-ce-ios）已更新为本版校验值与构建来源。**未真机验证，本版仍不能进游戏**；`status()` 仍 `.notIntegrated`、`isGameRuntimeReady()` 仍 `false`。
+- **已知限制**：仅支持 Minecraft ≤ 1.16.5 + Java 8 + GL4ES；iOS 15–18 优先；仅侧载 + JIT；仅离线账户路径；触控为固定布局；同一进程只能创建一次 JVM；OpenJDK GPL-2.0-only 与项目 GPL-3.0 兼容性仍待律师书面复核。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team and upstream (Amethyst-iOS / Boardwalk / PojavLauncher) attributions preserved. iOS IPA only (0.3.8 / versionCode 41); Android stays at v0.3.6 (versionCode 40).
+
+Pre-device static hardening (R4) on top of v0.3.7: inject `BUNDLE_PATH` + ship log4j patches in bundle root; unify surface / pushSize / `cacio.managed.screensize` / GLFW window / gesture coordinates to the hosting subview pixel size and add `isCurrent(layer:)`; propagate JVM exit via `onExit` and fail fast on missing `<v>.jar`/`libraries/`/`assets/`; stop rewriting jna/asm-all versions; single `-Djava.library.path` including `Runtime/renderers`; game log export keeps head 256KB + tail 256KB; relative paths in `bridge-classpath.txt`. Artifact: 232,645,749 bytes, SHA-256 `2febea95cc1b637d7dbcb9921f671e014dbf1ad3b4e01813699004a96474ee45` (run 53064696519, commit `1ad693d`). **Still NOT device-verified; cannot enter the game yet.**
+
 ## [0.3.7-ios-r2.3-r3] - 2026-12-31（iOS v0.3.7：Amethyst 原生桥 R2.3 + 启动链路 R3，仅 IPA，未真机验证）
 
 ### 中文
