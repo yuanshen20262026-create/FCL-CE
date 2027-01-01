@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 41,
+    "versionName": "0.3.8",
+    "date": "2027.01.01",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n仅 iOS IPA（v0.3.8，versionCode 41，无安卓 APK；安卓最新仍为 v0.3.6）：v0.3.7 R2.3/R3 之上的真机前静态加固（R4）——注入 BUNDLE_PATH 并把 log4j-rce-patch-1.12/1.7.xml 放入 bundle 根（1.16.5 日志配置不再指向 null）；EGL surface / pushSize / cacio.managed.screensize / GLFW window / 手势坐标统一为承载 CAMetalLayer 的子视图像素尺寸（新增 isCurrent(layer:) 防止自检卡改小游戏表面）；LaunchService.launch 透传 onExit 到游戏页状态条，并在启动前校验 versions/<v>/<v>.jar、libraries/、assets/；Tools.preProcessLibraries 不再把 jna/asm-all 改写为硬编码版本；最终 argv 只保留一条 -Djava.library.path 且含 Runtime/renderers；latestlog.txt 导出改为头 256KB + 尾 256KB。仍未真机验证、本版仍不能进游戏；status() 仍 .notIntegrated、isGameRuntimeReady() 仍 false；真机步骤见 fcl-ce-ios 仓库 docs/DEVICE_VERIFICATION_GUIDE.md。"
+      },
+      {
+        "lang": "en",
+        "text": "Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\niOS IPA only (v0.3.8, versionCode 41; Android remains v0.3.6): pre-device static hardening (R4) on top of v0.3.7 R2.3/R3 — inject BUNDLE_PATH and ship log4j patches in bundle root; unify EGL surface / pushSize / cacio.managed.screensize / GLFW window / gesture coords to the hosting subview pixel size (new isCurrent(layer:) keeps the self-check card from shrinking the game surface); propagate JVM exit via onExit to the status bar and fail fast on missing versions/<v>/<v>.jar, libraries/, assets/; stop rewriting jna/asm-all to hardcoded versions; single -Djava.library.path including Runtime/renderers; latestlog.txt export keeps head 256KB + tail 256KB. Still not device-verified and cannot enter the game; status() stays .notIntegrated, isGameRuntimeReady() stays false; steps in fcl-ce-ios docs/DEVICE_VERIFICATION_GUIDE.md."
+      }
+    ],
+    "ipaUrl": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.3.8/FCL-CE-0.3.8.ipa"
+  },
+  {
+    "type": "release",
     "versionCode": 39,
     "versionName": "0.3.7",
     "date": "2026.12.31",
