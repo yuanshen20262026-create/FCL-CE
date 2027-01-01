@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 43,
+    "versionName": "0.3.8",
+    "date": "2027.01.01",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n仅安卓 APK（v0.3.8，versionCode 43；iOS v0.3.8 IPA 占 versionCode 41，同处 v0.3.8 Release）：上游 1.3.5.6 #2119「减少模组信息请求流量」第二批完成，至此 1.3.5.5/1.3.5.6 两批同步全部完成（v0.3.7/v0.3.8）——HttpRequest.createTextConnection/NetworkUtils.isGzipEncoded 默认 gzip；RemoteModCache 只读与负缓存；RemoteModRepository/LocalizedRemoteModRepository 按游戏版本取版本；Modrinth 带 game_versions+include_changelog=false（保留 .retry(4)）；CurseForge 50 个一批指纹、FileListQuery、分类补 classId、exactMatches() 兜空（五项 CE 镜像/重试/蓝图逻辑全保留）；LocalModFile.checkUpdates 与 ModCheckUpdatesTask 每模组一任务+双路 pickLatest。全量 JVM 单测 162/162 通过（补 test/resources/assets/game 两份资源修复历史 5 个失败）。"
+      },
+      {
+        "lang": "en",
+        "text": "Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\nAndroid APK only (v0.3.8, versionCode 43; iOS v0.3.8 IPA is versionCode 41, sharing the v0.3.8 Release): upstream 1.3.5.6 #2119 (reduce mod info request traffic), second and final sync batch — gzip text requests, read-only/negative cache in RemoteModCache, game-version-scoped version lookups, Modrinth game_versions + include_changelog=false (.retry(4) preserved), CurseForge 50-per-batch fingerprints / FileListQuery / classId / null-safe exactMatches (all five CE mirror/retry/blueprint blocks preserved), LocalModFile.checkUpdates and ModCheckUpdatesTask per-mod dual-source pickLatest. 162/162 JVM unit tests pass (added 2 test resources fixing 5 historical failures)."
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.3.8/FCL-CE-0.3.8.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 42,
     "versionName": "0.3.7",
     "date": "2027.01.01",
