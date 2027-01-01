@@ -1,6 +1,23 @@
 [
   {
     "type": "release",
+    "versionCode": 42,
+    "versionName": "0.3.7",
+    "date": "2027.01.01",
+    "description": [
+      {
+        "lang": "zh",
+        "text": "社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\n仅安卓 APK（v0.3.7，versionCode 42；iOS 最新为 v0.3.8 IPA，同仓库 v0.3.7 Release 亦含 iOS v0.3.7 IPA）：合并上游 FoldCraftLauncher 1.3.5.5/1.3.5.6 第一批——#2121 模组列表搜索支持显示名/翻译名/远端标题（LocalModListAdapter 整取上游 + ModListPage 手工合并，CE 冲突检测/依赖图谱/依赖自动补全/模组配置集/排序/导入快检全保留）；非中文界面不显示 [中文名] 前缀；#2129/#2132 一键前置按目标实例加载器选文件（Quilt 兼容 Fabric、Cleanroom 兼容 Forge）；#2120 HTTP 缓存 Last-Modified/max-age/Expires（CacheRepository 整取、FetchTask 保守合并，CE 测速/保序/即时取消一行未动）；新增缓存条件请求单测 8 用例全过与仪器测试；印尼语补 18 个 game_crash_* key。#2119 延后到 v0.3.8。"
+      },
+      {
+        "lang": "en",
+        "text": "Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5\nAndroid APK only (v0.3.7, versionCode 42; iOS latest is v0.3.8 IPA): first batch of upstream FoldCraftLauncher 1.3.5.5/1.3.5.6 — #2121 mod list search by display/translated/remote titles (CE conflict detection, dependency graph, auto-fill, config sets, sorting and import preflight preserved); no [Chinese name] prefix on non-Chinese UI; #2129/#2132 dependency files selected by target instance loaders (Quilt→Fabric, Cleanroom→Forge); #2120 HTTP cache Last-Modified/max-age/Expires (FetchTask merged conservatively, CE speed-probe/order/cancel untouched); 8 new cache conditional-request unit tests all green plus instrumented tests; 18 Indonesian game_crash_* keys. #2119 deferred to v0.3.8."
+      }
+    ],
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.3.7/FCL-CE-0.3.7.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 41,
     "versionName": "0.3.8",
     "date": "2027.01.01",
