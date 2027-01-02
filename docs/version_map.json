@@ -1,6 +1,13 @@
 [
   {
     "type": "release",
+    "versionCode": 46,
+    "versionName": "0.4.0",
+    "date": "2027.01.02",
+    "url": "https://github.com/yuanshen20262026-create/FCL-CE/releases/download/v0.4.0/FCL-CE-0.4.0.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 45,
     "versionName": "0.4.0",
     "date": "2027.01.02",
