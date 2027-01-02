@@ -1,3 +1,23 @@
+## [0.4.0-android-game-rules-ui] - 2027-01-02（安卓 v0.4.0 / versionCode 46：游戏规则管理页 UI 改版 + 恢复 FCL 原版魔方图标）
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 署名。本版仅含安卓 fordebug APK（v0.4.0，versionCode 46；iOS build 45 / 安卓 44 已占用，不冲突）。
+
+- **游戏规则管理页 UI 美化（功能零回归）**：顶栏改为卡片式，带返回/恢复默认矢量图标与标题、世界名分层；筛选区改为圆角卡片，搜索框带搜索图标与一键清空按钮，配合「仅看已修改」开关；已修改数量改为醒目的主题色胶囊标签；分组标题带主题色强调条与规则数量胶囊；规则行卡片加大内边距与行距，已修改/自定义规则显示左侧主题色竖条与「已修改」徽标；空态与搜索无结果改为带图标的居中提示卡片。全程沿用 FCL 主题体系（`FCLLinearLayout` / `FCLTextView` / `FCLEditText` 自动着色）与现有矢量图标，兼容浅色/深色主题，规则读写、校验、存档逻辑未改动。
+- **图标改回 FCL 原版**：删除 7 个 fordebug 橙色螃蟹图标覆盖文件，fordebug 变体回落至 `main` 的上游 FCL 原版魔方自适应图标；保留 `app_name=fclce`。
+- **版本与校验**：`FCL/build.gradle.kts` 升为 46 / 0.4.0；`testFordebugUnitTest` 175 项全过，`assembleFordebug` 产出 v1+v2+v3 签名包，签名证书与 v0.3.9 一致。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved. Android fordebug APK only (v0.4.0, versionCode 46; iOS build 45 and Android 44 are already taken).
+
+- **Game Rules management page UI refresh (zero functional regression)**: card-style header with Back/Reset vector icons and layered title/world subtitle; rounded filter card with search icon, one-tap clear button, and "Modified only" switch; modified count shown as a prominent theme-colored pill; group headers gain a theme-colored accent bar and rule-count pill; rule row cards get larger padding and spacing, with a left accent bar and "Modified" badge for modified/custom rules; empty and no-result states become centered cards with icons. Built entirely on FCL's theme system (`FCLLinearLayout` / `FCLTextView` / `FCLEditText` auto tinting) and existing vector icons, compatible with light/dark themes; rule read/write, validation, and save logic untouched.
+- **Original FCL icon restored**: removed 7 fordebug orange-crab icon overrides so fordebug falls back to the upstream FCL Rubik's Cube adaptive icon in `main`; `app_name=fclce` preserved.
+- **Version and verification**: `FCL/build.gradle.kts` bumped to 46 / 0.4.0; `testFordebugUnitTest` 175/175 pass, `assembleFordebug` produces a v1+v2+v3 signed APK with the same signing certificate as v0.3.9.
+
 ## [0.4.0-ios-android-full-parity] - 2027-01-02（iOS v0.4.0 / build 45：全版本清单、完整对齐安卓侧边栏三栏布局、三类账户登录打通）
 
 ### 中文
