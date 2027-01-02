@@ -14,8 +14,9 @@
   - `LocalModFile.java`（手工合并 `checkUpdates` 新签名）：`(gameVersion, RemoteMod.Type source, Map<Path, Optional<RemoteMod.Version>> currentVersions, ExceptionalFunction<FileListQuery, Stream<RemoteMod.Version>, IOException> curseForgeFiles)`，CurseForge 走 `FileListQuery`、Modrinth 走 `getRemoteVersionsById(id, gameVersion)`；**保留 CE 的「秒级精度比较」注释与 `truncatedTo(ChronoUnit.SECONDS)` 过滤**。
   - `ModCheckUpdatesTask.java`（整取上游，CE 未改过）：改为「每个模组一个任务」（`curseForge` + `modrinth` 两路 `thenCombineAsync(pickLatest)` 按发布日期取新），指纹按 50 个一批共享 `FingerprintBatch`，`curseForgeFileLists` 按 `FileListQuery` 复用 `FutureTask`，`total` 计数改为 `dependents.size()`（模组数）。
 - **测试**：`CurseForgeFingerprintTest.kt` 与上游一致（v0.3.7 已补 `fingerprintMatchesResultHandlesMissingExactMatches`，本轮无新增 #2119 用例；上游亦无 `RemoteModCache` 单测可移植）。全量 JVM 单测 `162/162` 通过；另补齐 JVM 单测源集缺失的 `src/test/resources/assets/game/{versions.txt,version-alias.csv}`（`GameVersionNumber.Versions` 静态初始化所需，修复 `DownloadPageRepositorySelectionTest` 5 个历史失败，属测试基础设施补全，不涉及生产代码）。
+- **签名修复**：`FCL/build.gradle.kts` 的 `enableV1Signing` 由 `false` 改为 `true`（v1+v2+v3 并存）；此前仅 v2/v3，APK 内无 `META-INF/*.SF`/`*.RSA`，部分安装器/文件管理器/验签工具会显示「没有签名文件」。
 - **未触碰**：`DownloadPage.java` / `DownloadSearchViewModel.kt` / `FetchTask.java`（#2119 不触及，CE 蓝图 tab、测速、镜像优先、即时取消全部不受影响）。
-- **版本与产物**：`versionCode = 43 / versionName = 0.3.8`（42=安卓 v0.3.7、41=iOS v0.3.8，不冲突）；`docs/version_map.json` 顶部新增安卓 0.3.8 条目（仅 `url`）；产物 `FCL-CE-0.3.8.apk`（333,877,695 字节；SHA-256 `806c9ca812622fbab47150de326833436264568ddf4c1353be1b1547417506fc`；fordebug 变体，minSdk 26 / targetSdk 34）已上传至 v0.3.8 Release（与 iOS v0.3.8 IPA 同处）。
+- **版本与产物**：`versionCode = 43 / versionName = 0.3.8`（42=安卓 v0.3.7、41=iOS v0.3.8，不冲突）；`docs/version_map.json` 顶部新增安卓 0.3.8 条目（仅 `url`）；产物 `FCL-CE-0.3.8.apk`（334,027,494 字节；SHA-256 `8b613a1da70a9cb45725d60a8a4a23eeb697a9aa9224fffa8ac45857ea2cc6da`；fordebug 变体，minSdk 26 / targetSdk 34；**v1+v2+v3 三种签名全部启用**，包内含 `META-INF/CERT.SF`/`CERT.RSA`/`MANIFEST.MF`）已上传至 v0.3.8 Release（与 iOS v0.3.8 IPA 同处）。
 
 ### English
 
