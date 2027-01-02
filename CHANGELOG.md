@@ -1,3 +1,32 @@
+## [0.4.0-ios-android-full-parity] - 2027-01-02（iOS v0.4.0 / build 45：全版本清单、完整对齐安卓侧边栏三栏布局、三类账户登录打通）
+
+### 中文
+
+> 社区开发非官方版，与 FCL-Team 官方无关；官方版地址：https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0，保留 FCL-Team 署名。本版为 **iOS v0.4.0（build 45）**，仅含 IPA；安卓版仍为 v0.3.9（versionCode 44）。按 PRD `FCL-iOS/docs/ios-android-full-parity-prd.md`（含 §5.1 主理人裁决）与架构设计 `FCL-iOS/docs/ios-android-full-parity-design.md` 实施 T01–T05。
+
+- **支持所有 Minecraft 游戏版本**：新增 `VersionCatalog.swift`（渠道归一、正式版/快照/旧版/愚人节四类过滤、愚人节 `a_or_b` 识别、排序，不截断、保留每版 `url`）与 `VersionCatalogService.swift`（官方 Mojang v2 清单 → BMCL 镜像 → 磁盘缓存三级回退，内存快照 TTL 600s）；`VersionInstallView` 提供完整版本列表与筛选，`VersionInstallService` 改用条目真实 `url` 安装（消除 `placeholder` 与 `.prefix(100)` 截断），版本 JSON + jar + 依赖库入队并可校验落盘、注册实例；assetIndex 全量文件与真实加载器安装列 P1。
+- **UI 完整对齐安卓版**：新增 `ShellModels.swift`、`Features/Shell/ShellContainerView.swift`、`ShellRightColumn.swift`，以自绘三栏替换原 `TabView`（宽 ≥700pt 三栏，iPhone 竖屏侧边栏 + 内容区、右列折叠进启动页顶部卡片区；最低 iOS 15.0 不能用 `NavigationSplitView`）；侧边栏严格照安卓 6 项（启动/管理/下载/控制器/联机/设置）+ 返回，账户与版本入口走右列卡片；启动/版本/下载/管理/账户/联机/设置逐页按安卓布局重做，「管理页无选中实例跳版本页」并给一行提示。
+- **三类账户登录全部打通**：
+  - 微软正版：新增纯协议层 `AuthProtocol.swift` 与编排层 `MicrosoftAuthService.swift`，改用与安卓一致的设备码流程（请求设备码 → 轮询 → Xbox Live → XSTS → Minecraft profile/token → refresh），`Account` 增 `refreshToken`/`clientToken`/`skinFile`，`AuthService.refresh(account:)` 按 `kind` 分派，移除 `OAUTH_EXCHANGE_PENDING` / `REFRESH_PENDING` 占位失败；Client ID 由用户在设置页自备，不内嵌任何第三方凭据，token 绝不写日志。
+  - 第三方认证/外置登录（authlib-injector / Yggdrasil）：完善服务器管理、账户数据/令牌写入、角色选择与 refresh，`AuthProtocol` 含外置 authenticate/refresh/validate 纯协议。
+  - 离线账户：命名与本地皮肤编辑（`CreateAccountDialog.swift`、`SkinEditorView.swift`，支持本地图片 + Steve/Alex + 预览）；远端皮肤上传放 P1。
+- **版本与文档**：`App/Info.plist` 升为 `0.4.0` / `45`（44 已被安卓 v0.3.9 占用，避免 versionMap 冲突）；`docs/ios-parity-checklist.md` 状态升级（✅79 / 🟡54 / ⚠️13 / ❌5）、`README.md` 顶部新增 v0.4.0 段；新增 `Tools/protocol-test/parity-selftest.swift` 68 项纯 Foundation 断言，复用 CI 现有 `Protocol loopback self-test` 步骤（未新增 step）。
+- **验证**：云端 macOS CI `build-ios.yml` run `53268909372` 全部 16 步通过（4m54s），协议回环 + parity-selftest 断言 **88/88 通过**；QA 报告 `FCL-iOS/docs/ios-v0.4.0-qa-report.md` 最终路由 **NoOne**。产物 `FCL-CE-0.4.0.ipa`（232,998,245 字节；SHA-256 `a48f9e3ff4b76ad0b86457ac48ffa037f721901c1c8f95d9480bc1731a02f8c4`；`com.fclce.ios` / min iOS 15.0 / ldid 无签名侧载包）。
+- **⚠️ 未真机验证**：微软设备码真实登录与 refresh、外置真实服务器、官方/BMCL/缓存三级回退真实网络行为与版本落盘、Keychain 降级、皮肤渲染、三栏/竖屏各尺寸布局、侧载安装；`RuntimeBridge.start()` 恒失败，**本版仍不能进游戏**。
+
+### English
+
+> Community-made unofficial build, unrelated to FCL-Team. Official: https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.1.5
+> GPL-3.0, FCL-Team authorship preserved. iOS v0.4.0 (build 45), IPA only; Android remains v0.3.9 (versionCode 44). Implements T01–T05 per `FCL-iOS/docs/ios-android-full-parity-prd.md` (with §5.1 decisions) and `FCL-iOS/docs/ios-android-full-parity-design.md`.
+
+- **All Minecraft versions**: new `VersionCatalog.swift` (channel normalization, four filters, April Fools `a_or_b` detection, sorting, no truncation, preserves `url`) and `VersionCatalogService.swift` (official Mojang v2 → BMCL mirror → disk cache, 600s memory TTL); `VersionInstallView` offers the full version list and `VersionInstallService` installs from the real entry `url` (removes `placeholder` and `.prefix(100)`), queuing JSON + jar + libraries with checksum verification and instance registration. Full assetIndex and real loader installs are P1.
+- **Full Android layout parity**: new `ShellModels.swift` and `Features/Shell/ShellContainerView.swift` / `ShellRightColumn.swift` replace `TabView` with a custom three-column shell (≥700pt three columns; iPhone portrait sidebar + content, right column folded into top cards on launch; iOS 15 cannot use `NavigationSplitView`). Sidebar strictly matches Android's 6 items + Back; account/version entries live in the right column; all pages reworked to Android layout.
+- **All three account types**: Microsoft genuine login via device-code flow (pure `AuthProtocol.swift` + `MicrosoftAuthService.swift`: device code → polling → Xbox Live → XSTS → Minecraft profile/token → refresh), `Account` gains `refreshToken`/`clientToken`/`skinFile`, `AuthService.refresh` dispatches by `kind`, placeholder errors removed; Client ID is user-supplied, no embedded credentials, tokens never logged. Third-party authlib-injector/Yggdrasil: server management, token/profile persistence, character selection, refresh. Offline: naming and local skin editing (`CreateAccountDialog.swift`, `SkinEditorView.swift`, Steve/Alex + preview).
+- **Version and docs**: `App/Info.plist` 0.4.0 / 45 (44 taken by Android v0.3.9); `docs/ios-parity-checklist.md` updated (✅79 / 🟡54 / ⚠️13 / ❌5), `README.md` gains a v0.4.0 section; `Tools/protocol-test/parity-selftest.swift` adds 68 pure-Foundation assertions inside the existing CI step.
+- **Verification**: cloud macOS CI `build-ios.yml` run `53268909372` passed all 16 steps (4m54s), **88/88** assertions; QA report `FCL-iOS/docs/ios-v0.4.0-qa-report.md` final route **NoOne**. Artifact `FCL-CE-0.4.0.ipa` (232,998,245 bytes; SHA-256 `a48f9e3ff4b76ad0b86457ac48ffa037f721901c1c8f95d9480bc1731a02f8c4`; `com.fclce.ios` / min iOS 15.0 / ldid unsigned sideload build).
+- **⚠️ Not verified on a device**: real Microsoft device-code login/refresh, real external auth servers, live official/BMCL/cache fallback and version installation, Keychain fallback, skin rendering, three-column/portrait layouts, sideload install. `RuntimeBridge.start()` always fails — **this build still cannot enter the game**.
+
 ## [0.3.9-android-blueprint-mcs] - 2027-01-02（安卓 v0.3.9：蓝图 tab 数据源由 CurseForge Worlds 世界存档改为 MCS 蓝图站公开 API，下载真正的 `.litematic` 投影）
 
 ### 中文
